@@ -1,0 +1,31 @@
+# Para treinar com best_params e ruido 0.055:
+
+python train_group_A_V5.py --mode train --data ../Data/Tabela_clean_radionuclideus.csv \
+    --repeat 10 \
+    --grid_search grid_search \
+    --sni_sigma 0.05
+
+
+=======
+python train_group_A_V5.py --mode train --data ../Data/Tabela_clean_radionuclideus.csv --repeat 1 --grid_search grid_search --sni_sigma 0.01 > info_runs.txt
+
+
+
+b)  Para inferencia:
+# Navegue até o diretório do script
+cd /home/laasc/NancyB_linux/testes_gan/script_group_A
+
+# Teste com CTGAN
+python inference_model_A.py --model ctgan --n_samples 100
+
+# Teste com TVAE
+python inference_model_A.py --model tvae --n_samples 100
+
+# Teste com WGAN-GP
+python inference_model_A.py --model wgan --n_samples 100 --use_best
+
+# Gere com todos os modelos
+python inference_model_A.py --model all --n_samples 500
+
+# Especifique um diretório diferente se necessário
+python inference_model_A.py --model wgan --n_samples 500 --model_dir ./outputs_grupo_A_2/run_01/modelos
