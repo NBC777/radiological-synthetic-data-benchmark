@@ -254,6 +254,7 @@ Fixed Random Seeds
 #  Citation
 
 If you use this code, data, or results in your research, please cite:
+```   
 @article{silva2025radiological,
   title = {Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data: A Benchmark in Low-Sample Scientific Settings},
   author = {Silva, N. C. and [others]},
@@ -262,3 +263,4 @@ If you use this code, data, or results in your research, please cite:
   note = {Under review},
   url = {https://github.com/nbc777/radiological-synthetic-data-benchmark}
 }
+```  
