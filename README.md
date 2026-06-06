@@ -211,6 +211,8 @@ python train_group_A_v3.py --mode grid_search_all --data ../Data/Tabela_clean_ra
 # Note: Grid search for Group B requires manual configuration within the script
 ---
 ## Directory Structure After Execution
+
+```
 outputs_group_A_final/
 ├── run_01/
 │   ├── metricas.csv                    # All evaluation metrics for this run
@@ -235,7 +237,7 @@ outputs_group_A_final/
 ├── reproducibility_summary.csv         # Mean ± std across 10 runs
 ├── all_runs_summary.json               # Complete per-run results (JSON)
 └── pcs_group_a_summary.json            # PCS statistics for conditioning premium
-
+```  
 ---
 
 ## Reproducibility
