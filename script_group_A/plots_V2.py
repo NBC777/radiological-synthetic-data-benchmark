@@ -5,7 +5,7 @@ TVAE, and WGAN-GP models, then generates all visualization plots
 and saves metrics.
 
 Uso:
-    python plot_results.py
+    python plots_v2.py
 """
 
 import os
@@ -35,17 +35,17 @@ FOLDER_DATA = '/home/laasc/NancyB_linux/testes_gan/Data/'
 FOLDER_RESULTS = '/home/laasc/NancyB_linux/testes_gan/script_group_A/'
 
 # Diretório dos dados sintéticos (após inferência)
-FOLDER_TABELA = os.path.join(FOLDER_RESULTS, 'outputs_grupo_A_2', 'run_01', 'inference')
+FOLDER_TABELA = os.path.join(FOLDER_RESULTS, 'outputs_group_A_final')#, 'run_01', 'inference')
 
 # Caminhos específicos por modelo - CORRIGIDO: WGAN-GP com underline
 MODEL_PATHS = {
-    "CTGAN": os.path.join(FOLDER_TABELA, "sintetico_ctgan.csv"),
-    "TVAE": os.path.join(FOLDER_TABELA, "sintetico_tvae.csv"),
-    "WGAN-GP": os.path.join(FOLDER_TABELA, "sintetico_wgan-gp.csv")  # ← underline
+    "CTGAN": os.path.join(FOLDER_TABELA, "run_05/sintetico_ctgan.csv"),
+    "TVAE": os.path.join(FOLDER_TABELA, "run_10/sintetico_tvae.csv"),
+    "WGAN-GP": os.path.join(FOLDER_TABELA, "run_02/sintetico_wgan_gp.csv")  # ← underline
 }
 
 # Diretório de saída para os plots
-OUTPUT_DIR = os.path.join(FOLDER_RESULTS, 'outputs_grupo_A_2', 'run_01', 'PLOTS_BEST_MODELS')
+OUTPUT_DIR = os.path.join(FOLDER_RESULTS,  'PLOTS_run_representative')
 
 # Configurações gerais
 SEED = 42

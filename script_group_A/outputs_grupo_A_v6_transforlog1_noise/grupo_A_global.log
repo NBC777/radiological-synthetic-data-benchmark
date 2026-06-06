@@ -1,0 +1,25 @@
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | ========================================================================
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | GRUPO A — CTGAN, TVAE, WGAN-GP (não-condicionais) — v6.0
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | n_repeats=10 | fr=0.20 | SNI φ=75% σ_η=0.0800
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | ES: patience=20 | min_delta=1.0e-04 | val_size=20%
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | Dataset: 109 amostras × 10 variáveis | C=7 classes
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | GPU: NVIDIA GeForce RTX 3060 | Memória: 12.9 GB | CUDA: 12.4
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | Hiperparâmetros do grid search: grid_search
+2026-06-05 03:44:03 | INFO     | grupo_A.main           |   CTGAN: {'batch_size': 16, 'generator_dim': [128, 128], 'discriminator_dim': [256, 128], 'generator_lr': 0.0001, 'discriminator_steps': 3}
+2026-06-05 03:44:03 | INFO     | grupo_A.main           |   TVAE: {'compress_dims': [64, 32], 'decompress_dims': [64, 128], 'embedding_dim': 24, 'l2scale': 0.00075, 'batch_size': 32}
+2026-06-05 03:44:03 | INFO     | grupo_A.main           |   WGAN-GP: {'latent_dim': 32, 'hidden': 128, 'n_critic': 5, 'lambda_gp': 20.0, 'lr': 0.0002, 'batch_size': 16}
+2026-06-05 03:44:03 | INFO     | grupo_A.main           | ========================================================================
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | Reprodutibilidade salva: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/reproducibility_summary.csv
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | 
+================================================================================
+  REPRODUTIBILIDADE (média ± DP, n=10 runs)
+================================================================================
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | CTGAN (n=10) | KS=0.2013±0.0270 | MMD²=0.044770±0.028031 | PCS=0.5696±0.0584 | GPCI=0.4304±0.0584 | TSTR_R²=0.3965±0.2115 | TSTR_RMSE=0.423877±0.194544 | AUC=0.7349±0.0456
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | TVAE (n=10) | KS=0.2444±0.0422 | MMD²=0.062352±0.026086 | PCS=0.6651±0.0314 | GPCI=0.3349±0.0314 | TSTR_R²=0.4645±0.2560 | TSTR_RMSE=0.409085±0.220687 | AUC=0.7201±0.0604
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | WGAN-GP (n=10) | KS=0.2195±0.0352 | MMD²=0.032114±0.016481 | PCS=0.7808±0.0907 | GPCI=0.2192±0.0907 | TSTR_R²=0.7292±0.2091 | TSTR_RMSE=0.287300±0.189903 | AUC=0.6038±0.0865
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | all_runs salvo em: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/all_runs_summary.json
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | [M-9] PCS CTGAN: 0.569619 ± 0.058435 (n=10)
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | [M-9] PCS TVAE: 0.665139 ± 0.031366 (n=10)
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | [M-9] PCS WGAN-GP: 0.780800 ± 0.090739 (n=10)
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | [M-9] Melhor PCS do Grupo A: 0.780800 (WGAN-GP)
+2026-06-05 05:50:10 | INFO     | grupo_A.main           | Grupo A (v6.0) concluído. Saídas: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6

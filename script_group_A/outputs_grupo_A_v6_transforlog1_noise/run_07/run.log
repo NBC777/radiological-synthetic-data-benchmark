@@ -1,0 +1,1184 @@
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | RUN 7/10 | seed=6042
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-06-05 04:59:15 | DEBUG    | grupo_A.run07          | Seed global fixada: 6042
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | [M-1] Split estratificado: treino=76 | teste=33
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          |   Treino: {'AR': 19, 'A': 16, 'PB': 14, 'HB': 10, 'PP': 7, 'SB': 6, 'CB': 4}
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          |   Teste:  {'AR': 8, 'A': 7, 'PB': 6, 'HB': 4, 'SB': 3, 'PP': 3, 'CB': 2}
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | Split interno: treino_eff=61 | val=15 (20%, mínimo=3)
+2026-06-05 04:59:15 | DEBUG    | grupo_A.run07          |   Validação por classe: {'AR': 4, 'PB': 3, 'A': 3, 'HB': 2, 'CB': 1, 'SB': 1, 'PP': 1}
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | Partições | eff=61 | val=15 | test=33
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | [M-2] Aplicando log1p no ²²⁶Ra antes do QuantileTransformer
+2026-06-05 04:59:15 | DEBUG    | grupo_A.run07          |   log1p(²²⁶Ra): range original [8.32, 266.91] → transformado [2.2317, 5.5906]
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | [M-2] QuantileTransformer | n_quantiles=61 | N_eff=61 [ATENÇÃO: limitado por N_eff < 1000] | log1p(²²⁶Ra)=ON
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | CTGAN | params arquitetura: {'batch_size': 16, 'generator_dim': [128, 128], 'discriminator_dim': [256, 128], 'generator_lr': 0.0001, 'discriminator_steps': 3}
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | ==============================================================
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          | CTGAN | épocas_máx=4500 | bloco=300 | patience=20
+2026-06-05 04:59:15 | INFO     | grupo_A.run07          |   Params CTGAN: bs=16 gen=(128, 128) disc=(256, 128) lr=1.0e-04 steps=3 pac=1
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=643.5959 | raw=0.074663
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.089289
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=550.0215 | raw=0.195728
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=581.1726 | raw=0.086400
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=-0.024248
+2026-06-05 04:59:42 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.024248) — possível viés numérico.
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=879.0365 | raw=0.021197
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.0019 | raw=0.057305
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.039214
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=704.7211 | raw=0.065391
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=713.6374 | raw=0.094004
+2026-06-05 04:59:42 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.070027 | std=0.050403
+2026-06-05 04:59:42 | INFO     | grupo_A.run07          | CTGAN bloco  1/15 | épocas=300 | MMD²_val=0.070027 | best=inf@ck0 no_improve=0/20
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=721.7022 | raw=0.060819
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=650.5648 | raw=-0.000496
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=635.7288 | raw=0.045030
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=728.5383 | raw=0.156541
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=859.4116 | raw=-0.010122
+2026-06-05 05:00:09 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.010122) — possível viés numérico.
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=-0.042246
+2026-06-05 05:00:09 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.042246) — possível viés numérico.
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=749.5105 | raw=0.053245
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=-0.008007
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.085799
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=804.2047 | raw=-0.047609
+2026-06-05 05:00:09 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.047609) — possível viés numérico.
+2026-06-05 05:00:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.022515 | std=0.049309
+2026-06-05 05:00:09 | INFO     | grupo_A.run07          | CTGAN bloco  2/15 | épocas=600 | MMD²_val=0.022515 | best=0.070027@ck1 no_improve=0/20
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.032050
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=666.2707 | raw=0.005320
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=563.1157 | raw=0.070602
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.5198 | raw=0.148312
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=710.1585 | raw=0.024413
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=803.1782 | raw=0.024619
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=802.3838 | raw=0.013518
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=608.6004 | raw=0.088313
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.180402
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=-0.014678
+2026-06-05 05:00:35 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.014678) — possível viés numérico.
+2026-06-05 05:00:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.028335 | std=0.059367
+2026-06-05 05:00:35 | INFO     | grupo_A.run07          | CTGAN bloco  3/15 | épocas=900 | MMD²_val=0.028335 | best=0.022515@ck2 no_improve=0/20
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=676.7391 | raw=0.124489
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=663.5297 | raw=0.094648
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.1687 | raw=0.327950
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=612.4190 | raw=0.091504
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=762.7201 | raw=-0.067605
+2026-06-05 05:01:02 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.067605) — possível viés numérico.
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=-0.016080
+2026-06-05 05:01:02 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.016080) — possível viés numérico.
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=774.4642 | raw=-0.026718
+2026-06-05 05:01:02 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.026718) — possível viés numérico.
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=608.7149 | raw=0.053753
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=761.9184 | raw=-0.018341
+2026-06-05 05:01:02 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.018341) — possível viés numérico.
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.101870
+2026-06-05 05:01:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.072629 | std=0.095168
+2026-06-05 05:01:02 | INFO     | grupo_A.run07          | CTGAN bloco  4/15 | épocas=1200 | MMD²_val=0.072629 | best=0.022515@ck2 no_improve=1/20
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=593.9538 | raw=0.148472
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=644.0545 | raw=0.012155
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=591.6813 | raw=0.096146
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=0.170498
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=703.8744 | raw=0.020831
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.031194
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.4260 | raw=0.096879
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.074644
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.013191
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=668.6564 | raw=0.102210
+2026-06-05 05:01:28 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.085395 | std=0.053648
+2026-06-05 05:01:28 | INFO     | grupo_A.run07          | CTGAN bloco  5/15 | épocas=1500 | MMD²_val=0.085395 | best=0.022515@ck2 no_improve=2/20
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=879.1108 | raw=0.201104
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=736.3213 | raw=0.060876
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=693.6400 | raw=0.251428
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=867.9147 | raw=0.235673
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=-0.034900
+2026-06-05 05:02:05 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.034900) — possível viés numérico.
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=886.6947 | raw=0.106363
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=844.0241 | raw=-0.002776
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=550.4347 | raw=0.201737
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.069852
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.018156
+2026-06-05 05:02:05 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.088108 | std=0.094329
+2026-06-05 05:02:05 | INFO     | grupo_A.run07          | CTGAN bloco  6/15 | épocas=1800 | MMD²_val=0.088108 | best=0.022515@ck2 no_improve=3/20
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=656.3822 | raw=0.063301
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=640.3643 | raw=-0.002282
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.049731
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=639.1518 | raw=0.072415
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=641.6661 | raw=0.050557
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.065405
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=722.7065 | raw=0.067968
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=677.0593 | raw=0.236876
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=970.4071 | raw=0.035564
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=719.7194 | raw=0.015601
+2026-06-05 05:02:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.056929 | std=0.061299
+2026-06-05 05:02:32 | INFO     | grupo_A.run07          | CTGAN bloco  7/15 | épocas=2100 | MMD²_val=0.056929 | best=0.022515@ck2 no_improve=4/20
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.6891 | raw=0.113270
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=640.6186 | raw=-0.025589
+2026-06-05 05:03:10 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025589) — possível viés numérico.
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.1687 | raw=0.056898
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=618.8593 | raw=0.093491
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7830 | raw=0.016757
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.020558
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=785.0447 | raw=-0.013810
+2026-06-05 05:03:10 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.013810) — possível viés numérico.
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.172920
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=781.7018 | raw=0.086964
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.021943
+2026-06-05 05:03:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.039420 | std=0.054306
+2026-06-05 05:03:10 | INFO     | grupo_A.run07          | CTGAN bloco  8/15 | épocas=2400 | MMD²_val=0.039420 | best=0.022515@ck2 no_improve=5/20
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=659.9779 | raw=0.124313
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=607.9523 | raw=-0.013875
+2026-06-05 05:03:39 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.013875) — possível viés numérico.
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=480.3551 | raw=0.174476
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.6891 | raw=0.084993
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=713.4981 | raw=0.008681
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.067525
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=906.2327 | raw=-0.030177
+2026-06-05 05:03:39 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.030177) — possível viés numérico.
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.169775
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=877.1523 | raw=-0.004022
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=692.5836 | raw=0.081443
+2026-06-05 05:03:39 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.074484 | std=0.065291
+2026-06-05 05:03:39 | INFO     | grupo_A.run07          | CTGAN bloco  9/15 | épocas=2700 | MMD²_val=0.074484 | best=0.022515@ck2 no_improve=6/20
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=579.3672 | raw=-0.007078
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=567.4498 | raw=0.025282
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.3570 | raw=0.063541
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=624.1742 | raw=0.088466
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.2224 | raw=0.014559
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.7076 | raw=0.048246
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=627.4988 | raw=-0.005995
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.218736
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=700.2695 | raw=0.096032
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=-0.026781
+2026-06-05 05:04:09 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.026781) — possível viés numérico.
+2026-06-05 05:04:09 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.036764 | std=0.064283
+2026-06-05 05:04:09 | INFO     | grupo_A.run07          | CTGAN bloco 10/15 | épocas=3000 | MMD²_val=0.036764 | best=0.022515@ck2 no_improve=7/20
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=610.4545 | raw=0.157152
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=546.9667 | raw=-0.025986
+2026-06-05 05:04:36 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025986) — possível viés numérico.
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=529.7336 | raw=0.187745
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=478.9040 | raw=0.126484
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.6679 | raw=-0.030986
+2026-06-05 05:04:36 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.030986) — possível viés numérico.
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.0525 | raw=0.192185
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.2702 | raw=0.016779
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.131283
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=697.1562 | raw=0.116757
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=715.3320 | raw=0.045859
+2026-06-05 05:04:36 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.121621 | std=0.071565
+2026-06-05 05:04:36 | INFO     | grupo_A.run07          | CTGAN bloco 11/15 | épocas=3300 | MMD²_val=0.121621 | best=0.022515@ck2 no_improve=8/20
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=-0.027977
+2026-06-05 05:05:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.027977) — possível viés numérico.
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=683.4410 | raw=0.003841
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.072752
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=647.9350 | raw=0.084413
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=652.5110 | raw=0.015248
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=643.0785 | raw=-0.017720
+2026-06-05 05:05:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.017720) — possível viés numérico.
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=732.0410 | raw=-0.018005
+2026-06-05 05:05:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.018005) — possível viés numérico.
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=543.9339 | raw=0.033396
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=682.6505 | raw=0.067034
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=-0.005971
+2026-06-05 05:05:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.009544 | std=0.032587
+2026-06-05 05:05:03 | INFO     | grupo_A.run07          | CTGAN bloco 12/15 | épocas=3600 | MMD²_val=0.009544 | best=0.022515@ck2 no_improve=9/20
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.4145 | raw=0.006507
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=649.6575 | raw=-0.036397
+2026-06-05 05:05:32 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036397) — possível viés numérico.
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.143073
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=577.5834 | raw=0.085402
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=548.9707 | raw=0.150208
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=686.5087 | raw=0.073224
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.004829
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=512.9874 | raw=0.156957
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=758.3872 | raw=0.096212
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=715.9458 | raw=0.021409
+2026-06-05 05:05:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.079313 | std=0.059721
+2026-06-05 05:05:32 | INFO     | grupo_A.run07          | CTGAN bloco 13/15 | épocas=3900 | MMD²_val=0.079313 | best=0.009544@ck12 no_improve=0/20
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=0.203199
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.9947 | raw=0.016964
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=582.1173 | raw=0.089188
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=496.2771 | raw=0.213163
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.013914
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=667.5056 | raw=0.014377
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=621.0355 | raw=0.074155
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=575.7450 | raw=0.120380
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=713.1466 | raw=0.179318
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.2082 | raw=0.090747
+2026-06-05 05:05:59 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.089967 | std=0.072558
+2026-06-05 05:05:59 | INFO     | grupo_A.run07          | CTGAN bloco 14/15 | épocas=4200 | MMD²_val=0.089967 | best=0.009544@ck12 no_improve=1/20
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.092050
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.5736 | raw=-0.001405
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=656.4213 | raw=0.338617
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=612.5734 | raw=0.087010
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=667.4160 | raw=0.050050
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.044831
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=643.6687 | raw=0.016050
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=541.3893 | raw=-0.025361
+2026-06-05 05:06:25 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025361) — possível viés numérico.
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=744.8366 | raw=0.232939
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.6677 | raw=-0.015769
+2026-06-05 05:06:25 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.015769) — possível viés numérico.
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.047440 | std=0.107477
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | CTGAN bloco 15/15 | épocas=4500 | MMD²_val=0.047440 | best=0.009544@ck12 no_improve=2/20
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | CTGAN | 429.6 s | épocas_totais=4500 | best_MMD²_val=0.009544
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | CTGAN salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/modelos/ctgan.pkl
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR 226Ra    = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR 232Th    = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR 40K      = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR Raeq     = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR Theq     = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR Keq      = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR IG       = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR IA       = 0.0000% [OK]
+2026-06-05 05:06:25 | DEBUG    | grupo_A.run07          |   BVR IB       = 0.0000% [OK]
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | [M-3] BVR: todas as variáveis abaixo de 5% — OK
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | [M-3] BVR salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/bvr_ctgan.json
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | CTGAN gerou 33 amostras sintéticas.
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | TVAE | params arquitetura: {'compress_dims': [64, 32], 'decompress_dims': [64, 128], 'embedding_dim': 24, 'l2scale': 0.00075, 'batch_size': 32}
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | ==============================================================
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          | TVAE | épocas_máx=5500 | bloco=300 | patience=20
+2026-06-05 05:06:25 | INFO     | grupo_A.run07          |   Params TVAE: compress=(64, 32) decompress=(64, 128) emb=24 l2=7.5e-04 bs=32
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=570.9059 | raw=0.094222
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=597.3928 | raw=-0.006926
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=513.4247 | raw=0.070710
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=0.028900
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=623.4145 | raw=0.108077
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=550.0872 | raw=0.100274
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.6891 | raw=-0.002009
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=460.9492 | raw=0.088571
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=640.6186 | raw=0.182707
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.3782 | raw=0.282901
+2026-06-05 05:06:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.091397 | std=0.081391
+2026-06-05 05:06:30 | INFO     | grupo_A.run07          | TVAE  bloco  1/18 | épocas=300 | MMD²_val=0.091397 | best=inf@ck0 no_improve=0/20
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=544.8810 | raw=0.198991
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=552.3792 | raw=-0.012315
+2026-06-05 05:06:34 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.012315) — possível viés numérico.
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=517.4463 | raw=0.060015
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=531.8273 | raw=-0.029093
+2026-06-05 05:06:34 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.029093) — possível viés numérico.
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=668.2004 | raw=0.124274
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=626.0165 | raw=0.043224
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=624.2983 | raw=0.039288
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=529.6075 | raw=0.041882
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=640.6186 | raw=0.195862
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=686.4387 | raw=0.106171
+2026-06-05 05:06:34 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.051619 | std=0.069196
+2026-06-05 05:06:34 | INFO     | grupo_A.run07          | TVAE  bloco  2/18 | épocas=600 | MMD²_val=0.051619 | best=0.091397@ck1 no_improve=0/20
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=676.2507 | raw=0.041247
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=565.1244 | raw=-0.042589
+2026-06-05 05:06:38 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.042589) — possível viés numérico.
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=540.1707 | raw=0.068571
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=487.1758 | raw=-0.020810
+2026-06-05 05:06:38 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.020810) — possível viés numérico.
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.5302 | raw=0.013368
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=592.7710 | raw=0.088104
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=556.3405 | raw=0.011743
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=542.8506 | raw=0.082187
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.137124
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.5302 | raw=0.082159
+2026-06-05 05:06:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.054909 | std=0.043909
+2026-06-05 05:06:38 | INFO     | grupo_A.run07          | TVAE  bloco  3/18 | épocas=900 | MMD²_val=0.054909 | best=0.051619@ck2 no_improve=0/20
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=0.145045
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=575.8842 | raw=-0.005278
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.1159 | raw=0.107964
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=423.9887 | raw=0.018440
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.102796
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=788.7202 | raw=0.071026
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=656.8820 | raw=-0.014067
+2026-06-05 05:06:45 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.014067) — possível viés numérico.
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=616.0962 | raw=0.091554
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=726.5162 | raw=0.193772
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=677.6309 | raw=0.128437
+2026-06-05 05:06:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.097175 | std=0.061056
+2026-06-05 05:06:45 | INFO     | grupo_A.run07          | TVAE  bloco  4/18 | épocas=1200 | MMD²_val=0.097175 | best=0.051619@ck2 no_improve=1/20
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=657.1214 | raw=0.133045
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6083 | raw=0.006055
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=593.9495 | raw=0.142048
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=552.3705 | raw=0.038950
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=648.2134 | raw=0.081912
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=565.9593 | raw=0.121773
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=657.1214 | raw=-0.012376
+2026-06-05 05:06:51 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.012376) — possível viés numérico.
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=501.8830 | raw=0.079366
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=688.4696 | raw=0.168407
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=588.6035 | raw=0.246717
+2026-06-05 05:06:51 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.101842 | std=0.072672
+2026-06-05 05:06:51 | INFO     | grupo_A.run07          | TVAE  bloco  5/18 | épocas=1500 | MMD²_val=0.101842 | best=0.051619@ck2 no_improve=2/20
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.3782 | raw=0.145143
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=581.7993 | raw=-0.007843
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=480.8876 | raw=0.179983
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=445.1413 | raw=0.000261
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.010699
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=700.1640 | raw=0.057808
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=621.9638 | raw=0.065339
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=569.2881 | raw=0.083407
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=690.9870 | raw=0.187835
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=646.5335 | raw=0.111305
+2026-06-05 05:06:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.074373 | std=0.067048
+2026-06-05 05:06:58 | INFO     | grupo_A.run07          | TVAE  bloco  6/18 | épocas=1800 | MMD²_val=0.074373 | best=0.051619@ck2 no_improve=3/20
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.5581 | raw=0.144255
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=543.3031 | raw=-0.028477
+2026-06-05 05:07:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.028477) — possível viés numérico.
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=584.4346 | raw=0.137652
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=440.9854 | raw=-0.002259
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=639.5217 | raw=0.151279
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=788.7202 | raw=0.063408
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=586.9236 | raw=0.021345
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.3570 | raw=0.068135
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=719.5356 | raw=0.203653
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=755.1061 | raw=0.023338
+2026-06-05 05:07:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.065771 | std=0.069046
+2026-06-05 05:07:03 | INFO     | grupo_A.run07          | TVAE  bloco  7/18 | épocas=2100 | MMD²_val=0.065771 | best=0.051619@ck2 no_improve=4/20
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=674.6572 | raw=0.136648
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.0709 | raw=-0.002466
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.106933
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=419.2067 | raw=-0.000225
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=628.0169 | raw=0.053764
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.052591
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.0309 | raw=-0.012939
+2026-06-05 05:07:08 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.012939) — possível viés numérico.
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=571.8806 | raw=0.063666
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=720.3349 | raw=0.150185
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=791.0409 | raw=0.036534
+2026-06-05 05:07:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.053177 | std=0.052601
+2026-06-05 05:07:08 | INFO     | grupo_A.run07          | TVAE  bloco  8/18 | épocas=2400 | MMD²_val=0.053177 | best=0.051619@ck2 no_improve=5/20
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.1509 | raw=0.073146
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=-0.044583
+2026-06-05 05:07:12 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.044583) — possível viés numérico.
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.3570 | raw=0.050903
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=518.0597 | raw=-0.039684
+2026-06-05 05:07:12 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.039684) — possível viés numérico.
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=649.3225 | raw=0.091725
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=617.7098 | raw=0.092484
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=613.5271 | raw=0.017832
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=568.3400 | raw=0.050558
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=737.0979 | raw=0.101046
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.6677 | raw=0.082478
+2026-06-05 05:07:12 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.062024 | std=0.036628
+2026-06-05 05:07:12 | INFO     | grupo_A.run07          | TVAE  bloco  9/18 | épocas=2700 | MMD²_val=0.062024 | best=0.051619@ck2 no_improve=6/20
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.193339
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=508.2304 | raw=0.020958
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=438.8932 | raw=0.104845
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=361.7712 | raw=0.003822
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=661.2651 | raw=0.160240
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.3782 | raw=0.131941
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=440.4154 | raw=0.064399
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=510.0273 | raw=0.087832
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=639.7322 | raw=0.204395
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=685.2465 | raw=0.134702
+2026-06-05 05:07:16 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.118393 | std=0.064239
+2026-06-05 05:07:16 | INFO     | grupo_A.run07          | TVAE  bloco 10/18 | épocas=3000 | MMD²_val=0.118393 | best=0.051619@ck2 no_improve=7/20
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=561.1164 | raw=0.125428
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=621.2523 | raw=-0.025291
+2026-06-05 05:07:21 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025291) — possível viés numérico.
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=508.9089 | raw=0.145347
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.0097 | raw=-0.022729
+2026-06-05 05:07:21 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.022729) — possível viés numérico.
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=793.9424 | raw=0.008497
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=650.3555 | raw=0.069841
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.4698 | raw=0.010380
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.048588
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=672.0536 | raw=0.169703
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=622.2622 | raw=0.084872
+2026-06-05 05:07:21 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.059215 | std=0.060306
+2026-06-05 05:07:21 | INFO     | grupo_A.run07          | TVAE  bloco 11/18 | épocas=3300 | MMD²_val=0.059215 | best=0.051619@ck2 no_improve=8/20
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.7357 | raw=0.188503
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=0.017673
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=525.1881 | raw=0.053682
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=518.8897 | raw=0.065399
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=659.1500 | raw=0.091530
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=594.7300 | raw=0.086513
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=621.0759 | raw=-0.025881
+2026-06-05 05:07:25 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025881) — possível viés numérico.
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.068151
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=662.4315 | raw=0.140902
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=689.7805 | raw=0.171576
+2026-06-05 05:07:25 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.077332 | std=0.058881
+2026-06-05 05:07:25 | INFO     | grupo_A.run07          | TVAE  bloco 12/18 | épocas=3600 | MMD²_val=0.077332 | best=0.051619@ck2 no_improve=9/20
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.212559
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=496.5428 | raw=-0.008185
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=548.1795 | raw=0.114039
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=393.1179 | raw=0.042075
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.017744
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=603.0801 | raw=0.093387
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=544.8810 | raw=0.034214
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=518.6744 | raw=0.057856
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=688.0937 | raw=0.185869
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=648.5372 | raw=0.142397
+2026-06-05 05:07:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.075622 | std=0.068782
+2026-06-05 05:07:29 | INFO     | grupo_A.run07          | TVAE  bloco 13/18 | épocas=3900 | MMD²_val=0.075622 | best=0.051619@ck2 no_improve=10/20
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=563.9072 | raw=0.114245
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=-0.010911
+2026-06-05 05:07:35 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.010911) — possível viés numérico.
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.040109
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=457.6500 | raw=0.031286
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=635.4439 | raw=0.158896
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=626.2671 | raw=0.105649
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.5049 | raw=0.007088
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=497.1791 | raw=0.112268
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=592.4849 | raw=0.262724
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=669.4780 | raw=0.140156
+2026-06-05 05:07:35 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.108958 | std=0.076688
+2026-06-05 05:07:35 | INFO     | grupo_A.run07          | TVAE  bloco 14/18 | épocas=4200 | MMD²_val=0.108958 | best=0.051619@ck2 no_improve=11/20
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=0.100949
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=565.1039 | raw=-0.035027
+2026-06-05 05:07:41 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.035027) — possível viés numérico.
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=542.5440 | raw=0.068747
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=512.6181 | raw=-0.023549
+2026-06-05 05:07:41 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.023549) — possível viés numérico.
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=704.6023 | raw=0.033541
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.164823
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=568.7069 | raw=0.028522
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=550.5647 | raw=0.027322
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.129098
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.0309 | raw=0.038832
+2026-06-05 05:07:41 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.036186 | std=0.052836
+2026-06-05 05:07:41 | INFO     | grupo_A.run07          | TVAE  bloco 15/18 | épocas=4500 | MMD²_val=0.036186 | best=0.051619@ck2 no_improve=12/20
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=494.2379 | raw=0.188591
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=502.1004 | raw=0.013376
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=462.9599 | raw=0.057174
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=353.0409 | raw=-0.007910
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=653.8035 | raw=0.092528
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.3782 | raw=0.156057
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=569.9891 | raw=0.001494
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=480.8851 | raw=0.116920
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=582.9467 | raw=0.273445
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=689.1914 | raw=0.141831
+2026-06-05 05:07:45 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.104724 | std=0.084874
+2026-06-05 05:07:45 | INFO     | grupo_A.run07          | TVAE  bloco 16/18 | épocas=4800 | MMD²_val=0.104724 | best=0.036186@ck15 no_improve=0/20
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=566.2928 | raw=0.152712
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=605.4922 | raw=-0.004417
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=582.8201 | raw=0.090049
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.4590 | raw=-0.001269
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=819.8846 | raw=0.033264
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.085169
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=699.4567 | raw=-0.015549
+2026-06-05 05:07:52 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.015549) — possível viés numérico.
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.0881 | raw=0.094501
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=730.8719 | raw=0.143636
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.094005
+2026-06-05 05:07:52 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.087609 | std=0.054879
+2026-06-05 05:07:52 | INFO     | grupo_A.run07          | TVAE  bloco 17/18 | épocas=5100 | MMD²_val=0.087609 | best=0.036186@ck15 no_improve=1/20
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.111227
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=-0.019456
+2026-06-05 05:07:58 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.019456) — possível viés numérico.
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=538.1191 | raw=0.048298
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=546.4699 | raw=0.015606
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=700.5895 | raw=0.055768
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=667.2369 | raw=0.062170
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=630.9974 | raw=-0.006813
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=587.7647 | raw=0.048183
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=654.5161 | raw=0.234427
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=785.9375 | raw=0.013714
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.048240 | std=0.066821
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | TVAE  bloco 18/18 | épocas=5400 | MMD²_val=0.048240 | best=0.036186@ck15 no_improve=2/20
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | TVAE | 93.1 s | épocas_totais=5400 | best_MMD²_val=0.036186
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/tvae_loss_emb24.png
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | TVAE salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/modelos/tvae.pkl
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR 226Ra    = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR 232Th    = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR 40K      = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR Raeq     = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR Theq     = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR Keq      = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR IG       = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR IA       = 0.0000% [OK]
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          |   BVR IB       = 0.0000% [OK]
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | [M-3] BVR: todas as variáveis abaixo de 5% — OK
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | [M-3] BVR salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/bvr_tvae.json
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | TVAE gerou 33 amostras sintéticas.
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | WGAN-GP | params arquitetura: {'latent_dim': 32, 'hidden': 128, 'n_critic': 5, 'lambda_gp': 20.0, 'lr': 0.0002, 'batch_size': 16}
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | ==============================================================
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          | WGAN-GP | épocas=3000 | SNI φ=75% σ_η=0.0800 | ES interval=100 patience=20
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          |   Params: latent=32 hidden=128 λ_gp=20.0 n_critic=5 lr=2.0e-04 bs=16
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          |   Dispositivo: cuda
+2026-06-05 05:07:58 | INFO     | grupo_A.run07          |   X_norm | shape=(61, 9) | min=-5.199 max=5.199 µ=-0.000 σ=1.320
+2026-06-05 05:07:58 | DEBUG    | grupo_A.run07          | DataLoader: bs=16 | n_batches=4
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=617.0531 | raw=0.203432
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=617.3092 | raw=-0.024549
+2026-06-05 05:08:08 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.024549) — possível viés numérico.
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.3929 | raw=0.316035
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=725.1061 | raw=0.198757
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.026613
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.0979 | raw=0.065839
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=744.2249 | raw=0.014171
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.8136 | raw=0.303013
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=910.2054 | raw=0.032836
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=668.2529 | raw=0.036922
+2026-06-05 05:08:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.051381 | std=0.116979
+2026-06-05 05:08:08 | INFO     | grupo_A.run07          | Epoch  100 | MMD²_val=0.051381 | best=inf@ck0 no_improve=0/20
+2026-06-05 05:08:15 | INFO     | grupo_A.run07          | Epoch  200/3000 | W=+0.8219 | GP=0.36⚠ | lG=-0.7155 | SNI=off | lr=2.00e-04
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=829.5271 | raw=0.266170
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=642.2947 | raw=0.006443
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.056131
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=576.8665 | raw=0.002335
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=717.2122 | raw=0.062430
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=591.4108 | raw=0.157830
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=703.7618 | raw=-0.017660
+2026-06-05 05:08:15 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.017660) — possível viés numérico.
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=670.5312 | raw=0.111952
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=772.2659 | raw=0.113760
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.008838
+2026-06-05 05:08:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.059280 | std=0.081635
+2026-06-05 05:08:15 | INFO     | grupo_A.run07          | Epoch  200 | MMD²_val=0.059280 | best=0.051381@ck1 no_improve=0/20
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=727.5804 | raw=0.136587
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=706.5722 | raw=0.139250
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=658.2630 | raw=0.432921
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=564.5442 | raw=0.476313
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=820.1631 | raw=-0.013647
+2026-06-05 05:08:22 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.013647) — possível viés numérico.
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=921.6427 | raw=0.146072
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=832.3147 | raw=0.226462
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=544.2492 | raw=0.093249
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=760.6701 | raw=0.179423
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=701.1255 | raw=0.044901
+2026-06-05 05:08:22 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.142661 | std=0.147050
+2026-06-05 05:08:22 | INFO     | grupo_A.run07          | Epoch  300 | MMD²_val=0.142661 | best=0.051381@ck1 no_improve=1/20
+2026-06-05 05:08:29 | INFO     | grupo_A.run07          | Epoch  400/3000 | W=+0.5060 | GP=0.13⚠ | lG=-4.6525 | SNI=off | lr=2.00e-04
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=656.7354 | raw=0.098399
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=751.4747 | raw=0.063590
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=713.1712 | raw=0.186903
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.129142
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.083224
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=832.9604 | raw=0.078762
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=699.4567 | raw=-0.010338
+2026-06-05 05:08:29 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.010338) — possível viés numérico.
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.127327
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=771.3593 | raw=0.165058
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.2082 | raw=0.081804
+2026-06-05 05:08:29 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.090811 | std=0.050747
+2026-06-05 05:08:29 | INFO     | grupo_A.run07          | Epoch  400 | MMD²_val=0.090811 | best=0.051381@ck1 no_improve=2/20
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=622.7549 | raw=0.180323
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=568.2419 | raw=0.053800
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=595.7155 | raw=0.071986
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=518.2621 | raw=-0.001310
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=687.7198 | raw=0.038728
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=767.6380 | raw=0.072944
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=687.2450 | raw=0.026907
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=615.8993 | raw=0.124807
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=753.3434 | raw=0.068584
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=727.8410 | raw=0.042078
+2026-06-05 05:08:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.061192 | std=0.048915
+2026-06-05 05:08:38 | INFO     | grupo_A.run07          | Epoch  500 | MMD²_val=0.061192 | best=0.051381@ck1 no_improve=3/20
+2026-06-05 05:08:48 | INFO     | grupo_A.run07          | Epoch  600/3000 | W=+0.5622 | GP=0.15⚠ | lG=-6.3853 | SNI=off | lr=2.00e-04
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.0097 | raw=0.123742
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.1824 | raw=-0.008220
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.6649 | raw=0.074413
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=-0.008070
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=686.5427 | raw=0.049430
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=750.7920 | raw=0.026020
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=704.8577 | raw=-0.044211
+2026-06-05 05:08:48 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.044211) — possível viés numérico.
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=623.1424 | raw=0.127117
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=813.7962 | raw=0.040332
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=750.4246 | raw=0.007944
+2026-06-05 05:08:48 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.033176 | std=0.046539
+2026-06-05 05:08:48 | INFO     | grupo_A.run07          | Epoch  600 | MMD²_val=0.033176 | best=0.051381@ck1 no_improve=4/20
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=722.5222 | raw=0.078683
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=-0.035662
+2026-06-05 05:08:57 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.035662) — possível viés numérico.
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=785.2769 | raw=0.207994
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=659.1827 | raw=0.121294
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=763.5016 | raw=0.016895
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=838.4691 | raw=0.102070
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=627.4988 | raw=-0.013599
+2026-06-05 05:08:57 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.013599) — possível viés numérico.
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=609.1955 | raw=0.164439
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.040583
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=899.9106 | raw=0.078285
+2026-06-05 05:08:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.078484 | std=0.066359
+2026-06-05 05:08:57 | INFO     | grupo_A.run07          | Epoch  700 | MMD²_val=0.078484 | best=0.033176@ck6 no_improve=0/20
+2026-06-05 05:09:06 | INFO     | grupo_A.run07          | Epoch  800/3000 | W=+0.5890 | GP=0.12⚠ | lG=-6.9020 | SNI=off | lr=2.00e-04
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=744.9640 | raw=0.100815
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=664.9975 | raw=0.086867
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=637.1691 | raw=0.175721
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.1824 | raw=0.056543
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.4499 | raw=0.172384
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=716.4442 | raw=0.062591
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.6891 | raw=-0.018606
+2026-06-05 05:09:06 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.018606) — possível viés numérico.
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=600.8738 | raw=0.056516
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=802.7536 | raw=0.008166
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=639.9457 | raw=0.228376
+2026-06-05 05:09:06 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.074729 | std=0.071392
+2026-06-05 05:09:06 | INFO     | grupo_A.run07          | Epoch  800 | MMD²_val=0.074729 | best=0.033176@ck6 no_improve=1/20
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=578.0104 | raw=0.031058
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=640.6186 | raw=0.106071
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.168016
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=584.0448 | raw=0.072960
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=778.3874 | raw=0.004118
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=771.5522 | raw=0.034657
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.0309 | raw=0.052239
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=588.5500 | raw=0.289650
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=681.1868 | raw=0.142450
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=638.8666 | raw=0.229032
+2026-06-05 05:09:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.089516 | std=0.088664
+2026-06-05 05:09:15 | INFO     | grupo_A.run07          | Epoch  900 | MMD²_val=0.089516 | best=0.033176@ck6 no_improve=2/20
+2026-06-05 05:09:23 | INFO     | grupo_A.run07          | Epoch 1000/3000 | W=+0.5337 | GP=0.16⚠ | lG=-7.4948 | SNI=off | lr=2.00e-04
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=522.2916 | raw=0.197827
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=571.0515 | raw=0.089638
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.3570 | raw=0.183902
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=528.7877 | raw=0.205685
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=691.1871 | raw=0.013182
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=724.3952 | raw=0.088709
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=624.0554 | raw=0.289011
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=570.7359 | raw=0.064939
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=669.6397 | raw=0.304103
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=845.3174 | raw=0.037213
+2026-06-05 05:09:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.136770 | std=0.097785
+2026-06-05 05:09:23 | INFO     | grupo_A.run07          | Epoch 1000 | MMD²_val=0.136770 | best=0.033176@ck6 no_improve=3/20
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=570.1511 | raw=0.061407
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=521.9876 | raw=0.049552
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=514.6868 | raw=0.253744
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=544.8670 | raw=0.043039
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=657.9078 | raw=0.087711
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=702.3501 | raw=0.064889
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=652.6046 | raw=0.005430
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=505.3561 | raw=0.269497
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=885.3603 | raw=0.164306
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=738.4280 | raw=0.066081
+2026-06-05 05:09:30 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.065485 | std=0.086503
+2026-06-05 05:09:30 | INFO     | grupo_A.run07          | Epoch 1100 | MMD²_val=0.065485 | best=0.033176@ck6 no_improve=4/20
+2026-06-05 05:09:38 | INFO     | grupo_A.run07          | Epoch 1200/3000 | W=+0.5444 | GP=0.13⚠ | lG=-7.5670 | SNI=off | lr=2.00e-04
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.9043 | raw=0.287873
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=562.9401 | raw=0.205935
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=525.6546 | raw=0.083623
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=576.2688 | raw=0.251275
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.042165
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=722.2908 | raw=0.035865
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=660.7245 | raw=0.129831
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=690.6718 | raw=0.176337
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=758.9186 | raw=0.149613
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=665.7333 | raw=0.164612
+2026-06-05 05:09:38 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.157112 | std=0.079181
+2026-06-05 05:09:38 | INFO     | grupo_A.run07          | Epoch 1200 | MMD²_val=0.157112 | best=0.033176@ck6 no_improve=5/20
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.135477
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=645.1616 | raw=-0.005673
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=583.8643 | raw=0.122817
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.0097 | raw=0.167917
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=749.3988 | raw=0.007235
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=698.7047 | raw=0.096878
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=669.9907 | raw=0.010631
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.208891
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=1033.6199 | raw=0.074624
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=659.7363 | raw=0.196201
+2026-06-05 05:09:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.109847 | std=0.073964
+2026-06-05 05:09:47 | INFO     | grupo_A.run07          | Epoch 1300 | MMD²_val=0.109847 | best=0.033176@ck6 no_improve=6/20
+2026-06-05 05:09:55 | INFO     | grupo_A.run07          | Epoch 1400/3000 | W=+0.4112 | GP=0.12⚠ | lG=-7.3661 | SNI=off | lr=2.00e-04
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=540.7628 | raw=0.096018
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=603.3229 | raw=-0.025202
+2026-06-05 05:09:55 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025202) — possível viés numérico.
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=715.4544 | raw=0.196325
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=516.9694 | raw=0.038372
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=650.8605 | raw=0.082356
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.063334
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=688.6200 | raw=0.064871
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=597.4337 | raw=0.133353
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=753.5801 | raw=0.103460
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=614.1769 | raw=0.139909
+2026-06-05 05:09:55 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.089187 | std=0.052940
+2026-06-05 05:09:55 | INFO     | grupo_A.run07          | Epoch 1400 | MMD²_val=0.089187 | best=0.033176@ck6 no_improve=7/20
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=559.3782 | raw=0.123017
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=626.5227 | raw=0.011898
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=517.4463 | raw=0.344230
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=546.7062 | raw=0.093920
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=636.3851 | raw=0.095236
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=716.5863 | raw=0.025561
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=705.8942 | raw=0.009330
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.3977 | raw=0.079089
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.6677 | raw=0.067271
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=658.0529 | raw=0.177218
+2026-06-05 05:10:02 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.086505 | std=0.094425
+2026-06-05 05:10:02 | INFO     | grupo_A.run07          | Epoch 1500 | MMD²_val=0.086505 | best=0.033176@ck6 no_improve=8/20
+2026-06-05 05:10:10 | INFO     | grupo_A.run07          | Epoch 1600/3000 | W=+0.4242 | GP=0.12⚠ | lG=-7.1698 | SNI=off | lr=2.00e-04
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=639.7006 | raw=0.061863
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=662.2935 | raw=0.015868
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.1015 | raw=0.137985
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=618.4072 | raw=0.038112
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.2757 | raw=-0.023472
+2026-06-05 05:10:10 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.023472) — possível viés numérico.
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=698.6285 | raw=0.015002
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=747.6322 | raw=-0.031556
+2026-06-05 05:10:10 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.031556) — possível viés numérico.
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=613.5771 | raw=0.125323
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=748.3939 | raw=0.039682
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=791.0409 | raw=0.022406
+2026-06-05 05:10:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.030259 | std=0.046651
+2026-06-05 05:10:10 | INFO     | grupo_A.run07          | Epoch 1600 | MMD²_val=0.030259 | best=0.033176@ck6 no_improve=9/20
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=606.2402 | raw=0.088987
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=525.6216 | raw=0.014774
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=551.9234 | raw=0.042816
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=616.3026 | raw=0.045943
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.077518
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=630.6819 | raw=0.113824
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=675.4579 | raw=0.031455
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.5692 | raw=0.032929
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=763.8428 | raw=-0.006534
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=711.2133 | raw=0.056680
+2026-06-05 05:10:17 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.044380 | std=0.032920
+2026-06-05 05:10:17 | INFO     | grupo_A.run07          | Epoch 1700 | MMD²_val=0.044380 | best=0.030259@ck16 no_improve=0/20
+2026-06-05 05:10:26 | INFO     | grupo_A.run07          | Epoch 1800/3000 | W=+0.3927 | GP=0.10⚠ | lG=-6.8544 | SNI=off | lr=1.40e-04
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=575.7990 | raw=0.254693
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=724.9858 | raw=0.036519
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=624.5670 | raw=0.284256
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=833.8950 | raw=0.082205
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=812.2408 | raw=0.016414
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.086861
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.0309 | raw=0.016792
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=605.5051 | raw=0.216527
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.174576
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=753.2218 | raw=0.039215
+2026-06-05 05:10:26 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.084533 | std=0.097373
+2026-06-05 05:10:26 | INFO     | grupo_A.run07          | Epoch 1800 | MMD²_val=0.084533 | best=0.030259@ck16 no_improve=1/20
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=624.8125 | raw=0.042795
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=597.4694 | raw=-0.031719
+2026-06-05 05:10:33 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.031719) — possível viés numérico.
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.1687 | raw=0.079501
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=509.3519 | raw=0.053107
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=715.7488 | raw=0.069503
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=0.064394
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=698.2776 | raw=-0.038157
+2026-06-05 05:10:33 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.038157) — possível viés numérico.
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=706.2163 | raw=0.221493
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=805.2586 | raw=-0.025581
+2026-06-05 05:10:33 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.025581) — possível viés numérico.
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=653.9836 | raw=0.076929
+2026-06-05 05:10:33 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.058750 | std=0.061639
+2026-06-05 05:10:33 | INFO     | grupo_A.run07          | Epoch 1900 | MMD²_val=0.058750 | best=0.030259@ck16 no_improve=2/20
+2026-06-05 05:10:44 | INFO     | grupo_A.run07          | Epoch 2000/3000 | W=+0.3313 | GP=0.10⚠ | lG=-6.5485 | SNI=off | lr=1.40e-04
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.4521 | raw=0.252703
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=632.2668 | raw=0.025626
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=598.3570 | raw=0.350408
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.3517 | raw=0.139399
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=673.7755 | raw=0.034101
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=724.7820 | raw=0.104431
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.5275 | raw=0.115842
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.250352
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.071328
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=682.9971 | raw=0.135410
+2026-06-05 05:10:44 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.125626 | std=0.099699
+2026-06-05 05:10:44 | INFO     | grupo_A.run07          | Epoch 2000 | MMD²_val=0.125626 | best=0.030259@ck16 no_improve=3/20
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=547.3935 | raw=0.230172
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=591.3981 | raw=-0.036733
+2026-06-05 05:10:57 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036733) — possível viés numérico.
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=547.6745 | raw=0.126640
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=489.1671 | raw=-0.021747
+2026-06-05 05:10:57 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.021747) — possível viés numérico.
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=726.9347 | raw=0.044053
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=706.9019 | raw=-0.001413
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.034652
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=565.9040 | raw=0.048952
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.6677 | raw=0.106783
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=756.0309 | raw=0.003040
+2026-06-05 05:10:57 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.039353 | std=0.071167
+2026-06-05 05:10:57 | INFO     | grupo_A.run07          | Epoch 2100 | MMD²_val=0.039353 | best=0.030259@ck16 no_improve=4/20
+2026-06-05 05:11:08 | INFO     | grupo_A.run07          | Epoch 2200/3000 | W=+0.3404 | GP=0.10⚠ | lG=-6.7200 | SNI=off | lr=1.40e-04
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.069895
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=649.6575 | raw=-0.017567
+2026-06-05 05:11:08 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.017567) — possível viés numérico.
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=574.9958 | raw=0.245792
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=567.2775 | raw=0.030732
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=666.9139 | raw=0.162219
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.6805 | raw=0.081175
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=694.6716 | raw=-0.033365
+2026-06-05 05:11:08 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.033365) — possível viés numérico.
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=648.5838 | raw=0.142494
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=781.1966 | raw=0.003160
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.3530 | raw=0.087037
+2026-06-05 05:11:08 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.075535 | std=0.077063
+2026-06-05 05:11:08 | INFO     | grupo_A.run07          | Epoch 2200 | MMD²_val=0.075535 | best=0.030259@ck16 no_improve=5/20
+2026-06-05 05:11:11 | INFO     | grupo_A.run07          | [M-8] SNI ativado na época 2251 (φ=75%, σ_η=0.0800)
+2026-06-05 05:11:11 | INFO     | grupo_A.run07          | [M-8] SNI ativado na época 2251 (φ=75%, σ_η=0.0800)
+2026-06-05 05:11:11 | INFO     | grupo_A.run07          | [M-8] SNI ativado na época 2251 (φ=75%, σ_η=0.0800)
+2026-06-05 05:11:11 | INFO     | grupo_A.run07          | [M-8] SNI ativado na época 2251 (φ=75%, σ_η=0.0800)
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=568.1201 | raw=0.053683
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=594.1042 | raw=-0.031748
+2026-06-05 05:11:15 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.031748) — possível viés numérico.
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=600.6773 | raw=0.054935
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=535.5645 | raw=0.090086
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=712.4936 | raw=-0.027500
+2026-06-05 05:11:15 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.027500) — possível viés numérico.
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=517.3824 | raw=0.177481
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=633.4817 | raw=0.012873
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=537.7966 | raw=0.083709
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=712.4936 | raw=0.167876
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.051734
+2026-06-05 05:11:15 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.054309 | std=0.059672
+2026-06-05 05:11:15 | INFO     | grupo_A.run07          | Epoch 2300 | MMD²_val=0.054309 | best=0.030259@ck16 no_improve=6/20
+2026-06-05 05:11:23 | INFO     | grupo_A.run07          | Epoch 2400/3000 | W=+0.2095 | GP=0.11⚠ | lG=-6.2015 | SNI=ON | lr=9.80e-05
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=632.9074 | raw=0.101719
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=566.3106 | raw=0.076966
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.234241
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=470.9872 | raw=0.058748
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=681.1854 | raw=0.098262
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=757.6880 | raw=0.035992
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=516.0258 | raw=0.230242
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=582.2970 | raw=0.086081
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=741.6677 | raw=0.041953
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=785.4291 | raw=0.043250
+2026-06-05 05:11:23 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.081523 | std=0.069352
+2026-06-05 05:11:23 | INFO     | grupo_A.run07          | Epoch 2400 | MMD²_val=0.081523 | best=0.030259@ck16 no_improve=7/20
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=627.9847 | raw=0.061320
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=-0.023407
+2026-06-05 05:11:32 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.023407) — possível viés numérico.
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=663.5650 | raw=0.205677
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=-0.008292
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=753.3888 | raw=0.054681
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.2082 | raw=0.035650
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=1155.4642 | raw=0.031549
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=601.3815 | raw=0.121460
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=773.3595 | raw=0.103468
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.068061
+2026-06-05 05:11:32 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.058001 | std=0.059090
+2026-06-05 05:11:32 | INFO     | grupo_A.run07          | Epoch 2500 | MMD²_val=0.058001 | best=0.030259@ck16 no_improve=8/20
+2026-06-05 05:11:40 | INFO     | grupo_A.run07          | Epoch 2600/3000 | W=+0.2736 | GP=0.11⚠ | lG=-6.1058 | SNI=ON | lr=9.80e-05
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=626.2687 | raw=0.213749
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=547.6504 | raw=0.008010
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=667.7051 | raw=0.206421
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=572.1824 | raw=0.119753
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=621.7272 | raw=0.055575
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=835.8169 | raw=-0.006855
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=663.6857 | raw=0.119740
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.042369
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=751.0164 | raw=-0.040904
+2026-06-05 05:11:40 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.040904) — possível viés numérico.
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=729.3798 | raw=0.081090
+2026-06-05 05:11:40 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.068332 | std=0.075372
+2026-06-05 05:11:40 | INFO     | grupo_A.run07          | Epoch 2600 | MMD²_val=0.068332 | best=0.030259@ck16 no_improve=9/20
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=771.5874 | raw=0.210953
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=691.2096 | raw=0.078041
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=614.3279 | raw=0.153210
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=558.3133 | raw=0.237158
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.032336
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.7058 | raw=0.032978
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=746.3692 | raw=0.171920
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=711.3123 | raw=0.192419
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.4090 | raw=0.193302
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=792.8459 | raw=0.062243
+2026-06-05 05:11:47 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.162565 | std=0.073526
+2026-06-05 05:11:47 | INFO     | grupo_A.run07          | Epoch 2700 | MMD²_val=0.162565 | best=0.030259@ck16 no_improve=10/20
+2026-06-05 05:11:54 | INFO     | grupo_A.run07          | Epoch 2800/3000 | W=+0.2353 | GP=0.11⚠ | lG=-6.2084 | SNI=ON | lr=6.86e-05
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=750.7920 | raw=0.059117
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=607.7016 | raw=-0.015525
+2026-06-05 05:11:54 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.015525) — possível viés numérico.
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.1687 | raw=0.100769
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=615.3612 | raw=0.072987
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=762.7429 | raw=-0.032280
+2026-06-05 05:11:54 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.032280) — possível viés numérico.
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=764.2082 | raw=0.004064
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=806.1507 | raw=-0.006585
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=602.5070 | raw=0.077446
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=805.2586 | raw=-0.032370
+2026-06-05 05:11:54 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.032370) — possível viés numérico.
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=687.3564 | raw=0.079120
+2026-06-05 05:11:54 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.031590 | std=0.039707
+2026-06-05 05:11:54 | INFO     | grupo_A.run07          | Epoch 2800 | MMD²_val=0.031590 | best=0.030259@ck16 no_improve=11/20
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=678.3414 | raw=0.099621
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=699.4255 | raw=0.026375
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=536.3047 | raw=0.045786
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=750.7920 | raw=0.053807
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=811.8451 | raw=-0.036209
+2026-06-05 05:12:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036209) — possível viés numérico.
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=752.2045 | raw=-0.005949
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=770.3436 | raw=-0.026386
+2026-06-05 05:12:03 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.026386) — possível viés numérico.
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=607.2588 | raw=0.088451
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=777.5565 | raw=0.088648
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=692.9095 | raw=0.046522
+2026-06-05 05:12:03 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.046154 | std=0.036440
+2026-06-05 05:12:03 | INFO     | grupo_A.run07          | Epoch 2900 | MMD²_val=0.046154 | best=0.030259@ck16 no_improve=12/20
+2026-06-05 05:12:10 | INFO     | grupo_A.run07          | Epoch 3000/3000 | W=+0.2301 | GP=0.12⚠ | lG=-5.9709 | SNI=ON | lr=6.86e-05
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=633.0460 | raw=0.049351
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=710.8487 | raw=0.012910
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=596.1687 | raw=0.128726
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=577.6233 | raw=-0.006948
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=766.0923 | raw=0.002374
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=747.9955 | raw=0.022249
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=867.9147 | raw=0.054925
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=688.9859 | raw=0.168626
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=795.8227 | raw=0.092548
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=15,m=15 | σ=665.4579 | raw=0.130571
+2026-06-05 05:12:10 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.052138 | std=0.057339
+2026-06-05 05:12:10 | INFO     | grupo_A.run07          | Epoch 3000 | MMD²_val=0.052138 | best=0.030259@ck16 no_improve=13/20
+2026-06-05 05:12:10 | INFO     | grupo_A.run07          | WGAN-GP | 252.3 s | épocas=3000 | best_MMD²_val=0.030259 (ck16)
+2026-06-05 05:12:10 | INFO     | grupo_A.run07          | Melhor Generator restaurado do check 16.
+2026-06-05 05:12:10 | INFO     | grupo_A.run07          | WGAN-GP salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/modelos
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/wgan_gp_loss.png
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR 226Ra    = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR 232Th    = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR 40K      = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR Raeq     = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR Theq     = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR Keq      = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR IG       = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR IA       = 0.0000% [OK]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   BVR IB       = 0.0000% [OK]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-3] BVR: todas as variáveis abaixo de 5% — OK
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-3] BVR salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/bvr_wgan_gp.json
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | WGAN-GP gerou 33 amostras sintéticas.
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ────────────────────────────────────────────────────────────────
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | AVALIAÇÃO — CTGAN      | test=33 | syn=33
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [A] Fidelidade marginal:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   226Ra    KS=0.2121(p=0.453)[PASS] W1=   10.98 Δµ=  3.1% Δσ= 26.7%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   232Th    KS=0.2424(p=0.290)[PASS] W1=   27.84 Δµ= 31.0% Δσ= 67.9%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   40K      KS=0.1515(p=0.851)[PASS] W1=   70.16 Δµ=  3.4% Δσ=  6.6%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq     KS=0.1818(p=0.654)[PASS] W1=   50.05 Δµ= 18.3% Δσ= 49.1%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq     KS=0.2121(p=0.453)[PASS] W1=   48.43 Δµ= 28.2% Δσ= 57.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq      KS=0.1515(p=0.851)[PASS] W1=  614.99 Δµ= 20.5% Δσ= 59.6%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG       KS=0.2424(p=0.290)[PASS] W1=    0.25 Δµ= 28.7% Δσ= 58.5%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA       KS=0.1515(p=0.851)[PASS] W1=    0.06 Δµ=  9.0% Δσ= 31.6%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB       KS=0.1818(p=0.654)[PASS] W1=    0.19 Δµ= 24.4% Δσ= 55.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [B] Estrutura multivariada:
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=711.5435 | raw=-0.036511
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036511) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=1281.4881 | raw=1.199189
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | Sanidade MMD² | (real,real)=0.000000 [≈0] | (real,ruído×10)=1.199189 [>>0]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=687.8945 | raw=0.018568
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=719.8711 | raw=0.024277
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=617.6424 | raw=0.015550
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=654.3812 | raw=-0.012597
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.012597) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=566.3342 | raw=0.043364
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=613.6375 | raw=-0.000633
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=561.3564 | raw=0.002958
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=564.9291 | raw=0.004673
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=614.1593 | raw=0.047922
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=580.3494 | raw=-0.001225
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.010112 | std=0.017055
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   MMD²=0.010112 | Frob(ΔCorr)=3.3914 | R²(Corr)=0.1543
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [C] Fidelidade física:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-3] BVR pré-clipping: todas < 5% — OK
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-4] PCE / nPCE (K=6 índices físicos):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Índice             PCE          nPCE       µ_train  Status
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq         80.866609      0.377718      214.0927  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq         51.121113      0.339736      150.4729  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq        1321.686975      0.473286     2792.5742  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG            0.953537      0.614941        1.5506  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA            0.148923      0.391600        0.3803  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB            0.216924      0.315138        0.6883  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-6] GPCI=0.418737 | PCS=0.581263 (K=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Diagnóstico nPCE_IG] Analisando causas...
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     Tório-232: média real=82.79 sint=57.11 | Δ=31.0%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Diagnóstico nPCE_IG] Verificando correlações...
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     ρ(226Ra,232Th): real=0.6453 sint=0.3353 | Δ=0.3100
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     ρ(226Ra,40K): real=-0.0296 sint=0.2500 | Δ=0.2797
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     ρ(232Th,40K): real=0.0727 sint=0.2735 | Δ=0.2008
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | 
+  ==================================================
+  DIAGNÓSTICO nPCE_IG = 1.0872 (ALTO)
+  ==================================================
+
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |   Causas identificadas:
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Alta discrepância na média de Tório-232 (31.0%)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Correlação 226Ra×232Th muito diferente (Δρ=0.310)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Correlação 226Ra×40K muito diferente (Δρ=0.280)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Correlação 232Th×40K muito diferente (Δρ=0.201)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | 
+  Sugestões de correção:
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Ajustar pré-processamento do ²³²Th: considerar transformação logarítmica
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |   ==================================================
+
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Diagnóstico rápido: μ(²³²Th) real=82.79 sint=57.11 | μ(⁴⁰K) real=639.05 sint=617.28
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Ra/Th | real=0.9062 | sint=1.2728 | Δ=40.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ(I_γ, Ra_eq) | real=0.9995 | sint=0.6738 | Δρ=0.3257 [FLAG: ruído físico detectado]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ por classe (df_test):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   A                    rho_real=0.9990 (n=7)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   AR                   rho_real=1.0000 (n=8)
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   CB                   n=2 — insuficiente.
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   HB                   rho_real=0.9997 (n=4)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PB                   rho_real=0.9992 (n=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PP                   rho_real=0.9997 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   SB                   rho_real=0.9998 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   TSTR R²=0.2347 | RMSE=0.622178 (rel=0.86σ) [ALERTA — ruído físico severo] | TRTS R²=0.5768
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [E] Separabilidade (Discriminador):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Disc AUC] AUC = 0.7397 | IC95%: [0.5936, 0.8591] | moderadamente separável
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | 
+============================================================
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | RESUMO — CTGAN
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ============================================================
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PCS: 0.5813 | GPCI: 0.4187
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   TSTR R²: 0.2347 | RMSE: 0.622178
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Disc AUC: 0.7397 (IC95%: [0.5936-0.8591])
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   nPCE_IG: 1.0872
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Causas: Alta discrepância na média de Tório-232 (31.0%), Correlação 226Ra×232Th muito diferente (Δρ=0.310)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Δ(Ra/Th): 40.5%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ============================================================
+
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ────────────────────────────────────────────────────────────────
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | AVALIAÇÃO — TVAE       | test=33 | syn=33
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [A] Fidelidade marginal:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   226Ra    KS=0.2424(p=0.290)[PASS] W1=   16.56 Δµ= 11.1% Δσ= 51.9%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   232Th    KS=0.2424(p=0.290)[PASS] W1=   31.03 Δµ= 29.4% Δσ= 64.2%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   40K      KS=0.2121(p=0.453)[PASS] W1=   65.06 Δµ=  9.2% Δσ=  1.0%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq     KS=0.2727(p=0.173)[PASS] W1=   52.52 Δµ= 12.5% Δσ= 60.5%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq     KS=0.2424(p=0.290)[PASS] W1=   46.45 Δµ= 17.8% Δσ= 78.5%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq      KS=0.1818(p=0.654)[PASS] W1=  649.64 Δµ= 13.8% Δσ= 64.3%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG       KS=0.3030(p=0.097)[PASS] W1=    0.22 Δµ= 15.1% Δσ= 72.8%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA       KS=0.3030(p=0.097)[PASS] W1=    0.09 Δµ=  0.1% Δσ= 55.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB       KS=0.3333(p=0.050)[PASS] W1=    0.20 Δµ= 13.9% Δσ= 76.6%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [B] Estrutura multivariada:
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=711.5435 | raw=-0.036511
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036511) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=1281.2827 | raw=1.198852
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | Sanidade MMD² | (real,real)=0.000000 [≈0] | (real,ruído×10)=1.198852 [>>0]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=598.6569 | raw=0.042096
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=625.8413 | raw=0.045398
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=602.2394 | raw=0.011530
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=612.3254 | raw=0.013951
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=613.3734 | raw=0.057371
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=609.8281 | raw=0.050655
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=524.7278 | raw=0.112014
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=584.3190 | raw=0.104596
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=651.2952 | raw=0.019296
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=611.6134 | raw=-0.013833
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.013833) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.043747 | std=0.036057
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   MMD²=0.043747 | Frob(ΔCorr)=3.5165 | R²(Corr)=0.2337
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [C] Fidelidade física:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-3] BVR pré-clipping: todas < 5% — OK
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-4] PCE / nPCE (K=6 índices físicos):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Índice             PCE          nPCE       µ_train  Status
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq         78.794010      0.368037      214.0927  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq         34.961748      0.232346      150.4729  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq        1162.849352      0.416408     2792.5742  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG            0.862014      0.555917        1.5506  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA            0.130683      0.343638        0.3803  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB            0.148740      0.216084        0.6883  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-6] GPCI=0.355405 | PCS=0.644595 (K=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Diagnóstico nPCE_IG] Analisando causas...
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     Tório-232: média real=82.79 sint=58.47 | Δ=29.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Diagnóstico nPCE_IG] Verificando correlações...
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     ρ(226Ra,232Th): real=0.6453 sint=-0.1365 | Δ=0.7818
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     P95(Rádio-226): real=158.67 sint=106.97 | ratio=0.67
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     P95(Tório-232): real=146.00 sint=85.58 | ratio=0.59
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | 
+  ==================================================
+  DIAGNÓSTICO nPCE_IG = 0.9829 (ALTO)
+  ==================================================
+
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |   Causas identificadas:
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Alta discrepância na média de Tório-232 (29.4%)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Correlação 226Ra×232Th muito diferente (Δρ=0.782)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Cauda superior de Rádio-226 distorcida (P95_syn/P95_real=0.67)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Cauda superior de Tório-232 distorcida (P95_syn/P95_real=0.59)
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | 
+  Sugestões de correção:
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Ajustar pré-processamento do ²³²Th: considerar transformação logarítmica
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |     • Aumentar n_quantiles do QuantileTransformer (atual=61) para preservar caudas
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          |   ==================================================
+
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Diagnóstico rápido: μ(²³²Th) real=82.79 sint=58.47 | μ(⁴⁰K) real=639.05 sint=697.82
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Ra/Th | real=0.9062 | sint=1.1409 | Δ=25.9%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ(I_γ, Ra_eq) | real=0.9995 | sint=0.8253 | Δρ=0.1742 [FLAG: ruído físico detectado]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ por classe (df_test):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   A                    rho_real=0.9990 (n=7)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   AR                   rho_real=1.0000 (n=8)
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   CB                   n=2 — insuficiente.
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   HB                   rho_real=0.9997 (n=4)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PB                   rho_real=0.9992 (n=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PP                   rho_real=0.9997 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   SB                   rho_real=0.9998 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   TSTR R²=0.2986 | RMSE=0.595642 (rel=0.82σ) [ALERTA — ruído físico severo] | TRTS R²=0.8317
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [E] Separabilidade (Discriminador):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   [Disc AUC] AUC = 0.7309 | IC95%: [0.5894, 0.8749] | moderadamente separável
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | 
+============================================================
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | RESUMO — TVAE
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ============================================================
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PCS: 0.6446 | GPCI: 0.3554
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   TSTR R²: 0.2986 | RMSE: 0.595642
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Disc AUC: 0.7309 (IC95%: [0.5894-0.8749])
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   nPCE_IG: 0.9829
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Causas: Alta discrepância na média de Tório-232 (29.4%), Correlação 226Ra×232Th muito diferente (Δρ=0.782)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Δ(Ra/Th): 25.9%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ============================================================
+
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | ────────────────────────────────────────────────────────────────
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | AVALIAÇÃO — WGAN-GP    | test=33 | syn=33
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [A] Fidelidade marginal:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   226Ra    KS=0.1212(p=0.973)[PASS] W1=   14.21 Δµ=  8.0% Δσ= 35.1%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   232Th    KS=0.2424(p=0.290)[PASS] W1=   34.10 Δµ= 38.7% Δσ= 81.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   40K      KS=0.1818(p=0.654)[PASS] W1=   71.01 Δµ=  4.6% Δσ=  1.3%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq     KS=0.2424(p=0.290)[PASS] W1=   58.25 Δµ= 21.8% Δσ= 68.8%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq     KS=0.2121(p=0.453)[PASS] W1=   40.25 Δµ= 21.4% Δσ= 68.0%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq      KS=0.3030(p=0.097)[PASS] W1=  840.72 Δµ= 27.0% Δσ= 78.3%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG       KS=0.2121(p=0.453)[PASS] W1=    0.20 Δµ= 20.5% Δσ= 66.5%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA       KS=0.1212(p=0.973)[PASS] W1=    0.07 Δµ=  8.3% Δσ= 35.4%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB       KS=0.2121(p=0.453)[PASS] W1=    0.17 Δµ= 19.6% Δσ= 65.9%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [B] Estrutura multivariada:
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=711.5435 | raw=-0.036511
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.036511) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=1285.0239 | raw=1.200241
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | Sanidade MMD² | (real,real)=0.000000 [≈0] | (real,ruído×10)=1.200241 [>>0]
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=546.2783 | raw=0.081130
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=676.6964 | raw=0.027774
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=561.6532 | raw=0.022885
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=580.3494 | raw=0.019151
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=626.1929 | raw=-0.009427
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=616.6061 | raw=0.039028
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=575.8367 | raw=-0.017185
+2026-06-05 05:12:11 | WARNING  | grupo_A.run07          | [M-10] MMD² negativo (-0.017185) — possível viés numérico.
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=549.5788 | raw=-0.000323
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=668.0159 | raw=0.041841
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² | n=33,m=33 | σ=507.5335 | raw=0.060674
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          | [M-10] MMD² bootstrap | B=10 | median=0.025330 | std=0.025777
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   MMD²=0.025330 | Frob(ΔCorr)=2.1999 | R²(Corr)=0.4789
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [C] Fidelidade física:
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-3] BVR pré-clipping: todas < 5% — OK
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-4] PCE / nPCE (K=6 índices físicos):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Índice             PCE          nPCE       µ_train  Status
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Raeq         21.660933      0.101175      214.0927  [AVISO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Theq         14.953530      0.099377      150.4729  [OK]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Keq         591.960213      0.211977     2792.5742  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IG            0.730618      0.471179        1.5506  [ALTO]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IA            0.008436      0.022184        0.3803  [OK]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   IB            0.067890      0.098628        0.6883  [OK]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-6] GPCI=0.167420 | PCS=0.832580 (K=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   Ra/Th | real=0.9062 | sint=1.3604 | Δ=50.1%
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ(I_γ, Ra_eq) | real=0.9995 | sint=0.9876 | Δρ=0.0119 [OK]
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [M-7] ρ por classe (df_test):
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   A                    rho_real=0.9990 (n=7)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   AR                   rho_real=1.0000 (n=8)
+2026-06-05 05:12:11 | DEBUG    | grupo_A.run07          |   CB                   n=2 — insuficiente.
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   HB                   rho_real=0.9997 (n=4)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PB                   rho_real=0.9992 (n=6)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   PP                   rho_real=0.9997 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          |   SB                   rho_real=0.9998 (n=3)
+2026-06-05 05:12:11 | INFO     | grupo_A.run07          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   TSTR R²=0.2501 | RMSE=0.615871 (rel=0.85σ) [ALERTA — ruído físico severo] | TRTS R²=0.9829
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | [E] Separabilidade (Discriminador):
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   [Disc AUC] AUC = 0.6662 | IC95%: [0.5555, 0.7993] | moderadamente separável
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | 
+============================================================
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | RESUMO — WGAN-GP
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | ============================================================
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   PCS: 0.8326 | GPCI: 0.1674
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   TSTR R²: 0.2501 | RMSE: 0.615871
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   Disc AUC: 0.6662 (IC95%: [0.5555-0.7993])
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          |   Δ(Ra/Th): 50.1%
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | ============================================================
+
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | CSV sintético: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/sintetico_ctgan.csv
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | CSV sintético: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/sintetico_tvae.csv
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | CSV sintético: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/sintetico_wgan_gp.csv
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | Métricas salvas: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/metricas.csv
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | 
+====================================================================================================
+  RESUMO — GRUPO A
+====================================================================================================
+ Modelo  run_id  seed  KS_médio  KS_pass_%  W1_médio     MMD²  Frob(ΔCorr)  R²(Corr)  PCE_Raeq  nPCE_Raeq  PCE_Theq  nPCE_Theq     PCE_Keq  nPCE_Keq   PCE_IG  nPCE_IG   PCE_IA  nPCE_IA   PCE_IB  nPCE_IB     GPCI      PCS  Δ(Ra/Th)_%  ρ(IG,Raeq)_real  ρ(IG,Raeq)_sint  Δρ(IG,Raeq)  TSTR_R²(IG)  TSTR_RMSE(IG)  TRTS_R²(IG)  Disc_AUC
+  CTGAN       7  6042    0.1919      100.0   91.4392 0.010112       3.3914    0.1543 80.866609   0.377718 51.121113   0.339736 1321.686975  0.473286 0.953537 0.614941 0.148923 0.391600 0.216924 0.315138 0.418737 0.581263       40.45           0.9995           0.6738       0.3257       0.2347       0.622178       0.5768    0.7397
+   TVAE       7  6042    0.2592      100.0   95.7529 0.043747       3.5165    0.2337 78.794010   0.368037 34.961748   0.232346 1162.849352  0.416408 0.862014 0.555917 0.130683 0.343638 0.148740 0.216084 0.355405 0.644595       25.90           0.9995           0.8253       0.1742       0.2986       0.595642       0.8317    0.7309
+WGAN-GP       7  6042    0.2054      100.0  117.6622 0.025330       2.1999    0.4789 21.660933   0.101175 14.953530   0.099377  591.960213  0.211977 0.730618 0.471179 0.008436 0.022184 0.067890 0.098628 0.167420 0.832580       50.12           0.9995           0.9876       0.0119       0.2501       0.615871       0.9829    0.6662
+====================================================================================================
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | Gerando visualizações em: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07
+2026-06-05 05:12:12 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/violins.png
+2026-06-05 05:12:14 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/corr_heatmaps.png
+2026-06-05 05:12:14 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/pca.png
+2026-06-05 05:12:14 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/scatter_RaRa_232Th.png
+2026-06-05 05:12:14 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/scatter_IG_Raeq.png
+2026-06-05 05:12:15 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/indices_regulatorios.png
+2026-06-05 05:12:15 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/physical_fidelity_nPCE.png
+2026-06-05 05:12:15 | INFO     | grupo_A.run07          | Plot salvo: /home/laasc/NancyB_linux/testes_gan/script_group_A/outputs_grupo_A_v6/run_07/physical_fidelity_GPCI_PCS.png
+2026-06-05 05:12:15 | INFO     | grupo_A.run07          | Visualizações concluídas.
+2026-06-05 05:12:15 | INFO     | grupo_A.run07          | Run 7/10 concluída.

@@ -29,3 +29,94 @@ python inference_model_A.py --model all --n_samples 500
 
 # Especifique um diretório diferente se necessário
 python inference_model_A.py --model wgan --n_samples 500 --model_dir ./outputs_grupo_A_2/run_01/modelos
+
+
+
+
+
+python train_group_A_v2.py --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --grid_search ./grid_search \
+    --repeat 1 \
+    --log_transform_ra \
+    --output ./outputs_exp6
+
+
+    python train_group_A_v2.py --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --grid_search ./grid_search \
+    --repeat 1 \
+    --log_transform_ra
+
+
+# agora com mudanças:
+
+python train_group_A_v3.py \
+    --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_A_v7_test \
+    --repeats 2 \
+    --es_patience 5 \
+    --es_min_delta 0.001 \
+    --log_transform_ra
+
+
+
+python train_group_A_v3.py \
+    --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_A_v8 \
+    --repeats 10 \
+    --es_patience 8 \
+    --es_min_delta 0.001 \
+    --log_transform_ra
+
+
+
+
+python train_group_A_v3.py \
+    --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_A_v10 \
+    --repeats 10 \
+    --es_patience 5 \
+    --es_min_delta 0.001 \
+    --log_transform_ra \
+    --log_transform_th \
+    --n_quantiles 500
+
+
+
+
+
+
+
+#  Final:
+
+
+
+
+####   FINAL:
+
+python train_group_A_v3.py \
+    --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_A_final \
+    --repeats 10 \
+    --es_patience 5 \
+    --es_min_delta 0.001 \
+    --log_transform_ra \
+    --log_transform_th \
+    --n_quantiles 500
+
+
+
+
+
+
+
+    O QuantileTransformer com n_quantiles=61 (limitado pelo tamanho amostral de N_eff=61)
+    comprime as caudas das distribuições, afetando particularmente a estimativa do ²²⁶Ra pelo
+     WGAN-GP. A aplicação de log1p no ²²⁶Ra antes do QT produziu melhoria marginal (PCS: 0.793 → 0.794),
+     mas não resolveu completamente a distorção da cauda superior.
+    Esta é uma limitação fundamental de trabalhos com amostras pequenas (N=61 para treino efetivo).
