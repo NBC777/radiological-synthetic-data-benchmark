@@ -206,6 +206,8 @@ python train_group_A_v3.py --mode grid_search_wgan --data ../Data/Tabela_clean_r
 # Group A full grid search (all models sequentially)
 python train_group_A_v3.py --mode grid_search_all --data ../Data/Tabela_clean_radionuclideus.csv
 
+```
+
 # Note: Grid search for Group B requires manual configuration within the script
 ---
 ## Directory Structure After Execution
