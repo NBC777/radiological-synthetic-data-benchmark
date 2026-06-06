@@ -1,3 +1,67 @@
+# Radiological Synthetic Data Benchmark
+
+[![Python](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0-red.svg)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data: A Benchmark in Low-Sample Scientific Settings**
+
+This repository contains the complete experimental pipeline for the benchmark study evaluating unconditional (Group A) and conditional (Group B) generative models for synthetic radiological data generation in low-sample regimes ($N=109$ samples, $d=9$ features, $C=7$ material classes).
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#overview)
+- [Repository Structure](#repository-structure)
+- [Models Evaluated](#models-evaluated)
+- [Key Findings](#key-findings)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [Group A (Unconditional Models)](#group-a-unconditional-models)
+  - [Group B (Conditional Models)](#group-b-conditional-models)
+  - [Grid Search](#grid-search)
+- [Evaluation Metrics](#evaluation-metrics)
+- [Output Structure](#output-structure)
+- [Reproducibility](#reproducibility)
+- [Citation](#citation)
+- [License](#license)
+
+---
+
+## Overview
+
+This benchmark evaluates six generative models for synthetic tabular data generation in the domain of **radiological risk assessment**. The dataset comprises 109 samples of natural and building materials with measurements of three primary radionuclides ($^{226}$Ra, $^{232}$Th, $^{40}$K) and six derived radiological indices.
+
+**Key challenges addressed:**
+- Extreme data scarcity ($N_{\text{eff}} = 60-61$ after validation split)
+- Preservation of deterministic physical equations (Raeq, Iγ, Iα, IBRA)
+- Class-conditional generation for seven material types
+- Robust evaluation with 10 independent runs per model
+
+
+---
+
+## Repository Structure
+
+radiological-synthetic-data-benchmark/
+├── script_group_A/
+│ ├── train_group_A_v3.py # Main script for unconditional models
+│ ├── grid_search/ # Best hyperparameters (JSON files)
+│ │ ├── best_params_ctgan.json
+│ │ ├── best_params_tvae.json
+│ │ └── best_params_wgan-gp.json
+│ └── outputs_group_A_final/ # Results directory (created at runtime)
+│
+├── script_group_B/
+│ ├── train_grupo_B_v3.py # Main script for conditional models
+│ └── outputs_grupo_B_v3/ # Results directory (created at runtime)
+│
+├── data/
+│ └── Tabela_clean_radionuclideus.csv # Input dataset (109 samples)
+│
+└── README.md
+
 
 ---
 
@@ -68,3 +132,79 @@ conda activate radbench
 pip install torch==2.0.0 torchvision==0.15.0 --index-url https://download.pytorch.org/whl/cu118
 pip install sdv==1.9.0 scikit-learn==1.3.0 scipy==1.11.0 pandas==2.0.0
 pip install numpy matplotlib seaborn joblib
+
+
+
+Usage
+Data Preparation
+
+Place your dataset (CSV format) with the following columns:
+
+    Primary activities: 226Ra, 232Th, 40K (Bq/kg)
+
+    Derived indices: Raeq, Theq, Keq, IG, IA, IB
+
+    Class label: Material (for stratified splits and conditional models)
+
+Default path: ../Data/Tabela_clean_radionuclideus.csv
+Group A (Unconditional Models)
+bash
+
+cd script_group_A
+
+# Basic training with 10 repetitions
+python train_group_A_v3.py --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_group_A_final \
+    --repeats 10
+
+# With log transformations (recommended for ²²⁶Ra and ²³²Th)
+python train_group_A_v3.py --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_group_A_final \
+    --repeats 10 \
+    --log_transform_ra \
+    --log_transform_th
+
+# With custom hyperparameters (using grid search results)
+python train_group_A_v3.py --mode train \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_group_A_final \
+    --repeats 10 \
+    --grid_search ./grid_search \
+    --es_patience 5 \
+    --es_min_delta 0.001
+
+Group B (Conditional Models)
+bash
+
+cd script_group_B
+
+# Basic training with 10 repetitions
+python train_grupo_B_v3.py \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_B_v3 \
+    --repeats 10
+
+# With custom SNI configuration
+python train_grupo_B_v3.py \
+    --data ../Data/Tabela_clean_radionuclideus.csv \
+    --output ./outputs_grupo_B_v3 \
+    --repeats 10 \
+    --sni_phi_cvae 0.50 \
+    --sni_phi_ctabgan 0.08 \
+    --sni_sigma 0.05
+
+Grid Search
+bash
+
+# Group A grid search (individual models)
+python train_group_A_v3.py --mode grid_search_ctgan --data ../Data/Tabela_clean_radionuclideus.csv
+python train_group_A_v3.py --mode grid_search_tvae --data ../Data/Tabela_clean_radionuclideus.csv
+python train_group_A_v3.py --mode grid_search_wgan --data ../Data/Tabela_clean_radionuclideus.csv
+
+# Group A full grid search (all models sequentially)
+python train_group_A_v3.py --mode grid_search_all --data ../Data/Tabela_clean_radionuclideus.csv
+
+# Note: Grid search for Group B requires manual configuration within the script
+
