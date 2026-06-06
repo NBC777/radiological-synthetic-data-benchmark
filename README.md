@@ -208,5 +208,49 @@ python train_group_A_v3.py --mode grid_search_all --data ../Data/Tabela_clean_ra
 
 # Note: Grid search for Group B requires manual configuration within the script
 
+## Directory Structure After Execution
+outputs_group_A_final/
+├── run_01/
+│   ├── metricas.csv                    # All evaluation metrics for this run
+│   ├── modelos/
+│   │   ├── ctgan.pkl                   # Trained CTGAN model
+│   │   ├── tvae.pkl                    # Trained TVAE model
+│   │   └── wgan_gp_generator_best.pt   # Best WGAN-GP generator
+│   ├── bvr_ctgan.json                  # Boundary Violation Rates (pre-clipping)
+│   ├── bvr_tvae.json
+│   ├── bvr_wgan_gp.json
+│   ├── sintetico_ctgan.csv             # Generated synthetic samples
+│   ├── sintetico_tvae.csv
+│   ├── sintetico_wgan_gp.csv
+│   ├── violins.png                     # Violin plots (marginal distributions)
+│   ├── corr_heatmaps.png               # Correlation matrices comparison
+│   ├── pca.png                         # PCA projection (real vs synthetic)
+│   ├── scatter_IG_Raeq.png             # Physical relationship scatter plots
+│   ├── indices_regulatorios.png        # Box plots vs regulatory limits
+│   ├── physical_fidelity_nPCE.png      # nPCE bar chart by index
+│   └── physical_fidelity_GPCI_PCS.png  # GPCI and PCS comparison
+├── run_02/ ... run_10/                 # Additional runs
+├── reproducibility_summary.csv         # Mean ± std across 10 runs
+├── all_runs_summary.json               # Complete per-run results (JSON)
+└── pcs_group_a_summary.json            # PCS statistics for conditioning premium
+
+## Reproducibility
+Fixed Random Seeds
 
 
+Group	Base Seed	Run Seeds
+Group A	42	42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042
+Group B	3042	3042, 4042, 5042, 6042, 7042, 8042, 9042, 10042, 11042, 12042
+
+
+#  Citation
+
+If you use this code, data, or results in your research, please cite:
+@article{silva2025radiological,
+  title = {Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data: A Benchmark in Low-Sample Scientific Settings},
+  author = {Silva, N. C. and [others]},
+  journal = {[Journal Name]},
+  year = {2025},
+  note = {Under review},
+  url = {https://github.com/nbc777/radiological-synthetic-data-benchmark}
+}
