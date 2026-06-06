@@ -2,10 +2,17 @@
 Script de Inferência para Modelos Não Condicionais (CTGAN, TVAE, WGAN-GP)
 
 Uso:
-    python inference_models.py --model ctgan --n_samples 500
-    python inference_models.py --model tvae --n_samples 1000 --output dados_sinteticos.csv
-    python inference_models.py --model wgan --n_samples 500 --use_best
-    python inference_models.py --model all --n_samples 500
+    # Inferir usando a pasta modelos de uma run específica
+    python inference_model_A.py --model_dir ./outputs_group_A_final/run_05/modelos --n_samples 500
+
+    # Inferir apenas CTGAN
+    python inference_model_A.py --model_dir ./outputs_group_A_final/run_05/modelos --model ctgan --n_samples 1000
+
+    # Inferir apenas WGAN-GP com modelo final (não best)
+    python inference_model_A.py --model_dir ./outputs_group_A_final/run_02/modelos --model wgan --no_best --n_samples 500
+
+    # Inferir todos os modelos e salvar em pasta específica
+    python inference_model_A.py --model_dir ./outputs_group_A_final/run_10/modelos --n_samples 500 --output ./meus_dados_sinteticos
 """
 
 import os
@@ -17,51 +24,35 @@ import torch
 import torch.nn as nn
 import joblib
 from datetime import datetime
+from typing import Dict, Optional, Tuple
+# ============================================================
+from sklearn.preprocessing import QuantileTransformer
+
 # ============================================================
 # CONFIGURAÇÕES
 # ============================================================
 
-# Diretórios (ajuste conforme sua estrutura)
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# CORRIGIDO: Path correto para os outputs do treinamento
-PATH_COMPARE = os.path.join(SCRIPT_DIR, 'outputs_grupo_A_2', 'run_01')
-OUTPUT_DIR = os.path.join(SCRIPT_DIR, "inference")
-
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-MODEL_DIR = os.path.join(PATH_COMPARE, "modelos")
-
-# Colunas contínuas (definido UMA única vez)
 CONTINUOUS_COLS = ["226Ra", "232Th", "40K", "Raeq", "Theq", "Keq", "IG", "IA", "IB"]
 
-print(f'[INFO] SCRIPT_DIR: {SCRIPT_DIR}')
-print(f'[INFO] MODEL_DIR: {MODEL_DIR}')
-print(f'[INFO] OUTPUT_DIR: {OUTPUT_DIR}')
+# ============================================================
+# IMPORTS OPCIONAIS (SDV)
+# ============================================================
 
-# Verifica se o diretório existe
-if not os.path.exists(MODEL_DIR):
-    print(f"[ERRO] Diretório de modelos não encontrado: {MODEL_DIR}")
-    print(f"[INFO] Conteúdo de {SCRIPT_DIR}:")
-    for f in os.listdir(SCRIPT_DIR):
-        print(f"  - {f}")
-    sys.exit(1)
+try:
+    from sdv.single_table import CTGANSynthesizer, TVAESynthesizer
 
-# Lista modelos disponíveis
-print(f"[INFO] Modelos encontrados:")
-for f in os.listdir(MODEL_DIR):
-    if f.endswith('.pkl') or f.endswith('.pt'):
-        print(f"  - {f}")
+    SDV_OK = True
+except ImportError:
+    SDV_OK = False
+    print("[AVISO] SDV não instalado. CTGAN e TVAE não estarão disponíveis.")
 
-
-from sdv.single_table import TVAESynthesizer
 
 # ============================================================
-# DEFINIÇÃO DAS REDES DO WGAN-GP (mesmas do treinamento)
+# DEFINIÇÃO DAS REDES DO WGAN-GP
 # ============================================================
 
 class WGenerator(nn.Module):
-    """Generator do WGAN-GP"""
+    """Generator do WGAN-GP - mesma arquitetura do treinamento"""
 
     def __init__(self, latent_dim: int, out_dim: int, hidden: int = 256):
         super().__init__()
@@ -77,94 +68,88 @@ class WGenerator(nn.Module):
 
 
 # ============================================================
-# FUNÇÕES DE INFERÊNCIA
+# FUNÇÕES DE CARREGAMENTO
 # ============================================================
 
-def load_ctgan_model(model_dir: str = MODEL_DIR):
-    """
-    Carrega o modelo CTGAN treinado.
+def load_transform_info(model_dir: str) -> dict:
+    """Carrega informações de transformação (log1p, etc.) do diretório da run."""
+    transform_info = {
+        "log_transform_ra": False,
+        "log_transform_th": False,
+        "n_quantiles_effective": 61,
+    }
 
-    Args:
-        model_dir: Diretório onde o modelo está salvo
+    # Procura transform_info.pkl no diretório da run (pai do modelos)
+    run_dir = os.path.dirname(model_dir)
+    transform_info_paths = [
+        os.path.join(run_dir, "transform_info.pkl"),
+        os.path.join(model_dir, "transform_info.pkl"),
+    ]
 
-    Returns:
-        synth: objeto CTGANSynthesizer carregado
-    """
-    from sdv.single_table import CTGANSynthesizer
+    for path in transform_info_paths:
+        if os.path.exists(path):
+            print(f"  Carregando transform_info de: {path}")
+            saved_info = joblib.load(path)
+            transform_info.update(saved_info)
+            return transform_info
+
+    # Se não encontrou, tenta inferir do run.log
+    log_path = os.path.join(run_dir, "run.log")
+    if os.path.exists(log_path):
+        try:
+            with open(log_path, 'r') as f:
+                log_content = f.read()
+                if "log1p(²²⁶Ra)=ON" in log_content:
+                    transform_info["log_transform_ra"] = True
+                if "log1p(²³²Th)=ON" in log_content:
+                    transform_info["log_transform_th"] = True
+        except Exception:
+            pass
+
+    return transform_info
+
+
+def load_ctgan_model(model_dir: str):
+    """Carrega o modelo CTGAN."""
+    if not SDV_OK:
+        raise ImportError("SDV não instalado")
 
     model_path = os.path.join(model_dir, "ctgan.pkl")
-
     if not os.path.exists(model_path):
-        raise FileNotFoundError(f"Modelo CTGAN não encontrado: {model_path}")
+        raise FileNotFoundError(f"CTGAN não encontrado: {model_path}")
 
-    print(f"[INFO] Carregando CTGAN: {model_path}")
-    synth = CTGANSynthesizer.load(model_path)
-    print(f"[INFO] CTGAN carregado com sucesso!")
-
-    return synth
+    print(f"  Carregando CTGAN: {model_path}")
+    return CTGANSynthesizer.load(model_path)
 
 
-def load_tvae_model(model_dir: str = MODEL_DIR):
-    """
-    Carrega o modelo TVAE treinado.
+def load_tvae_model(model_dir: str):
+    """Carrega o modelo TVAE."""
+    if not SDV_OK:
+        raise ImportError("SDV não instalado")
 
-    Args:
-        model_dir: Diretório onde o modelo está salvo
-
-    Returns:
-        synth: objeto TVAESynthesizer carregado
-    """
     model_path = os.path.join(model_dir, "tvae.pkl")
-
     if not os.path.exists(model_path):
-        # Tenta outros nomes
-        alt_paths = [
-            os.path.join(model_dir, "tvae_64.pkl"),
-            os.path.join(model_dir, "tvae_128.pkl"),
-            os.path.join(model_dir, "tvae_256.pkl"),
-        ]
-        for alt in alt_paths:
-            if os.path.exists(alt):
-                model_path = alt
-                break
-        else:
-            raise FileNotFoundError(f"Modelo TVAE não encontrado em: {model_dir}")
+        raise FileNotFoundError(f"TVAE não encontrado: {model_path}")
 
-    print(f"[INFO] Carregando TVAE: {model_path}")
-    synth = TVAESynthesizer.load(model_path)
-    print(f"[INFO] TVAE carregado com sucesso!")
+    print(f"  Carregando TVAE: {model_path}")
+    return TVAESynthesizer.load(model_path)
 
-    return synth
 
-def load_wgan_model(model_dir: str = MODEL_DIR, use_best: bool = True):
-    """
-    Carrega o modelo WGAN-GP treinado.
-
-    Args:
-        model_dir: Diretório onde o modelo está salvo
-        use_best: Se True, carrega o melhor checkpoint
-                  Se False, tenta carregar o modelo final
-
-    Returns:
-        G: Generator model
-        qt: QuantileTransformer
-        metadata: dicionário com informações do modelo
-    """
+def load_wgan_model(model_dir: str, use_best: bool = True):
+    """Carrega o modelo WGAN-GP."""
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     if use_best:
         model_path = os.path.join(model_dir, "wgan_gp_generator_best.pt")
         if not os.path.exists(model_path):
-            print(f"[AVISO] Melhor checkpoint não encontrado: {model_path}")
-            print(f"[INFO] Tentando modelo final...")
             model_path = os.path.join(model_dir, "wgan_gp_generator.pt")
     else:
         model_path = os.path.join(model_dir, "wgan_gp_generator.pt")
 
     if not os.path.exists(model_path):
-        raise FileNotFoundError(f"Modelo WGAN-GP não encontrado: {model_path}")
+        raise FileNotFoundError(f"WGAN-GP não encontrado: {model_path}")
 
-    print(f"[INFO] Carregando WGAN-GP: {model_path}")
+    print(f"  Carregando WGAN-GP: {model_path}")
     ckpt = torch.load(model_path, map_location="cpu")
 
     # Carrega QuantileTransformer
@@ -184,224 +169,211 @@ def load_wgan_model(model_dir: str = MODEL_DIR, use_best: bool = True):
         "latent_dim": ckpt["latent_dim"],
         "hidden": ckpt["hidden"],
         "data_dim": ckpt["data_dim"],
-        "best_mmd2_val": ckpt.get("best_mmd2_val", None),
-        "best_check": ckpt.get("best_check", None),
-        "sni_phi": ckpt.get("sni_phi", None),
-        "sni_sigma": ckpt.get("sni_sigma", None),
         "device": device,
     }
 
-    print(f"[INFO] WGAN-GP carregado com sucesso!")
-    print(f"  - latent_dim: {metadata['latent_dim']}")
-    print(f"  - hidden: {metadata['hidden']}")
-    print(f"  - device: {metadata['device']}")
-    if metadata['best_mmd2_val']:
-        print(f"  - best MMD²_val: {metadata['best_mmd2_val']:.6f}")
-    if metadata['sni_sigma']:
-        print(f"  - SNI sigma: {metadata['sni_sigma']}")
-
     return G, qt, metadata
 
+
+# ============================================================
+# FUNÇÕES DE GERAÇÃO
+# ============================================================
+
+def inverse_transform_wgan(X_norm: np.ndarray, qt: QuantileTransformer,
+                           transform_info: dict) -> pd.DataFrame:
+    """Aplica transformação inversa completa (QT + log1p inverso)."""
+    # Passo 1: Inversão do QuantileTransformer
+    X_recovered = qt.inverse_transform(X_norm)
+
+    # Cria DataFrame
+    df = pd.DataFrame(X_recovered, columns=CONTINUOUS_COLS)
+
+    # Passo 2: Inversão do log1p se aplicado (²²⁶Ra)
+    if transform_info.get('log_transform_ra', False):
+        df["226Ra"] = np.expm1(df["226Ra"])
+
+    # Passo 3: Inversão do log1p se aplicado (²³²Th)
+    if transform_info.get('log_transform_th', False):
+        df["232Th"] = np.expm1(df["232Th"])
+
+    # Passo 4: Clipping para não-negatividade
+    df = np.clip(df, 0.0, None)
+
+    return df
+
+
 def generate_ctgan(synth, n_samples: int) -> pd.DataFrame:
-    """
-    Gera amostras sintéticas usando CTGAN.
-
-    Args:
-        synth: modelo CTGAN carregado
-        n_samples: número de amostras a gerar
-
-    Returns:
-        df_syn: DataFrame com dados sintéticos
-    """
-    print(f"[INFO] Gerando {n_samples} amostras com CTGAN...")
+    """Gera amostras sintéticas usando CTGAN."""
+    print(f"  Gerando {n_samples} amostras com CTGAN...")
     df_syn = synth.sample(num_rows=n_samples)
 
-    # Garante que as colunas estão na ordem correta
     for col in CONTINUOUS_COLS:
         if col not in df_syn.columns:
-            print(f"[AVISO] Coluna {col} não encontrada, adicionando com zeros")
             df_syn[col] = 0.0
 
     df_syn = df_syn[CONTINUOUS_COLS]
 
-    # Garante valores não negativos (radionuclídeos não podem ser negativos)
     for col in df_syn.columns:
         df_syn[col] = np.clip(df_syn[col], 0, None)
 
-    print(f"[INFO] Geradas {len(df_syn)} amostras")
     return df_syn
+
+
 def generate_tvae(synth, n_samples: int) -> pd.DataFrame:
-    """
-    Gera amostras sintéticas usando TVAE.
-
-    Args:
-        synth: modelo TVAE carregado
-        n_samples: número de amostras a gerar
-
-    Returns:
-        df_syn: DataFrame com dados sintéticos
-    """
-    print(f"[INFO] Gerando {n_samples} amostras com TVAE...")
+    """Gera amostras sintéticas usando TVAE."""
+    print(f"  Gerando {n_samples} amostras com TVAE...")
     df_syn = synth.sample(num_rows=n_samples)
 
-    # Garante que as colunas estão na ordem correta
     for col in CONTINUOUS_COLS:
         if col not in df_syn.columns:
-            print(f"[AVISO] Coluna {col} não encontrada, adicionando com zeros")
             df_syn[col] = 0.0
 
     df_syn = df_syn[CONTINUOUS_COLS]
 
-    # Garante valores não negativos
     for col in df_syn.columns:
         df_syn[col] = np.clip(df_syn[col], 0, None)
 
-    print(f"[INFO] Geradas {len(df_syn)} amostras")
     return df_syn
 
 
-def generate_wgan(G, qt, metadata, n_samples: int) -> pd.DataFrame:
-    """
-    Gera amostras sintéticas usando WGAN-GP.
-
-    Args:
-        G: Generator model carregado
-        qt: QuantileTransformer para reverter normalização
-        metadata: dicionário com informações do modelo
-        n_samples: número de amostras a gerar
-
-    Returns:
-        df_syn: DataFrame com dados sintéticos
-    """
+def generate_wgan(G, qt, transform_info, metadata, n_samples: int) -> pd.DataFrame:
+    """Gera amostras sintéticas usando WGAN-GP."""
     device = metadata["device"]
     latent_dim = metadata["latent_dim"]
 
-    print(f"[INFO] Gerando {n_samples} amostras com WGAN-GP...")
+    print(f"  Gerando {n_samples} amostras com WGAN-GP...")
 
     with torch.no_grad():
         z = torch.randn(n_samples, latent_dim, device=device)
         fake = G(z).cpu().numpy()
 
-    # Reverte normalização
-    recovered = qt.inverse_transform(fake)
-    df_syn = pd.DataFrame(np.clip(recovered, 0.0, None), columns=CONTINUOUS_COLS)
+    return inverse_transform_wgan(fake, qt, transform_info)
 
-    print(f"[INFO] Geradas {len(df_syn)} amostras")
-    return df_syn
 
-def inference(model_name: str, n_samples: int = 500, output_path: str = None,
-              use_best: bool = True, model_dir: str = MODEL_DIR) -> pd.DataFrame:
+# ============================================================
+# FUNÇÃO PRINCIPAL
+# ============================================================
+
+def inference_from_path(
+        model_dir: str,
+        model_name: str = "all",
+        n_samples: int = 500,
+        use_best: bool = True,
+        output_dir: str = None
+    ) -> Dict[str, pd.DataFrame]:
     """
-    Função principal de inferência.
+    Faz inferência a partir do diretório de modelos fornecido.
 
     Args:
-        model_name: Nome do modelo ("ctgan", "tvae", "wgan", "all")
+        model_dir: Caminho para a pasta modelos (ex: ./outputs_group_A_final/run_05/modelos)
+        model_name: "ctgan", "tvae", "wgan", ou "all"
         n_samples: Número de amostras a gerar
-        output_path: Caminho para salvar o CSV (opcional)
-        use_best: Para WGAN-GP, usar o melhor checkpoint (default True)
-        model_dir: Diretório dos modelos
+        use_best: Para WGAN-GP, usar melhor checkpoint
+        output_dir: Diretório de saída (opcional)
 
     Returns:
-        df_syn: DataFrame com dados sintéticos (ou dict para "all")
+        Dicionário com DataFrames gerados
     """
 
-    print("\n" + "=" * 60)
-    print("  INFERÊNCIA - MODELOS NÃO CONDICIONAIS")
-    print("=" * 60)
+    # Verifica se o diretório existe
+    if not os.path.exists(model_dir):
+        raise FileNotFoundError(f"Diretório não encontrado: {model_dir}")
+
+    # Determina diretório de saída
+    if output_dir is None:
+        # Extrai número da run do path, se possível
+        if "run_" in model_dir:
+            import re
+            match = re.search(r'run_(\d+)', model_dir)
+            if match:
+                run_num = match.group(1)
+                output_dir = os.path.join(os.path.dirname(model_dir),
+                                          f"../inference_{n_samples}amostras_sinteticas/run_{run_num}")
+            else:
+                output_dir = os.path.join(os.path.dirname(model_dir), f"../inference_{n_samples}amostras_sinteticas")
+        else:
+            output_dir = os.path.join(os.path.dirname(model_dir), f"inference_{n_samples}amostras_sinteticas")
+
+    os.makedirs(output_dir, exist_ok=True)
+
+    # Carrega informações de transformação
+    transform_info = load_transform_info(model_dir)
+
+    print("\n" + "=" * 70)
+    print("  INFERÊNCIA - MODELOS NÃO CONDICIONAIS (GRUPO A)")
+    print("=" * 70)
+    print(f"  Diretório dos modelos: {model_dir}")
     print(f"  Modelo: {model_name}")
     print(f"  Amostras: {n_samples}")
-    print(f"  Data: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("=" * 60 + "\n")
+    print(f"  WGAN usar best: {use_best}")
+    print(f"  log1p(Ra): {transform_info.get('log_transform_ra', False)}")
+    print(f"  log1p(Th): {transform_info.get('log_transform_th', False)}")
+    print(f"  Saída: {output_dir}")
+    print("=" * 70 + "\n")
 
-    # Define diretório de saída padrão se não fornecido
-    if output_path is None:
-        output_path = os.path.join(OUTPUT_DIR, f"sintetico_{model_name.lower()}_{n_samples}amostras.csv")
-    else:
-        # Garante que o diretório do output existe
-        os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else '.', exist_ok=True)
+    results = {}
 
-    if model_name.lower() == "ctgan":
-        # CTGAN
-        try:
-            synth = load_ctgan_model(model_dir)
-            df_syn = generate_ctgan(synth, n_samples)
-        except ImportError as e:
-            print(f"[ERRO] {e}")
-            return None
-        except Exception as e:
-            print(f"[ERRO] CTGAN: {e}")
-            return None
+    # CTGAN
+    if model_name.lower() in ["ctgan", "all"]:
+        if not SDV_OK:
+            print("[ERRO] SDV não instalado. CTGAN não disponível.")
+        else:
+            print("CTGAN")
+            try:
+                synth = load_ctgan_model(model_dir)
+                df = generate_ctgan(synth, n_samples)
+                output_file = os.path.join(output_dir, f"sintetico_ctgan_{n_samples}amostras.csv")
+                df.to_csv(output_file, index=False)
+                print(f"   Salvo: {output_file}\n")
+                results["CTGAN"] = df
+            except Exception as e:
+                print(f"   Erro: {e}\n")
+                results["CTGAN"] = None
 
-    elif model_name.lower() == "tvae":
-        # TVAE
-        try:
-            synth = load_tvae_model(model_dir)
-            df_syn = generate_tvae(synth, n_samples)
-        except ImportError as e:
-            print(f"[ERRO] {e}")
-            return None
-        except Exception as e:
-            print(f"[ERRO] TVAE: {e}")
-            return None
+    # TVAE
+    if model_name.lower() in ["tvae", "all"]:
+        if not SDV_OK:
+            print("[ERRO] SDV não instalado. TVAE não disponível.")
+        else:
+            print(" TVAE")
+            try:
+                synth = load_tvae_model(model_dir)
+                df = generate_tvae(synth, n_samples)
+                output_file = os.path.join(output_dir, f"sintetico_tvae_{n_samples}amostras.csv")
+                df.to_csv(output_file, index=False)
+                print(f" Salvo: {output_file}\n")
+                results["TVAE"] = df
+            except Exception as e:
+                print(f"  Erro: {e}\n")
+                results["TVAE"] = None
 
-    elif model_name.lower() == "wgan":
-        # WGAN-GP
+    # WGAN-GP
+    if model_name.lower() in ["wgan", "wgan-gp", "all"]:
+        print(" WGAN-GP")
         try:
             G, qt, metadata = load_wgan_model(model_dir, use_best=use_best)
-            df_syn = generate_wgan(G, qt, metadata, n_samples)
+            df = generate_wgan(G, qt, transform_info, metadata, n_samples)
+            best_suffix = "_best" if use_best else "_final"
+            output_file = os.path.join(output_dir, f"sintetico_wgan{best_suffix}_{n_samples}amostras.csv")
+            df.to_csv(output_file, index=False)
+            print(f"  Salvo: {output_file}\n")
+            results["WGAN-GP"] = df
         except Exception as e:
-            print(f"[ERRO] WGAN-GP: {e}")
-            return None
-
-    elif model_name.lower() == "all":
-        # Gera com todos os modelos
-        results = {}
-
-        try:
-            print("\n--- CTGAN ---")
-            synth = load_ctgan_model(model_dir)
-            results["CTGAN"] = generate_ctgan(synth, n_samples)
-        except Exception as e:
-            print(f"  [ERRO] CTGAN: {e}")
-            results["CTGAN"] = None
-
-        try:
-            print("\n--- TVAE ---")
-            synth = load_tvae_model(model_dir)
-            results["TVAE"] = generate_tvae(synth, n_samples)
-        except Exception as e:
-            print(f"  [ERRO] TVAE: {e}")
-            results["TVAE"] = None
-
-        try:
-            print("\n--- WGAN-GP ---")
-            G, qt, metadata = load_wgan_model(model_dir, use_best=use_best)
-            results["WGAN-GP"] = generate_wgan(G, qt, metadata, n_samples)
-        except Exception as e:
-            print(f"  [ERRO] WGAN-GP: {e}")
+            print(f"  Erro: {e}\n")
             results["WGAN-GP"] = None
 
-        # Salva cada modelo em um arquivo separado
-        for name, df in results.items():
-            if df is not None:
-                out_file = os.path.join(OUTPUT_DIR, f"sintetico_{name.lower()}_{n_samples}amostras.csv")
-                df.to_csv(out_file, index=False)
-                print(f"\n[CSV] {name} salvo em: {out_file}")
+    # Resumo
+    print("=" * 70)
+    print("  RESUMO")
+    print("=" * 70)
+    for name, df in results.items():
+        status = "GERADO" if df is not None else "❌ FALHA"
+        print(f"  {name}: {status}")
+    print(f"\n Arquivos salvos em: {output_dir}")
+    print("=" * 70)
 
-        return results
+    return results
 
-    else:
-        raise ValueError(f"Modelo desconhecido: {model_name}. Escolha: ctgan, tvae, wgan, all")
-
-    # Salva o CSV (apenas para um único modelo)
-    df_syn.to_csv(output_path, index=False)
-    print(f"\n[CSV] Dados sintéticos salvos em: {output_path}")
-
-    # Mostra estatísticas básicas
-    print("\n Estatísticas das amostras geradas:")
-    print(df_syn.describe().round(2))
-
-    return df_syn
 
 # ============================================================
 # INTERFACE DE LINHA DE COMANDO
@@ -409,36 +381,33 @@ def inference(model_name: str, n_samples: int = 500, output_path: str = None,
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Inferência com modelos geradores não condicionais (CTGAN, TVAE, WGAN-GP)",
+        description="Inferência a partir do diretório de modelos",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 EXEMPLOS:
-  # Gerar 500 amostras com CTGAN
-  python inference_models.py --model ctgan --n_samples 500
+  # Inferir usando a pasta modelos de uma run específica
+  python inference_from_path.py --model_dir ./outputs_group_A_final/run_05/modelos --n_samples 500
 
-  # Gerar 1000 amostras com TVAE e salvar em arquivo específico
-  python inference_models.py --model tvae --n_samples 1000 --output dados_tvae.csv
+  # Inferir apenas CTGAN
+  python inference_from_path.py --model_dir ./outputs_group_A_final/run_05/modelos --model ctgan --n_samples 1000
 
-  # Gerar amostras com WGAN-GP (usando melhor checkpoint)
-  python inference_models.py --model wgan --n_samples 500 --use_best
+  # Inferir apenas WGAN-GP com modelo final (não best)
+  python inference_from_path.py --model_dir ./outputs_group_A_final/run_02/modelos --model wgan --no_best --n_samples 500
 
-  # Gerar com WGAN-GP (usando modelo final)
-  python inference_models.py --model wgan --n_samples 500 --no_best
-
-  # Gerar com todos os modelos
-  python inference_models.py --model all --n_samples 500
+  # Inferir todos os modelos e salvar em pasta específica
+  python inference_from_path.py --model_dir ./outputs_group_A_final/run_10/modelos --n_samples 500 --output ./meus_dados_sinteticos
         """
     )
 
-    parser.add_argument("--model", "-m", type=str, required=True,
-                        choices=["ctgan", "tvae", "wgan", "all"],
-                        help="Modelo a ser usado para inferência")
+    parser.add_argument("--model_dir", "-d", type=str, required=True,
+                        help="Caminho para a pasta modelos (ex: ./outputs_group_A_final/run_05/modelos)")
+
+    parser.add_argument("--model", "-m", type=str, default="all",
+                        choices=["all", "ctgan", "tvae", "wgan"],
+                        help="Modelo a ser usado (padrão: all)")
 
     parser.add_argument("--n_samples", "-n", type=int, default=500,
                         help="Número de amostras a gerar (padrão: 500)")
-
-    parser.add_argument("--output", "-o", type=str, default=None,
-                        help="Caminho para salvar o CSV (opcional)")
 
     parser.add_argument("--use_best", action="store_true", default=True,
                         help="Para WGAN-GP: usar melhor checkpoint (padrão: True)")
@@ -446,39 +415,23 @@ EXEMPLOS:
     parser.add_argument("--no_best", action="store_false", dest="use_best",
                         help="Para WGAN-GP: usar modelo final em vez do melhor checkpoint")
 
-    parser.add_argument("--model_dir", "-d", type=str, default=None,
-                        help="Diretório dos modelos (padrão: outputs_grupo_A_2/run_01/modelos)")
+    parser.add_argument("--output", "-o", type=str, default=None,
+                        help="Diretório de saída (opcional)")
 
     args = parser.parse_args()
 
-    # Configura diretório
-    if args.model_dir:
-        model_dir = args.model_dir
-    else:
-        model_dir = MODEL_DIR
-
-    if not os.path.exists(model_dir):
-        print(f"[ERRO] Diretório de modelos não encontrado: {model_dir}")
-        print(f"[INFO] Execute primeiro o treinamento com --mode train")
-        print(f"[INFO] Ou especifique o diretório correto com --model_dir")
-        sys.exit(1)
-
     # Executa inferência
-    result = inference(
+    inference_from_path(
+        model_dir=args.model_dir,
         model_name=args.model,
         n_samples=args.n_samples,
-        output_path=args.output,
         use_best=args.use_best,
-        model_dir=model_dir
+        output_dir=args.output
     )
-
-    if result is not None:
-        print("\n Inferência concluída com sucesso!")
-    else:
-        print("\n Falha na inferência")
-        sys.exit(1)
 
 
 if __name__ == "__main__":
     main()
+
+
 
