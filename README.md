@@ -207,7 +207,7 @@ python train_group_A_v3.py --mode grid_search_wgan --data ../Data/Tabela_clean_r
 python train_group_A_v3.py --mode grid_search_all --data ../Data/Tabela_clean_radionuclideus.csv
 
 # Note: Grid search for Group B requires manual configuration within the script
-
+---
 ## Directory Structure After Execution
 outputs_group_A_final/
 ├── run_01/
@@ -234,6 +234,8 @@ outputs_group_A_final/
 ├── all_runs_summary.json               # Complete per-run results (JSON)
 └── pcs_group_a_summary.json            # PCS statistics for conditioning premium
 
+---
+
 ## Reproducibility
 Fixed Random Seeds
 
@@ -242,7 +244,7 @@ Group	Base Seed	Run Seeds
 Group A	42	42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042
 Group B	3042	3042, 4042, 5042, 6042, 7042, 8042, 9042, 10042, 11042, 12042
 
-
+---
 #  Citation
 
 If you use this code, data, or results in your research, please cite:
