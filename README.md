@@ -257,7 +257,7 @@ If you use this code, data, or results in your research, please cite:
 ```   
 @article{silva2025radiological,
   title = {Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data: A Benchmark in Low-Sample Scientific Settings},
-  author = {Silva, N. C. and [others]},
+  author = {Baygorrea, N. and [others]},
   journal = {[Journal Name]},
   year = {2025},
   note = {Under review},
