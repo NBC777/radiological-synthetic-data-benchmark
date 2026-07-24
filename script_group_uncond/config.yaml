@@ -1,0 +1,171 @@
+# ══════════════════════════════════════════════════════════════════════════
+# config.yaml — Grupo A (CTGAN, TVAE, WGAN-GP)
+# Artigo: Physics-Aware Evaluation of Generative Models for Synthetic
+#         Tabular Data: A Benchmark in Low-Sample Scientific Settings
+#
+# Este arquivo é a ÚNICA fonte de configuração do pipeline. A CLI
+# (train_group_A_corrected.py) só aceita alguns overrides pontuais
+# (--mode, --repeats, --output, --engine, --data_path, --samples_gs);
+# tudo o mais deve ser ajustado aqui.
+#
+# Para regenerar este arquivo com os defaults do artigo a qualquer
+# momento: python train_group_A_corrected.py --dump_config > config.yaml
+# ══════════════════════════════════════════════════════════════════════════
+
+data:
+  # Fonte dos dados: "local" | "zenodo" | "github"
+  #   local  -> lê o CSV diretamente do disco (data.local.path)
+  #   zenodo -> baixa (com cache) via API pública do Zenodo
+  #   github -> baixa (com cache) um arquivo raw de um repositório público
+  source: local
+
+  local:
+    path: "/home/laasc/NancyB_linux/testes_gan/Data/Tabela_clean_radionuclideus.csv"
+
+  zenodo:
+    record_id: null        # ex.: "1234567" (apenas o número do registro)
+    filename: null         # ex.: "Tabela_clean_radionuclideus.csv"
+    sha256: null           # opcional: verificação de integridade do download
+
+  github:
+    repo: null              # ex.: "usuario/repositorio"
+    branch: "main"
+    file_path: null         # ex.: "Data/Tabela_clean_radionuclideus.csv"
+    sha256: null            # opcional
+
+  # Onde salvar downloads do Zenodo/GitHub, para não rebaixar a cada execução.
+  cache_dir: "Data/.cache"
+
+output:
+  dir: outputs_grupo_A_2_realnvp_mmd2 #"outputs_grupo_A_2"
+
+experiment:
+  mode: train              # train | grid_search_ctgan | grid_search_tvae |
+                            # grid_search_wgan | grid_search_all
+
+  # ── Estratégia de validação cruzada ────────────────────────────────────
+  # "repeated_stratified_kfold" (default, RECOMENDADO): cada uma das 109
+  # amostras serve de teste exatamente cv.n_repeats vezes ao longo de todo
+  # o experimento — reduz a variância de amostragem nas métricas de teste
+  # em comparação com splits 70/30 aleatórios repetidos (ver discussão do
+  # autor sobre risco de "teste com 33 amostras ser enganoso").
+  # "random_repeat" (legado): usa n_repeats splits 70/30 independentes.
+  cv_strategy: repeated_stratified_kfold
+  cv:
+    n_splits: 5             # deve ser <= tamanho da menor classe (CB, n=6)
+    n_repeats: 4             # total de runs = n_splits × n_repeats = 10
+  n_repeats: 10              # usado somente se cv_strategy=random_repeat
+
+  seed: 42
+  fr: 0.20                  # fração de emanação de radônio (índice I_BRA)
+
+  # engine="pytorch" (default): CTGAN e TVAE reimplementados em
+  # PyTorch puro, com treino CONTÍNUO e checkpoint real — igual ao WGAN-GP.
+  # engine="sdv_legacy": implementação original via SDV (reinicia o modelo
+  # a cada bloco de treino) — mantida só para comparação direta com a
+  # versão anterior do artigo. Requer `pip install sdv`.
+  engine: pytorch
+
+  use_sni_ctgan_tvae: True
+
+  # Quarto modelo do benchmark: Real NVP (normalizing flow, verossimilhança
+  # exata, sem treino adversarial). Testa a mesma pergunta de pesquisa
+  # (os modelos aprendem as dependências físicas implicitamente?) com um
+  # paradigma mecanicamente distinto de CTGAN (adversarial) e TVAE (ELBO).
+  enable_ctgan: false
+  enable_tvae: false
+  enable_wgan_gp: false
+  enable_realnvp: true
+
+sni:
+  phi: 0.80                 # fração de épocas de estabilização (sem ruído)
+  sigma: 0.05                # desvio-padrão do ruído gaussiano injetado
+
+early_stopping:
+  val_size: 0.20             # fração do treino usada como validação interna
+
+  # Suavização por média móvel do MMD2_val antes de alimentar o critério
+  # de parada. Motivação: com N_val pequeno (~16-22 amostras), o
+  # estimador de MMD² tem desvio-padrão da mesma ordem do próprio valor
+  # esperado, causando flutuações erráticas entre checagens consecutivas
+  # (documentado empiricamente: WGAN-GP oscilando entre -0.06 e +0.10).
+  # window=1 desativa a suavização (comportamento anterior).
+  smoothing_window: 3
+
+  # patience/min_delta/epochs conforme a Tabela early_stopping_groupA do
+  # artigo. check_interval = intervalo (em épocas) entre checagens de
+  # MMD2_val dentro do treino contínuo (não é mais tamanho de reinício).
+  ctgan:   {patience: 5,  min_delta: 0.001,  epochs: 4500, check_interval: 300}
+  tvae:    {patience: 5,  min_delta: 0.001,  epochs: 5500, check_interval: 300}
+  wgan_gp: {patience: 15, min_delta: 0.0001, epochs: 3000, check_interval: 100}
+
+
+  # criterion: "nll" (recomendado — verossimilhança exata de validação,
+  # menor variância que o U-statistic de MMD² em amostra pequena) |
+  # "mmd2" (para comparação direta com os demais modelos sob o mesmo
+  # critério).
+  realnvp:
+    patience: 5
+    min_delta: 0.001
+    epochs: 4500
+    check_interval: 300
+    criterion: mmd2    #  another option:  nll
+
+hyperparameters:
+  # Valores default = Tabela final_hyperparams_groupA do artigo. Se
+  # grid_search.dir apontar para um diretório com best_params_*.json
+  # válidos, esses JSONs sobrescrevem estes valores (campo a campo).
+  # (RealNVP ainda não tem modo de grid search automatizado — ajuste
+  # hyperparameters.realnvp manualmente.)
+  ctgan:
+    batch_size: 16
+    generator_dim: [128, 128]
+    discriminator_dim: [256, 128]
+    generator_lr: 0.0001
+    discriminator_lr: 0.0001
+    discriminator_steps: 3
+    pac: 1
+    latent_dim: 128
+
+  tvae:
+    compress_dims: [64, 32]
+    decompress_dims: [64, 128]
+    embedding_dim: 24
+    l2scale: 0.001
+    batch_size: 32
+    lr: 0.001
+
+  wgan_gp:
+    latent_dim: 32
+    hidden: 128
+    lambda_gp: 20.0
+    n_critic: 5
+    lr: 0.0002
+    batch_size: 16
+
+  # Configuração compacta, adequada a N=109 (ver Seção 3.2 do Artigo 1:
+  # "compact configuration ... given N=109").
+  realnvp:
+    n_layers: 6              # nº de camadas de acoplamento afim
+    hidden: 64                # largura das redes s(.)/t(.) de cada camada
+    lr: 0.001
+    batch_size: 16
+    l2scale: 0.0
+
+grid_search:
+  # Diretório com best_params_ctgan.json / best_params_tvae.json /
+  # best_params_wgan-gp.json (gerados pelos modos grid_search_*). Se
+  # null, usa diretamente hyperparameters.* acima.
+  dir: null
+  samples_gs: 150            # nº de amostras usadas na avaliação rápida (MMD²)
+
+tstr:
+  # Utilidade preditiva (Train-on-Synthetic-Test-on-Real) para o índice I_γ.
+  # use_all_features=false (recomendado): restringe os preditores a
+  # 226Ra/232Th/40K, evitando circularidade com Raeq/Theq/Keq/IA/IB (que
+  # são funções lineares determinísticas das mesmas 3 atividades).
+  use_all_features: false
+  n_estimators: 50            # GBM reduzido, dado N_test pequeno (Apêndice D.1)
+  max_depth: 3
+
+

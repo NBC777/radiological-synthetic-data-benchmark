@@ -1,0 +1,17 @@
+% Friedman: chi2=17.4000, df=3, p=0.000585, n=20 folds pareados
+\begin{table}
+\caption{Teste post-hoc de Nemenyi ($\alpha=0.05$) para PCS, ap\'os Friedman ($\chi^2=17.40$, $p=0.0006$).}
+\label{tab:nemenyi_PCS}
+\begin{tabular}{llrrl}
+\toprule
+Modelo A & Modelo B & $|\Delta\text{rank}|$ & CD ($\alpha$=0.05) & Significativo? \\
+\midrule
+CTGAN & TVAE & 1.300000 & 1.049000 & Sim \\
+CTGAN & WGAN-GP & 0.100000 & 1.049000 & N\~ao \\
+CTGAN & RealNVP (mmd2) & 1.200000 & 1.049000 & Sim \\
+TVAE & WGAN-GP & 1.200000 & 1.049000 & Sim \\
+TVAE & RealNVP (mmd2) & 0.100000 & 1.049000 & N\~ao \\
+WGAN-GP & RealNVP (mmd2) & 1.100000 & 1.049000 & Sim \\
+\bottomrule
+\end{tabular}
+\end{table}

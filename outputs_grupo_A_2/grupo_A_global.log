@@ -1,0 +1,37 @@
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | ========================================================================
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | GRUPO A — MODELOS NÃO-CONDICIONAIS (config-driven)
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | Artigo: Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | n_repeats=10 | seed=42 | fr=0.20 | engine=pytorch | SNI φ=80% σ=0.0500 | val_size=20% | use_sni_ctgan_tvae=True
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | Early stopping: {'val_size': 0.2, 'ctgan': {'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300}, 'tvae': {'patience': 5, 'min_delta': 0.001, 'epochs': 5500, 'check_interval': 300}, 'wgan_gp': {'patience': 15, 'min_delta': 0.0001, 'epochs': 3000, 'check_interval': 100}, 'smoothing_window': 3, 'realnvp': {'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300, 'criterion': 'nll'}}
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | Dataset: 109 amostras × 10 variáveis | C=7 classes
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | Nenhum diretório de grid search fornecido/encontrado. Usando hyperparameters.* do config.yaml (defaults alinhados ao artigo).
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | ========================================================================
+2026-07-23 23:55:19 | INFO     | grupo_A.main           | GPU: NVIDIA GeForce RTX 3060 | Memória: 12.9 GB | CUDA: 12.4
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | ========================================================================
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | GRUPO A — MODELOS NÃO-CONDICIONAIS (config-driven)
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | Artigo: Physics-Aware Evaluation of Generative Models for Synthetic Tabular Data
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | cv_strategy=repeated_stratified_kfold | n_repeats(cfg)=10 | seed=42 | fr=0.20 | engine=pytorch | SNI φ=80% σ=0.0500 | val_size=20% | use_sni_ctgan_tvae=True
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | Early stopping: {'val_size': 0.2, 'smoothing_window': 3, 'ctgan': {'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300}, 'tvae': {'patience': 5, 'min_delta': 0.001, 'epochs': 5500, 'check_interval': 300}, 'wgan_gp': {'patience': 15, 'min_delta': 0.0001, 'epochs': 3000, 'check_interval': 100}, 'realnvp': {'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300, 'criterion': 'nll'}}
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | Dataset: 109 amostras × 10 variáveis | C=7 classes
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | Nenhum diretório de grid search fornecido/encontrado. Usando hyperparameters.* do config.yaml (defaults alinhados ao artigo).
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | ========================================================================
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | GPU: NVIDIA GeForce RTX 3060 | Memória: 12.9 GB | CUDA: 12.4
+2026-07-24 00:01:29 | INFO     | grupo_A.main           | [CV] Estratégia 'repeated_stratified_kfold': 20 splits (n_splits=5 × n_repeats=4) | cada amostra é teste exatamente 4 vez(es) ao longo do experimento.
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | Reprodutibilidade salva: outputs_grupo_A_2/reproducibility_summary.csv
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | 
+================================================================================
+  REPRODUTIBILIDADE (média ± DP)
+================================================================================
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | CTGAN (n=20) | KS=0.2497±0.0434 | MMD²=0.009141±0.013609 | PCS=0.7391±0.0909 | GPCI=0.2609±0.0909 | TSTR_R²=0.2483±0.7836 | TSTR_RMSE=0.359911±0.257242 | AUC=0.6390±0.0985
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | TVAE (n=20) | KS=0.2771±0.0542 | MMD²=0.031851±0.038718 | PCS=0.8179±0.0542 | GPCI=0.1821±0.0542 | TSTR_R²=0.5120±0.3069 | TSTR_RMSE=0.302485±0.228074 | AUC=0.6634±0.1045
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | WGAN-GP (n=20) | KS=0.2721±0.0537 | MMD²=0.016790±0.025704 | PCS=0.7433±0.0884 | GPCI=0.2567±0.0884 | TSTR_R²=0.5679±0.2370 | TSTR_RMSE=0.285331±0.194165 | AUC=0.6179±0.1085
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | RealNVP (n=20) | KS=0.2585±0.0691 | MMD²=0.017525±0.023022 | PCS=0.8221±0.0526 | GPCI=0.1779±0.0526 | TSTR_R²=0.6029±0.2389 | TSTR_RMSE=0.290736±0.243904 | AUC=0.6264±0.1087
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | all_runs salvo em: outputs_grupo_A_2/all_runs_summary.json
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | all_runs (pickle) salvo em: outputs_grupo_A_2/all_runs_summary.pkl
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] PCS para CTGAN: 0.739094 ± 0.090916 (n=20)
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] PCS para TVAE: 0.817929 ± 0.054192 (n=20)
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] PCS para WGAN-GP: 0.743293 ± 0.088422 (n=20)
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] PCS para RealNVP: 0.822097 ± 0.052587 (n=20)
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] Melhor PCS do Grupo A: 0.822097 (RealNVP)
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | [M-9] PCS do Grupo A salvo em: outputs_grupo_A_2/pcs_group_a_summary.json
+2026-07-24 02:20:58 | INFO     | grupo_A.main           | Grupo A concluído. Saídas: /home/laasc/NancyB_linux/testes_gan/radiological-synthetic-data-benchmark/outputs_grupo_A_2
