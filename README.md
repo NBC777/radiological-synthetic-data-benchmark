@@ -1,5 +1,8 @@
 # Physics-Aware Benchmark of Generative Models for Synthetic Radiological Tabular Data
 
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 This repository contains the full experimental pipeline behind a two-part research program benchmarking tabular generative models on a small (N=109), physically constrained, severely imbalanced dataset of gamma-spectrometric measurements of construction materials (Rio de Janeiro, Brazil). Full methodology, mathematical formalism, and discussion are in the accompanying papers (see [Citation](#citation)); this README summarizes only what is needed to run and understand the code.
 
 ## Overview
@@ -13,6 +16,9 @@ Both pipelines are entirely **config.yaml-driven**, support **local/Zenodo/GitHu
 
 ```
 .
+├── README.md
+├── requirements.txt
+│
 ├── script_group_uncond/
 │   ├── train_group_A.py                  # main pipeline (Group A)
 │   ├── plots_results.py                  # figures/tables for Results section
@@ -20,15 +26,31 @@ Both pipelines are entirely **config.yaml-driven**, support **local/Zenodo/GitHu
 │   ├── select_final_generator.py         # retrains winning architecture on 100% of data for deployment
 │   ├── config.yaml
 │   └── outputs_grupo_A_2/                # all_runs_summary.json, reproducibility_summary.csv, pcs_group_a_summary.json, per-fold artifacts
+|
 ├── script_group_cond/
 │   ├── train_group_B.py                  # main pipeline (Group B)
 │   ├── plots_results_groupB.py           # figures/tables, incl. macro/micro and per-class breakdowns
 │   ├── reevaluate_groupB.py              # re-evaluate with a different min_class_count, no retraining
 │   ├── config.yaml
 │   └── results_cond/                     # all_runs_summary.json, conditioning_premium_summary.json, per-fold artifacts
-└── Data/
+|
+└── Data/   ## Dataset (not shown, place here)
     └── Tabela_clean_radionuclideus.csv
 ```
+
+### Generated Outputs (Not Version Controlled)
+
+The following directories are **automatically created** when running the pipelines:
+
+| Directory | Description |
+|-----------|-------------|
+| `results_uncond/` | Unconditional results (Group A) |
+| `results_cond/` | Conditional results (Group B, default settings) |
+| `results_cond_min2/` | Conditional results with `min_class_count=2` |
+| `outputs_grupo_B_teste/` | Test outputs for Group B |
+| `figuras_resultados_B/` | Generated figures for Group B |
+
+> **Note:** All output directories are **generated at runtime** and are **not** included in version control. They can be safely deleted and recreated by running the pipelines.
 
 ## Requirements
 
@@ -61,6 +83,23 @@ DOI: [10.5281/zenodo.21348303](https://doi.org/10.5281/zenodo.21348303)
   url          = {https://doi.org/10.5281/zenodo.21348303}
 }
 ```
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/NBC777/radiological-synthetic-data-benchmark.git
+cd radiological-synthetic-data-benchmark
+
+# Create and activate conda environment
+conda create -n nbc_env python=3.9
+conda activate nbc_env
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+
 
 
 ## Quick Start
