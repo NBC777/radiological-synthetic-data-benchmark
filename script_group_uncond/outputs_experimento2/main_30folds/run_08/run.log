@@ -1,0 +1,557 @@
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | RUN 8/30 | seed=49
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-25 19:11:08 | DEBUG    | grupo_A.run08          | Seed fixada: 49
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | Split interno: treino_eff=58 | val=15 (20%)
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | Partições | eff=58 | val=15 | test=36
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | QuantileTransformer fitado: n_quantiles=58 (Grupo A: min(500, N_eff)) | n_amostras=58 | log1p aplicado em: ['226Ra', '232Th']
+2026-08-25 19:11:08 | DEBUG    | grupo_A.run08          | Seed fixada: 49
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | CTGAN[pytorch] hyperparameters={'batch_size': 16, 'generator_dim': [128, 128], 'discriminator_dim': [256, 128], 'generator_lr': 0.0001, 'discriminator_lr': 0.0001, 'discriminator_steps': 3, 'pac': 1, 'latent_dim': 128} | ES={'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300}
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | ==============================================================
+2026-08-25 19:11:08 | INFO     | grupo_A.run08          | CTGAN [PyTorch] | épocas_máx=4500 | check=300 | patience=5 | min_delta=1.0e-03 | SNI=True
+2026-08-25 19:11:08 | DEBUG    | grupo_A.run08          | Params CTGAN[PyTorch]: bs=16 latent=128 gen=(128, 128) disc=(256, 128) gen_lr=1.0e-04 disc_lr=1.0e-04 disc_steps=3 pac=1
+2026-08-25 19:11:13 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  200/4500 | lossG=+1.7813 | lossD=+0.6771
+2026-08-25 19:11:15 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=838.4664 | raw=0.230336 | clipped=0.230336
+2026-08-25 19:11:15 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  300 | MMD²_val=0.230336 (suavizado=0.230336, janela=3) | best=inf(ck0) no_improve=0/5
+2026-08-25 19:11:17 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  400/4500 | lossG=+3.0844 | lossD=+0.3731
+2026-08-25 19:11:20 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  600/4500 | lossG=+4.4257 | lossD=+0.3048
+2026-08-25 19:11:20 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=714.8041 | raw=-0.031375 | clipped=0.000000
+2026-08-25 19:11:20 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.031375) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:11:20 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  600 | MMD²_val=-0.031375 (suavizado=0.099480, janela=3) | best=0.230336(ck1) no_improve=0/5
+2026-08-25 19:11:24 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  800/4500 | lossG=+6.8356 | lossD=+0.3059
+2026-08-25 19:11:27 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=895.9463 | raw=0.027971 | clipped=0.027971
+2026-08-25 19:11:27 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch  900 | MMD²_val=0.027971 (suavizado=0.075644, janela=3) | best=0.099480(ck2) no_improve=0/5
+2026-08-25 19:11:30 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1000/4500 | lossG=+5.4604 | lossD=+0.3203
+2026-08-25 19:11:36 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1200/4500 | lossG=+5.7059 | lossD=+0.3405
+2026-08-25 19:11:36 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=811.7269 | raw=0.057560 | clipped=0.057560
+2026-08-25 19:11:36 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1200 | MMD²_val=0.057560 (suavizado=0.018052, janela=3) | best=0.075644(ck3) no_improve=0/5
+2026-08-25 19:11:44 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1400/4500 | lossG=+5.3405 | lossD=+0.3435
+2026-08-25 19:11:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=644.3126 | raw=-0.044991 | clipped=0.000000
+2026-08-25 19:11:47 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.044991) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:11:47 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1500 | MMD²_val=-0.044991 (suavizado=0.013513, janela=3) | best=0.018052(ck4) no_improve=0/5
+2026-08-25 19:11:50 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1600/4500 | lossG=+5.4255 | lossD=+0.4352
+2026-08-25 19:11:56 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1800/4500 | lossG=+4.0425 | lossD=+0.5169
+2026-08-25 19:11:56 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=689.5416 | raw=0.046578 | clipped=0.046578
+2026-08-25 19:11:56 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 1800 | MMD²_val=0.046578 (suavizado=0.019715, janela=3) | best=0.013513(ck5) no_improve=0/5
+2026-08-25 19:12:00 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2000/4500 | lossG=+3.8574 | lossD=+0.5944
+2026-08-25 19:12:02 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=782.7800 | raw=0.078777 | clipped=0.078777
+2026-08-25 19:12:02 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2100 | MMD²_val=0.078777 (suavizado=0.026788, janela=3) | best=0.013513(ck5) no_improve=1/5
+2026-08-25 19:12:03 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2200/4500 | lossG=+3.3990 | lossD=+0.5538
+2026-08-25 19:12:07 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2400/4500 | lossG=+2.5083 | lossD=+0.7108
+2026-08-25 19:12:07 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=718.1041 | raw=-0.012013 | clipped=0.000000
+2026-08-25 19:12:07 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.012013) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:12:07 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2400 | MMD²_val=-0.012013 (suavizado=0.037781, janela=3) | best=0.013513(ck5) no_improve=2/5
+2026-08-25 19:12:11 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2600/4500 | lossG=+2.0219 | lossD=+0.9088
+2026-08-25 19:12:16 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=684.4019 | raw=-0.024273 | clipped=0.000000
+2026-08-25 19:12:16 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.024273) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:12:16 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2700 | MMD²_val=-0.024273 (suavizado=0.014164, janela=3) | best=0.013513(ck5) no_improve=3/5
+2026-08-25 19:12:17 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 2800/4500 | lossG=+1.5201 | lossD=+1.0398
+2026-08-25 19:12:21 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3000/4500 | lossG=+1.1247 | lossD=+1.0767
+2026-08-25 19:12:21 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=901.5395 | raw=0.022302 | clipped=0.022302
+2026-08-25 19:12:21 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3000 | MMD²_val=0.022302 (suavizado=-0.004661, janela=3) | best=0.013513(ck5) no_improve=4/5
+2026-08-25 19:12:25 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3200/4500 | lossG=+1.1402 | lossD=+1.2257
+2026-08-25 19:12:28 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=676.2726 | raw=-0.060342 | clipped=0.000000
+2026-08-25 19:12:28 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.060342) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:12:28 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3300 | MMD²_val=-0.060342 (suavizado=-0.020771, janela=3) | best=-0.004661(ck10) no_improve=0/5
+2026-08-25 19:12:30 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3400/4500 | lossG=+0.8640 | lossD=+1.2147
+2026-08-25 19:12:35 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3600/4500 | lossG=+0.8948 | lossD=+1.2543
+2026-08-25 19:12:35 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=891.1926 | raw=0.014291 | clipped=0.014291
+2026-08-25 19:12:35 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3600 | MMD²_val=0.014291 (suavizado=-0.007917, janela=3) | best=-0.020771(ck11) no_improve=0/5
+2026-08-25 19:12:35 | INFO     | grupo_A.run08          | SNI ativado na época 3601 (φ=80%, σ_η=0.0500)
+2026-08-25 19:12:35 | INFO     | grupo_A.run08          | SNI ativado na época 3601 (φ=80%, σ_η=0.0500)
+2026-08-25 19:12:35 | INFO     | grupo_A.run08          | SNI ativado na época 3601 (φ=80%, σ_η=0.0500)
+2026-08-25 19:12:40 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3800/4500 | lossG=+0.7665 | lossD=+1.4164
+2026-08-25 19:12:43 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=662.7821 | raw=-0.063332 | clipped=0.000000
+2026-08-25 19:12:43 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.063332) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:12:43 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 3900 | MMD²_val=-0.063332 (suavizado=-0.036461, janela=3) | best=-0.020771(ck11) no_improve=1/5
+2026-08-25 19:12:45 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 4000/4500 | lossG=+0.6948 | lossD=+1.3922
+2026-08-25 19:12:53 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 4200/4500 | lossG=+0.8282 | lossD=+1.3566
+2026-08-25 19:12:53 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=803.2695 | raw=0.035022 | clipped=0.035022
+2026-08-25 19:12:53 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 4200 | MMD²_val=0.035022 (suavizado=-0.004673, janela=3) | best=-0.036461(ck13) no_improve=0/5
+2026-08-25 19:12:58 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 4400/4500 | lossG=+0.8692 | lossD=+1.3018
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=804.1852 | raw=-0.005954 | clipped=0.000000
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | CTGAN[PT] Epoch 4500 | MMD²_val=-0.005954 (suavizado=-0.011422, janela=3) | best=-0.036461(ck13) no_improve=1/5
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | CTGAN[PT] | 111.1 s | épocas_treinadas=4500 | melhor MMD²_val=-0.036461 (ck 13)
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | CTGAN[PT] melhor Generator restaurado (check 13).
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | CTGAN[PT] salvo: outputs_experimento2/main_30folds/run_08/modelos/ctgan_pytorch_generator_best.pt
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR 226Ra    = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR 232Th    = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR 40K      = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR Raeq     = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR Theq     = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR Keq      = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR IG       = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR IA       = 0.0000% [OK]
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          |   BVR IB       = 0.0000% [OK]
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | [M-3] BVR salvo: outputs_experimento2/main_30folds/run_08/bvr_results_ctgan.json
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | CTGAN[PT] gerou 36 amostras sintéticas.
+2026-08-25 19:13:00 | DEBUG    | grupo_A.run08          | Seed fixada: 49
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | TVAE[pytorch] hyperparameters={'compress_dims': [64, 32], 'decompress_dims': [64, 128], 'embedding_dim': 24, 'l2scale': 0.001, 'batch_size': 32, 'lr': 0.001} | ES={'patience': 5, 'min_delta': 0.001, 'epochs': 5500, 'check_interval': 300}
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | ==============================================================
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | TVAE [PyTorch] | épocas_máx=5500 | check=300 | patience=5 | min_delta=1.0e-03 | SNI=True
+2026-08-25 19:13:00 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  200/5500 | ELBO=4.0335 | recon=2.5750 | KLD=1.4585 | lr=1.0e-03
+2026-08-25 19:13:01 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=751.1370 | raw=0.097082 | clipped=0.097082
+2026-08-25 19:13:01 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  300 | MMD2_val=0.097082 (suavizado=0.097082, janela=3) | best=inf(ck0) no_improve=0/5
+2026-08-25 19:13:01 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  400/5500 | ELBO=1.0587 | recon=-0.8064 | KLD=1.8651 | lr=1.0e-03
+2026-08-25 19:13:02 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  600/5500 | ELBO=0.1130 | recon=-1.9849 | KLD=2.0979 | lr=1.0e-03
+2026-08-25 19:13:02 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=822.4636 | raw=0.172897 | clipped=0.172897
+2026-08-25 19:13:02 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  600 | MMD2_val=0.172897 (suavizado=0.134990, janela=3) | best=0.097082(ck1) no_improve=0/5
+2026-08-25 19:13:03 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  800/5500 | ELBO=-0.7799 | recon=-3.1904 | KLD=2.4104 | lr=1.0e-03
+2026-08-25 19:13:04 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=804.0347 | raw=0.108943 | clipped=0.108943
+2026-08-25 19:13:04 | INFO     | grupo_A.run08          | TVAE[PT] Epoch  900 | MMD2_val=0.108943 (suavizado=0.126307, janela=3) | best=0.097082(ck1) no_improve=1/5
+2026-08-25 19:13:04 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1000/5500 | ELBO=-1.8404 | recon=-4.5152 | KLD=2.6748 | lr=1.0e-03
+2026-08-25 19:13:05 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1200/5500 | ELBO=-2.4280 | recon=-5.4936 | KLD=3.0656 | lr=1.0e-03
+2026-08-25 19:13:05 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=733.9742 | raw=-0.017497 | clipped=0.000000
+2026-08-25 19:13:05 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.017497) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:13:05 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1200 | MMD2_val=-0.017497 (suavizado=0.088115, janela=3) | best=0.097082(ck1) no_improve=2/5
+2026-08-25 19:13:06 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1400/5500 | ELBO=-3.3819 | recon=-6.6514 | KLD=3.2695 | lr=1.0e-03
+2026-08-25 19:13:06 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=908.5079 | raw=0.395172 | clipped=0.395172
+2026-08-25 19:13:06 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1500 | MMD2_val=0.395172 (suavizado=0.162206, janela=3) | best=0.088115(ck4) no_improve=0/5
+2026-08-25 19:13:07 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1600/5500 | ELBO=-3.8914 | recon=-7.3973 | KLD=3.5059 | lr=1.0e-03
+2026-08-25 19:13:07 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1800/5500 | ELBO=-4.6104 | recon=-8.3621 | KLD=3.7518 | lr=1.0e-03
+2026-08-25 19:13:07 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=791.2423 | raw=0.031318 | clipped=0.031318
+2026-08-25 19:13:07 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 1800 | MMD2_val=0.031318 (suavizado=0.136331, janela=3) | best=0.088115(ck4) no_improve=1/5
+2026-08-25 19:13:08 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2000/5500 | ELBO=-5.1680 | recon=-9.1173 | KLD=3.9493 | lr=1.0e-03
+2026-08-25 19:13:09 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=794.5458 | raw=0.003298 | clipped=0.003298
+2026-08-25 19:13:09 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2100 | MMD2_val=0.003298 (suavizado=0.143262, janela=3) | best=0.088115(ck4) no_improve=2/5
+2026-08-25 19:13:09 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2200/5500 | ELBO=-4.8374 | recon=-9.0308 | KLD=4.1933 | lr=1.0e-03
+2026-08-25 19:13:10 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2400/5500 | ELBO=-5.8152 | recon=-10.2127 | KLD=4.3976 | lr=1.0e-03
+2026-08-25 19:13:10 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1171.8928 | raw=0.182890 | clipped=0.182890
+2026-08-25 19:13:10 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2400 | MMD2_val=0.182890 (suavizado=0.072502, janela=3) | best=0.088115(ck4) no_improve=3/5
+2026-08-25 19:13:11 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2600/5500 | ELBO=-7.2904 | recon=-12.0482 | KLD=4.7578 | lr=1.0e-03
+2026-08-25 19:13:11 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=712.9791 | raw=0.002904 | clipped=0.002904
+2026-08-25 19:13:11 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2700 | MMD2_val=0.002904 (suavizado=0.063030, janela=3) | best=0.072502(ck8) no_improve=0/5
+2026-08-25 19:13:12 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 2800/5500 | ELBO=-7.9021 | recon=-12.8292 | KLD=4.9270 | lr=1.0e-03
+2026-08-25 19:13:13 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3000/5500 | ELBO=-8.4531 | recon=-13.4201 | KLD=4.9670 | lr=1.0e-03
+2026-08-25 19:13:13 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=683.1640 | raw=-0.050684 | clipped=0.000000
+2026-08-25 19:13:13 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.050684) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:13:13 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3000 | MMD2_val=-0.050684 (suavizado=0.045036, janela=3) | best=0.063030(ck9) no_improve=0/5
+2026-08-25 19:13:14 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3200/5500 | ELBO=-8.3132 | recon=-13.5809 | KLD=5.2678 | lr=1.0e-03
+2026-08-25 19:13:14 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=810.3123 | raw=0.056943 | clipped=0.056943
+2026-08-25 19:13:14 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3300 | MMD2_val=0.056943 (suavizado=0.003054, janela=3) | best=0.045036(ck10) no_improve=0/5
+2026-08-25 19:13:15 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3400/5500 | ELBO=-9.6112 | recon=-14.9647 | KLD=5.3535 | lr=1.0e-03
+2026-08-25 19:13:15 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3600/5500 | ELBO=-9.7045 | recon=-15.2898 | KLD=5.5852 | lr=1.0e-03
+2026-08-25 19:13:15 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=869.3606 | raw=0.035444 | clipped=0.035444
+2026-08-25 19:13:15 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3600 | MMD2_val=0.035444 (suavizado=0.013901, janela=3) | best=0.003054(ck11) no_improve=0/5
+2026-08-25 19:13:16 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3800/5500 | ELBO=-10.0451 | recon=-15.9117 | KLD=5.8666 | lr=1.0e-03
+2026-08-25 19:13:17 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=644.3126 | raw=-0.045294 | clipped=0.000000
+2026-08-25 19:13:17 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.045294) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:13:17 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 3900 | MMD2_val=-0.045294 (suavizado=0.015698, janela=3) | best=0.003054(ck11) no_improve=1/5
+2026-08-25 19:13:17 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4000/5500 | ELBO=-11.4891 | recon=-17.4243 | KLD=5.9351 | lr=1.0e-03
+2026-08-25 19:13:18 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4200/5500 | ELBO=-11.7319 | recon=-17.9928 | KLD=6.2609 | lr=1.0e-03
+2026-08-25 19:13:18 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=945.9513 | raw=0.120063 | clipped=0.120063
+2026-08-25 19:13:18 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4200 | MMD2_val=0.120063 (suavizado=0.036738, janela=3) | best=0.003054(ck11) no_improve=2/5
+2026-08-25 19:13:19 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4400/5500 | ELBO=-11.1296 | recon=-17.4288 | KLD=6.2992 | lr=1.0e-03
+2026-08-25 19:13:19 | INFO     | grupo_A.run08          | SNI ativado na época 4401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:13:19 | INFO     | grupo_A.run08          | SNI ativado na época 4401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:13:19 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=809.1523 | raw=0.127111 | clipped=0.127111
+2026-08-25 19:13:19 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4500 | MMD2_val=0.127111 (suavizado=0.067293, janela=3) | best=0.003054(ck11) no_improve=3/5
+2026-08-25 19:13:20 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4600/5500 | ELBO=-11.0405 | recon=-17.4057 | KLD=6.3651 | lr=5.0e-04
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4800/5500 | ELBO=-10.5412 | recon=-16.8932 | KLD=6.3520 | lr=2.5e-04
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=686.1039 | raw=-0.062262 | clipped=0.000000
+2026-08-25 19:13:21 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.062262) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] Epoch 4800 | MMD2_val=-0.062262 (suavizado=0.061637, janela=3) | best=0.003054(ck11) no_improve=4/5
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] early stopping na época 4800
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] | 21.0 s | épocas_treinadas=4800 | melhor MMD²_val=0.003054 (ck 11)
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] melhor Encoder/Decoder restaurado (check 11).
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/tvae_loss_emb24.png
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] salvo: outputs_experimento2/main_30folds/run_08/modelos/tvae_pytorch_best.pt
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR 226Ra    = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR 232Th    = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR 40K      = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR Raeq     = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR Theq     = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR Keq      = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR IG       = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR IA       = 0.0000% [OK]
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          |   BVR IB       = 0.0000% [OK]
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | [M-3] BVR salvo: outputs_experimento2/main_30folds/run_08/bvr_results_tvae.json
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | TVAE[PT] gerou 36 amostras sintéticas.
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          | Seed fixada: 49
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | WGAN-GP hyperparameters={'latent_dim': 32, 'hidden': 128, 'lambda_gp': 20.0, 'n_critic': 5, 'lr': 0.0002, 'batch_size': 16} | ES={'patience': 15, 'min_delta': 0.0001, 'epochs': 3000, 'check_interval': 100}
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | ==============================================================
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | WGAN-GP | épocas=3000 | latent=32 hidden=128 | SNI φ=80% σ=0.0500 | ES check=100 patience=15
+2026-08-25 19:13:21 | INFO     | grupo_A.run08          | Dispositivo: cuda
+2026-08-25 19:13:21 | DEBUG    | grupo_A.run08          | X_norm | min=-5.199 max=5.199 mean=-0.000 std=1.335
+2026-08-25 19:13:32 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=896.5081 | raw=0.218715 | clipped=0.218715
+2026-08-25 19:13:32 | INFO     | grupo_A.run08          | Epoch  100 | MMD2_val=0.218715 (suavizado=0.218715, janela=3) | best=inf(ck0) no_improve=0/15
+2026-08-25 19:13:41 | INFO     | grupo_A.run08          | Epoch  200/3000 | W=+0.4941 | GP=0.2403Warning | lG=+0.2736 | SNI=off | lr=2.0e-04
+2026-08-25 19:13:41 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=893.2875 | raw=0.069000 | clipped=0.069000
+2026-08-25 19:13:41 | INFO     | grupo_A.run08          | Epoch  200 | MMD2_val=0.069000 (suavizado=0.143858, janela=3) | best=0.218715(ck1) no_improve=0/15
+2026-08-25 19:13:50 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=856.2424 | raw=0.083104 | clipped=0.083104
+2026-08-25 19:13:50 | INFO     | grupo_A.run08          | Epoch  300 | MMD2_val=0.083104 (suavizado=0.123606, janela=3) | best=0.143858(ck2) no_improve=0/15
+2026-08-25 19:14:01 | INFO     | grupo_A.run08          | Epoch  400/3000 | W=+0.6954 | GP=0.2214Warning | lG=-2.1764 | SNI=off | lr=2.0e-04
+2026-08-25 19:14:01 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=915.0382 | raw=0.169426 | clipped=0.169426
+2026-08-25 19:14:01 | INFO     | grupo_A.run08          | Epoch  400 | MMD2_val=0.169426 (suavizado=0.107176, janela=3) | best=0.123606(ck3) no_improve=0/15
+2026-08-25 19:14:08 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=677.6018 | raw=-0.002294 | clipped=0.000000
+2026-08-25 19:14:08 | INFO     | grupo_A.run08          | Epoch  500 | MMD2_val=-0.002294 (suavizado=0.083412, janela=3) | best=0.107176(ck4) no_improve=0/15
+2026-08-25 19:14:16 | INFO     | grupo_A.run08          | Epoch  600/3000 | W=+0.6816 | GP=0.1514Warning | lG=-3.4684 | SNI=off | lr=2.0e-04
+2026-08-25 19:14:16 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=728.3912 | raw=-0.029154 | clipped=0.000000
+2026-08-25 19:14:16 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.029154) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:14:16 | INFO     | grupo_A.run08          | Epoch  600 | MMD2_val=-0.029154 (suavizado=0.045993, janela=3) | best=0.083412(ck5) no_improve=0/15
+2026-08-25 19:14:23 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=856.1389 | raw=0.033310 | clipped=0.033310
+2026-08-25 19:14:23 | INFO     | grupo_A.run08          | Epoch  700 | MMD2_val=0.033310 (suavizado=0.000621, janela=3) | best=0.045993(ck6) no_improve=0/15
+2026-08-25 19:14:30 | INFO     | grupo_A.run08          | Epoch  800/3000 | W=+0.7762 | GP=0.1876Warning | lG=-4.4010 | SNI=off | lr=2.0e-04
+2026-08-25 19:14:30 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=644.2295 | raw=-0.022299 | clipped=0.000000
+2026-08-25 19:14:30 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.022299) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:14:30 | INFO     | grupo_A.run08          | Epoch  800 | MMD2_val=-0.022299 (suavizado=-0.006048, janela=3) | best=0.000621(ck7) no_improve=0/15
+2026-08-25 19:14:38 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=830.6387 | raw=0.015122 | clipped=0.015122
+2026-08-25 19:14:38 | INFO     | grupo_A.run08          | Epoch  900 | MMD2_val=0.015122 (suavizado=0.008711, janela=3) | best=-0.006048(ck8) no_improve=0/15
+2026-08-25 19:14:45 | INFO     | grupo_A.run08          | Epoch 1000/3000 | W=+0.7921 | GP=0.1679Warning | lG=-4.2781 | SNI=off | lr=2.0e-04
+2026-08-25 19:14:45 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=830.6387 | raw=0.053132 | clipped=0.053132
+2026-08-25 19:14:45 | INFO     | grupo_A.run08          | Epoch 1000 | MMD2_val=0.053132 (suavizado=0.015318, janela=3) | best=-0.006048(ck8) no_improve=1/15
+2026-08-25 19:14:56 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=701.0900 | raw=-0.035122 | clipped=0.000000
+2026-08-25 19:14:56 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.035122) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:14:56 | INFO     | grupo_A.run08          | Epoch 1100 | MMD2_val=-0.035122 (suavizado=0.011044, janela=3) | best=-0.006048(ck8) no_improve=2/15
+2026-08-25 19:15:03 | INFO     | grupo_A.run08          | Epoch 1200/3000 | W=+0.5560 | GP=0.1528Warning | lG=-4.2020 | SNI=off | lr=2.0e-04
+2026-08-25 19:15:03 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=795.4230 | raw=0.006827 | clipped=0.006827
+2026-08-25 19:15:03 | INFO     | grupo_A.run08          | Epoch 1200 | MMD2_val=0.006827 (suavizado=0.008279, janela=3) | best=-0.006048(ck8) no_improve=3/15
+2026-08-25 19:15:10 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=693.0260 | raw=-0.051143 | clipped=0.000000
+2026-08-25 19:15:10 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.051143) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:15:10 | INFO     | grupo_A.run08          | Epoch 1300 | MMD2_val=-0.051143 (suavizado=-0.026479, janela=3) | best=-0.006048(ck8) no_improve=4/15
+2026-08-25 19:15:17 | INFO     | grupo_A.run08          | Epoch 1400/3000 | W=+0.5306 | GP=0.1600Warning | lG=-3.8471 | SNI=off | lr=1.6e-04
+2026-08-25 19:15:17 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=730.7652 | raw=-0.032705 | clipped=0.000000
+2026-08-25 19:15:17 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.032705) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:15:17 | INFO     | grupo_A.run08          | Epoch 1400 | MMD2_val=-0.032705 (suavizado=-0.025674, janela=3) | best=-0.026479(ck13) no_improve=0/15
+2026-08-25 19:15:27 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=733.9742 | raw=0.009440 | clipped=0.009440
+2026-08-25 19:15:27 | INFO     | grupo_A.run08          | Epoch 1500 | MMD2_val=0.009440 (suavizado=-0.024803, janela=3) | best=-0.026479(ck13) no_improve=1/15
+2026-08-25 19:15:38 | INFO     | grupo_A.run08          | Epoch 1600/3000 | W=+0.4783 | GP=0.1353Warning | lG=-3.5850 | SNI=off | lr=1.6e-04
+2026-08-25 19:15:38 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=711.4748 | raw=-0.020030 | clipped=0.000000
+2026-08-25 19:15:38 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.020030) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:15:38 | INFO     | grupo_A.run08          | Epoch 1600 | MMD2_val=-0.020030 (suavizado=-0.014432, janela=3) | best=-0.026479(ck13) no_improve=2/15
+2026-08-25 19:15:49 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=748.0193 | raw=0.012803 | clipped=0.012803
+2026-08-25 19:15:49 | INFO     | grupo_A.run08          | Epoch 1700 | MMD2_val=0.012803 (suavizado=0.000737, janela=3) | best=-0.026479(ck13) no_improve=3/15
+2026-08-25 19:15:58 | INFO     | grupo_A.run08          | Epoch 1800/3000 | W=+0.4900 | GP=0.1658Warning | lG=-3.3703 | SNI=off | lr=1.3e-04
+2026-08-25 19:15:58 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=990.2956 | raw=0.104480 | clipped=0.104480
+2026-08-25 19:15:58 | INFO     | grupo_A.run08          | Epoch 1800 | MMD2_val=0.104480 (suavizado=0.032417, janela=3) | best=-0.026479(ck13) no_improve=4/15
+2026-08-25 19:16:08 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=780.5116 | raw=-0.003596 | clipped=0.000000
+2026-08-25 19:16:08 | INFO     | grupo_A.run08          | Epoch 1900 | MMD2_val=-0.003596 (suavizado=0.037896, janela=3) | best=-0.026479(ck13) no_improve=5/15
+2026-08-25 19:16:15 | INFO     | grupo_A.run08          | Epoch 2000/3000 | W=+0.3974 | GP=0.1172Warning | lG=-3.6377 | SNI=off | lr=1.3e-04
+2026-08-25 19:16:15 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=815.8371 | raw=0.065944 | clipped=0.065944
+2026-08-25 19:16:15 | INFO     | grupo_A.run08          | Epoch 2000 | MMD2_val=0.065944 (suavizado=0.055609, janela=3) | best=-0.026479(ck13) no_improve=6/15
+2026-08-25 19:16:23 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=543.8060 | raw=-0.045965 | clipped=0.000000
+2026-08-25 19:16:23 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.045965) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:16:23 | INFO     | grupo_A.run08          | Epoch 2100 | MMD2_val=-0.045965 (suavizado=0.005461, janela=3) | best=-0.026479(ck13) no_improve=7/15
+2026-08-25 19:16:30 | INFO     | grupo_A.run08          | Epoch 2200/3000 | W=+0.4580 | GP=0.1056Warning | lG=-3.7419 | SNI=off | lr=1.0e-04
+2026-08-25 19:16:30 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=681.3424 | raw=-0.030069 | clipped=0.000000
+2026-08-25 19:16:30 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.030069) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:16:30 | INFO     | grupo_A.run08          | Epoch 2200 | MMD2_val=-0.030069 (suavizado=-0.003363, janela=3) | best=-0.026479(ck13) no_improve=8/15
+2026-08-25 19:16:39 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=729.2321 | raw=-0.016213 | clipped=0.000000
+2026-08-25 19:16:39 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.016213) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:16:39 | INFO     | grupo_A.run08          | Epoch 2300 | MMD2_val=-0.016213 (suavizado=-0.030749, janela=3) | best=-0.026479(ck13) no_improve=9/15
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | Epoch 2400/3000 | W=+0.4037 | GP=0.0955Warning | lG=-3.5377 | SNI=ON | lr=1.0e-04
+2026-08-25 19:16:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1086.5931 | raw=0.076711 | clipped=0.076711
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | Epoch 2400 | MMD2_val=0.076711 (suavizado=0.010143, janela=3) | best=-0.030749(ck23) no_improve=0/15
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:16:46 | INFO     | grupo_A.run08          | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-25 19:16:53 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=840.0052 | raw=0.064627 | clipped=0.064627
+2026-08-25 19:16:53 | INFO     | grupo_A.run08          | Epoch 2500 | MMD2_val=0.064627 (suavizado=0.041708, janela=3) | best=-0.030749(ck23) no_improve=1/15
+2026-08-25 19:17:00 | INFO     | grupo_A.run08          | Epoch 2600/3000 | W=+0.3610 | GP=0.1052Warning | lG=-3.5390 | SNI=ON | lr=8.2e-05
+2026-08-25 19:17:00 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=931.0199 | raw=0.388615 | clipped=0.388615
+2026-08-25 19:17:00 | INFO     | grupo_A.run08          | Epoch 2600 | MMD2_val=0.388615 (suavizado=0.176651, janela=3) | best=-0.030749(ck23) no_improve=2/15
+2026-08-25 19:17:07 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=840.0052 | raw=0.066124 | clipped=0.066124
+2026-08-25 19:17:07 | INFO     | grupo_A.run08          | Epoch 2700 | MMD2_val=0.066124 (suavizado=0.173122, janela=3) | best=-0.030749(ck23) no_improve=3/15
+2026-08-25 19:17:17 | INFO     | grupo_A.run08          | Epoch 2800/3000 | W=+0.3774 | GP=0.1139Warning | lG=-3.3269 | SNI=ON | lr=8.2e-05
+2026-08-25 19:17:17 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=822.4636 | raw=0.038653 | clipped=0.038653
+2026-08-25 19:17:17 | INFO     | grupo_A.run08          | Epoch 2800 | MMD2_val=0.038653 (suavizado=0.164464, janela=3) | best=-0.030749(ck23) no_improve=4/15
+2026-08-25 19:17:24 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=808.1235 | raw=0.071651 | clipped=0.071651
+2026-08-25 19:17:24 | INFO     | grupo_A.run08          | Epoch 2900 | MMD2_val=0.071651 (suavizado=0.058809, janela=3) | best=-0.030749(ck23) no_improve=5/15
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | Epoch 3000/3000 | W=+0.3628 | GP=0.1212Warning | lG=-3.4929 | SNI=ON | lr=6.6e-05
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=780.5116 | raw=0.001973 | clipped=0.001973
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | Epoch 3000 | MMD2_val=0.001973 (suavizado=0.037426, janela=3) | best=-0.030749(ck23) no_improve=6/15
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | WGAN-GP | 253.3 s | épocas=3000 | melhor MMD²_val=-0.030749 (ck 23)
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | Melhor Generator restaurado (check 23).
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | WGAN-GP salvo: outputs_experimento2/main_30folds/run_08/modelos | transform_info={'log_transform_ra': True, 'log_transform_th': True, 'n_quantiles_effective': 58, 'preprocessor_class': 'QuantileTransformer'}
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/wgan_gp_loss.png
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR 226Ra    = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR 232Th    = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR 40K      = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR Raeq     = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR Theq     = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR Keq      = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR IG       = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR IA       = 0.0000% [OK]
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          |   BVR IB       = 0.0000% [OK]
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | [M-3] BVR salvo: outputs_experimento2/main_30folds/run_08/bvr_results_wgan_gp.json
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | WGAN-GP gerou 36 amostras sintéticas.
+2026-08-25 19:17:34 | DEBUG    | grupo_A.run08          | Seed fixada: 49
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | RealNVP hyperparameters={'n_layers': 6, 'hidden': 64, 'lr': 0.001, 'batch_size': 16, 'l2scale': 0.0} | ES={'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300, 'criterion': 'mmd2'}
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | ==============================================================
+2026-08-25 19:17:34 | INFO     | grupo_A.run08          | RealNVP [PyTorch] | épocas_máx=4500 | check=300 | patience=5 | min_delta=1.0e-03 | critério=mmd2 | SNI=True
+2026-08-25 19:17:46 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  200/4500 | NLL=-7.3167 | lr=1.0e-03
+2026-08-25 19:17:51 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1009.7635 | raw=0.080245 | clipped=0.080245
+2026-08-25 19:17:51 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  300 | val_NLL=36.9327 | mmd2(suavizado)=0.080245 | best=inf(ck0) no_improve=0/5
+2026-08-25 19:17:55 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  400/4500 | NLL=-10.4425 | lr=1.0e-03
+2026-08-25 19:18:00 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  600/4500 | NLL=-12.3576 | lr=1.0e-03
+2026-08-25 19:18:00 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=789.0659 | raw=0.097424 | clipped=0.097424
+2026-08-25 19:18:00 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  600 | val_NLL=85.2874 | mmd2(suavizado)=0.088834 | best=0.080245(ck1) no_improve=0/5
+2026-08-25 19:18:05 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  800/4500 | NLL=-10.7692 | lr=1.0e-03
+2026-08-25 19:18:07 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1017.6959 | raw=0.332842 | clipped=0.332842
+2026-08-25 19:18:07 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch  900 | val_NLL=67.2107 | mmd2(suavizado)=0.170170 | best=0.080245(ck1) no_improve=1/5
+2026-08-25 19:18:10 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1000/4500 | NLL=-13.2476 | lr=1.0e-03
+2026-08-25 19:18:14 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1200/4500 | NLL=-14.2245 | lr=1.0e-03
+2026-08-25 19:18:14 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=933.4793 | raw=0.139392 | clipped=0.139392
+2026-08-25 19:18:14 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1200 | val_NLL=78.7110 | mmd2(suavizado)=0.189886 | best=0.080245(ck1) no_improve=2/5
+2026-08-25 19:18:22 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1400/4500 | NLL=-14.8884 | lr=1.0e-03
+2026-08-25 19:18:25 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=777.4887 | raw=0.028665 | clipped=0.028665
+2026-08-25 19:18:25 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1500 | val_NLL=74.5222 | mmd2(suavizado)=0.166966 | best=0.080245(ck1) no_improve=3/5
+2026-08-25 19:18:28 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1600/4500 | NLL=-13.7183 | lr=1.0e-03
+2026-08-25 19:18:35 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1800/4500 | NLL=-16.3213 | lr=5.0e-04
+2026-08-25 19:18:35 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=839.3914 | raw=0.044539 | clipped=0.044539
+2026-08-25 19:18:35 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 1800 | val_NLL=97.6630 | mmd2(suavizado)=0.070865 | best=0.080245(ck1) no_improve=4/5
+2026-08-25 19:18:42 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2000/4500 | NLL=-16.1874 | lr=5.0e-04
+2026-08-25 19:18:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1097.8803 | raw=0.123597 | clipped=0.123597
+2026-08-25 19:18:46 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2100 | val_NLL=119.7030 | mmd2(suavizado)=0.065600 | best=0.070865(ck6) no_improve=0/5
+2026-08-25 19:18:50 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2200/4500 | NLL=-16.0921 | lr=5.0e-04
+2026-08-25 19:19:00 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2400/4500 | NLL=-17.0899 | lr=2.5e-04
+2026-08-25 19:19:00 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1052.3439 | raw=0.153508 | clipped=0.153508
+2026-08-25 19:19:00 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2400 | val_NLL=187.2127 | mmd2(suavizado)=0.107215 | best=0.065600(ck7) no_improve=0/5
+2026-08-25 19:19:07 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2600/4500 | NLL=-17.4906 | lr=2.5e-04
+2026-08-25 19:19:11 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=949.1550 | raw=0.188268 | clipped=0.188268
+2026-08-25 19:19:11 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2700 | val_NLL=220.8579 | mmd2(suavizado)=0.155124 | best=0.065600(ck7) no_improve=1/5
+2026-08-25 19:19:14 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 2800/4500 | NLL=-17.4034 | lr=2.5e-04
+2026-08-25 19:19:21 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3000/4500 | NLL=-17.7278 | lr=1.3e-04
+2026-08-25 19:19:21 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=959.1869 | raw=0.077117 | clipped=0.077117
+2026-08-25 19:19:21 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3000 | val_NLL=286.6740 | mmd2(suavizado)=0.139631 | best=0.065600(ck7) no_improve=2/5
+2026-08-25 19:19:31 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3200/4500 | NLL=-17.7670 | lr=1.3e-04
+2026-08-25 19:19:35 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=924.6524 | raw=0.051651 | clipped=0.051651
+2026-08-25 19:19:35 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3300 | val_NLL=315.6312 | mmd2(suavizado)=0.105679 | best=0.065600(ck7) no_improve=3/5
+2026-08-25 19:19:39 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3400/4500 | NLL=-17.8733 | lr=1.3e-04
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3600/4500 | NLL=-17.4813 | lr=1.3e-04
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1955.8301 | raw=0.429848 | clipped=0.429848
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] Epoch 3600 | val_NLL=339.1714 | mmd2(suavizado)=0.186206 | best=0.065600(ck7) no_improve=4/5
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] early stopping na época 3600
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] | 131.8 s | épocas_treinadas=3600 | melhor mmd2=0.065600 (ck 7)
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] melhor flow restaurado (check 7).
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] salvo: outputs_experimento2/main_30folds/run_08/modelos/realnvp_best.pt
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR 226Ra    = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR 232Th    = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR 40K      = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR Raeq     = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR Theq     = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR Keq      = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR IG       = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR IA       = 0.0000% [OK]
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          |   BVR IB       = 0.0000% [OK]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3]BVR salvo: outputs_experimento2/main_30folds/run_08/bvr_results_realnvp.json
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | RealNVP[PT] gerou 36 amostras sintéticas.
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | ────────────────────────────────────────────────────────────────
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | AVALIAÇÃO:  CTGAN      | test=36 | syn=36
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [A] Marginal fidelity:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   226Ra    KS=0.2500(p=0.212)[PASS] W1=  12.408 Δμ=  4.7% Δσ= 38.4%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   232Th    KS=0.2500(p=0.212)[PASS] W1=  18.345 Δμ= 24.6% Δσ=  2.2%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   40K      KS=0.1667(p=0.707)[PASS] W1=  92.674 Δμ= 13.8% Δσ=  1.1%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Raeq     KS=0.2778(p=0.125)[PASS] W1=  38.625 Δμ= 15.3% Δσ= 25.4%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Theq     KS=0.3056(p=0.069)[PASS] W1=  26.996 Δμ= 15.7% Δσ= 22.0%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Keq      KS=0.2778(p=0.125)[PASS] W1= 486.981 Δμ= 15.5% Δσ= 20.2%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IG       KS=0.3333(p=0.036)[FAIL] W1=   0.146 Δμ= 16.6% Δσ= 20.9%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IA       KS=0.2500(p=0.212)[PASS] W1=   0.061 Δμ=  4.4% Δσ= 37.0%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IB       KS=0.3056(p=0.069)[PASS] W1=   0.117 Δμ= 15.3% Δσ= 19.9%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [B] Multivariate structure:
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=745.1096 | raw=-0.032864 | clipped=0.000000
+2026-08-25 19:19:46 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.032864) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1263.4935 | raw=1.348524 | clipped=1.348524
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.348524 (>>0)
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=799.1154 | raw=0.027153 | clipped=0.027153
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   MMD2=0.027153 | Frob=0.4741 | R2(Corr)=0.9822
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [C] Physical fidelity:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping carregado de: outputs_experimento2/main_30folds/run_08/bvr_results_ctgan.json
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Raeq      PCE=   29.872933  nPCE(média)=    0.126759 média_train=    235.6670 [AVISO]  nPCE(sigma)=    0.165506 sigma_train=    180.4945 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Theq      PCE=   19.616833  nPCE(média)=    0.118464 média_train=    165.5927 [AVISO]  nPCE(sigma)=    0.155257 sigma_train=    126.3505 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Keq       PCE=  366.655911  nPCE(média)=    0.119346 média_train=   3072.2023 [AVISO]  nPCE(sigma)=    0.156447 sigma_train=   2343.6368 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IG        PCE=    0.096354  nPCE(média)=    0.113095 média_train=      0.8520 [AVISO]  nPCE(sigma)=    0.152765 sigma_train=      0.6307 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IA        PCE=    0.006154  nPCE(média)=    0.015586 média_train=      0.3948 [OK]  nPCE(sigma)=    0.024036 sigma_train=      0.2560 [OK]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IB        PCE=    0.088621  nPCE(média)=    0.117558 média_train=      0.7539 [AVISO]  nPCE(sigma)=    0.161843 sigma_train=      0.5476 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-6] GPCI=0.101801 | PCS=0.898199 (K=6 índices, normalização=média)
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-6][Apontamento 3] GPCIstd=0.135976 | PCSstd=0.864024 (K=6 índices, normalização=sigma)
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Ra/Th | real=1.1567 | sint=1.4613 | Δ=26.3%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Corr(I_G, Ra_eq) | real=0.9964 | sint=0.9940 | Δρ=0.0024 [OK]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Correlação por classe (referência real):
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | A                    rho_real=0.9978
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | AR                   rho_real=0.9993
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | CB                   n=2,  insuficiente para correlação.
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | HB                   rho_real=0.9997
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | PB                   rho_real=0.9995
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | PP                   rho_real=0.9987
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | SB                   rho_real=0.9991
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | TSTR[ols    ] R2=0.9736 | RMSE=0.042426 | TRTS R2=0.9069 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | TSTR[gbr    ] R2=0.7181 | RMSE=0.138737 | TRTS R2=0.7073 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | TSTR[xgboost] R2=0.7268 | RMSE=0.136577 | TRTS R2=-0.2464 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Discriminator AUC=0.6707 [separável]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | ────────────────────────────────────────────────────────────────
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | AVALIAÇÃO:  TVAE       | test=36 | syn=36
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [A] Marginal fidelity:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   226Ra    KS=0.2222(p=0.340)[PASS] W1=  12.897 Δμ=  2.5% Δσ= 40.7%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   232Th    KS=0.2500(p=0.212)[PASS] W1=  15.333 Δμ=  7.4% Δσ= 35.5%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   40K      KS=0.2222(p=0.340)[PASS] W1=  68.126 Δμ=  8.9% Δσ=  5.1%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Raeq     KS=0.2778(p=0.125)[PASS] W1=  35.283 Δμ= 10.2% Δσ= 37.0%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Theq     KS=0.2778(p=0.125)[PASS] W1=  25.161 Δμ= 10.1% Δσ= 37.6%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Keq      KS=0.2778(p=0.125)[PASS] W1= 454.569 Δμ=  9.7% Δσ= 37.7%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IG       KS=0.3056(p=0.069)[PASS] W1=   0.136 Δμ= 10.1% Δσ= 39.0%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IA       KS=0.2222(p=0.340)[PASS] W1=   0.064 Δμ=  2.7% Δσ= 39.4%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IB       KS=0.2778(p=0.125)[PASS] W1=   0.115 Δμ=  9.9% Δσ= 37.7%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [B] Multivariate structure:
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=745.1096 | raw=-0.032864 | clipped=0.000000
+2026-08-25 19:19:46 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.032864) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1262.4332 | raw=1.348378 | clipped=1.348378
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.348378 (>>0)
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=805.9915 | raw=0.042629 | clipped=0.042629
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   MMD2=0.042629 | Frob=1.7258 | R2(Corr)=0.9922
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [C] Physical fidelity:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping carregado de: outputs_experimento2/main_30folds/run_08/bvr_results_tvae.json
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Raeq      PCE=   33.351968  nPCE(média)=    0.141522 média_train=    235.6670 [AVISO]  nPCE(sigma)=    0.184781 sigma_train=    180.4945 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Theq      PCE=   23.217892  nPCE(média)=    0.140211 média_train=    165.5927 [AVISO]  nPCE(sigma)=    0.183758 sigma_train=    126.3505 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Keq       PCE=  434.482444  nPCE(média)=    0.141424 média_train=   3072.2023 [AVISO]  nPCE(sigma)=    0.185388 sigma_train=   2343.6368 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IG        PCE=    0.116698  nPCE(média)=    0.136973 média_train=      0.8520 [AVISO]  nPCE(sigma)=    0.185019 sigma_train=      0.6307 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IA        PCE=    0.005901  nPCE(média)=    0.014944 média_train=      0.3948 [OK]  nPCE(sigma)=    0.023046 sigma_train=      0.2560 [OK]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   IB        PCE=    0.108715  nPCE(média)=    0.144213 média_train=      0.7539 [AVISO]  nPCE(sigma)=    0.198540 sigma_train=      0.5476 [AVISO]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-6] GPCI=0.119881 | PCS=0.880119 (K=6 índices, normalização=média)
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [M-6][Apontamento 3] GPCIstd=0.160089 | PCSstd=0.839911 (K=6 índices, normalização=sigma)
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          |   Ra/Th | real=1.1567 | sint=1.2189 | Δ=5.4%
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Corr(I_G, Ra_eq) | real=0.9964 | sint=0.9987 | Δρ=0.0023 [OK]
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | Correlação por classe (referência real):
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | A                    rho_real=0.9978
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | AR                   rho_real=0.9993
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | CB                   n=2,  insuficiente para correlação.
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | HB                   rho_real=0.9997
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | PB                   rho_real=0.9995
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | PP                   rho_real=0.9987
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | SB                   rho_real=0.9991
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-25 19:19:46 | DEBUG    | grupo_A.run08          | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-25 19:19:46 | INFO     | grupo_A.run08          | TSTR[ols    ] R2=0.9431 | RMSE=0.062301 | TRTS R2=0.8967 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[gbr    ] R2=0.8595 | RMSE=0.097921 | TRTS R2=0.8871 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[xgboost] R2=0.8363 | RMSE=0.105731 | TRTS R2=0.8983 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Discriminator AUC=0.6033 [indistinguível]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | ────────────────────────────────────────────────────────────────
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | AVALIAÇÃO:  WGAN-GP    | test=36 | syn=36
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [A] Marginal fidelity:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   226Ra    KS=0.2500(p=0.212)[PASS] W1=   9.261 Δμ=  5.0% Δσ= 23.3%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   232Th    KS=0.1389(p=0.885)[PASS] W1=   9.696 Δμ=  3.0% Δσ= 14.5%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   40K      KS=0.1667(p=0.707)[PASS] W1=  70.074 Δμ=  3.3% Δσ=  8.3%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Raeq     KS=0.1944(p=0.510)[PASS] W1=  22.530 Δμ=  0.7% Δσ= 18.1%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Theq     KS=0.1667(p=0.707)[PASS] W1=  15.479 Δμ=  2.4% Δσ= 15.2%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Keq      KS=0.1944(p=0.510)[PASS] W1= 292.852 Δμ=  0.0% Δσ= 17.2%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IG       KS=0.1944(p=0.510)[PASS] W1=   0.089 Δμ=  0.2% Δσ= 21.9%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IA       KS=0.2500(p=0.212)[PASS] W1=   0.046 Δμ=  6.7% Δσ= 24.0%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IB       KS=0.1944(p=0.510)[PASS] W1=   0.079 Δμ=  1.1% Δσ= 17.4%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [B] Multivariate structure:
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=745.1096 | raw=-0.032864 | clipped=0.000000
+2026-08-25 19:19:47 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.032864) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1261.9325 | raw=1.348561 | clipped=1.348561
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.348561 (>>0)
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=819.8941 | raw=0.011590 | clipped=0.011590
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   MMD2=0.011590 | Frob=1.5881 | R2(Corr)=0.7065
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [C] Physical fidelity:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping carregado de: outputs_experimento2/main_30folds/run_08/bvr_results_wgan_gp.json
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Raeq      PCE=   29.603732  nPCE(média)=    0.125617 média_train=    235.6670 [AVISO]  nPCE(sigma)=    0.164015 sigma_train=    180.4945 [AVISO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Theq      PCE=   20.761359  nPCE(média)=    0.125376 média_train=    165.5927 [AVISO]  nPCE(sigma)=    0.164316 sigma_train=    126.3505 [AVISO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Keq       PCE=  380.033704  nPCE(média)=    0.123701 média_train=   3072.2023 [AVISO]  nPCE(sigma)=    0.162156 sigma_train=   2343.6368 [AVISO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IG        PCE=    0.096996  nPCE(média)=    0.113848 média_train=      0.8520 [AVISO]  nPCE(sigma)=    0.153782 sigma_train=      0.6307 [AVISO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IA        PCE=    0.022499  nPCE(média)=    0.056981 média_train=      0.3948 [OK]  nPCE(sigma)=    0.087873 sigma_train=      0.2560 [OK]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IB        PCE=    0.093759  nPCE(média)=    0.124373 média_train=      0.7539 [AVISO]  nPCE(sigma)=    0.171226 sigma_train=      0.5476 [AVISO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-6] GPCI=0.111649 | PCS=0.888351 (K=6 índices, normalização=média)
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-6][Apontamento 3] GPCIstd=0.150561 | PCSstd=0.849439 (K=6 índices, normalização=sigma)
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Ra/Th | real=1.1567 | sint=1.2521 | Δ=8.3%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Corr(I_G, Ra_eq) | real=0.9964 | sint=0.9924 | Δρ=0.0040 [OK]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Correlação por classe (referência real):
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | A                    rho_real=0.9978
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | AR                   rho_real=0.9993
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | CB                   n=2,  insuficiente para correlação.
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | HB                   rho_real=0.9997
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | PB                   rho_real=0.9995
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | PP                   rho_real=0.9987
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | SB                   rho_real=0.9991
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[ols    ] R2=0.9390 | RMSE=0.064548 | TRTS R2=0.9073 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[gbr    ] R2=0.7609 | RMSE=0.127774 | TRTS R2=0.8253 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[xgboost] R2=0.8211 | RMSE=0.110504 | TRTS R2=-0.1542 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Discriminator AUC=0.6048 [indistinguível]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | ────────────────────────────────────────────────────────────────
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | AVALIAÇÃO:  RealNVP    | test=36 | syn=36
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [A] Marginal fidelity:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   226Ra    KS=0.2500(p=0.212)[PASS] W1=  34.957 Δμ= 23.5% Δσ=116.1%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   232Th    KS=0.3333(p=0.036)[FAIL] W1=  39.002 Δμ= 53.2% Δσ=165.7%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   40K      KS=0.2778(p=0.125)[PASS] W1= 139.051 Δμ= 21.1% Δσ=  7.1%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Raeq     KS=0.3611(p=0.018)[FAIL] W1=  73.047 Δμ= 24.1% Δσ=104.2%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Theq     KS=0.3611(p=0.018)[FAIL] W1=  56.033 Δμ= 27.3% Δσ=128.9%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Keq      KS=0.3611(p=0.018)[FAIL] W1=1046.630 Δμ= 27.2% Δσ=136.9%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IG       KS=0.3611(p=0.018)[FAIL] W1=   0.278 Δμ= 26.1% Δσ=138.6%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IA       KS=0.2500(p=0.212)[PASS] W1=   0.175 Δμ= 23.1% Δσ=116.8%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IB       KS=0.3889(p=0.008)[FAIL] W1=   0.185 Δμ= 16.1% Δσ= 65.3%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [B] Multivariate structure:
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=745.1096 | raw=-0.032864 | clipped=0.000000
+2026-08-25 19:19:47 | WARNING  | grupo_A.run08          | MMD2 muito negativo (-0.032864) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1262.8812 | raw=1.348396 | clipped=1.348396
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.348396 (>>0)
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | [M-10] MMD2 | σ=1033.9986 | raw=0.135628 | clipped=0.135628
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   MMD2=0.135628 | Frob=1.3401 | R2(Corr)=0.7918
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [C] Physical fidelity:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping carregado de: outputs_experimento2/main_30folds/run_08/bvr_results_realnvp.json
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Raeq      PCE=   49.725829  nPCE(média)=    0.211000 média_train=    235.6670 [ALTO]  nPCE(sigma)=    0.275498 sigma_train=    180.4945 [ALTO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Theq      PCE=   30.303050  nPCE(média)=    0.182998 média_train=    165.5927 [AVISO]  nPCE(sigma)=    0.239833 sigma_train=    126.3505 [ALTO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Keq       PCE=  602.239146  nPCE(média)=    0.196028 média_train=   3072.2023 [AVISO]  nPCE(sigma)=    0.256968 sigma_train=   2343.6368 [ALTO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IG        PCE=    0.187582  nPCE(média)=    0.220173 média_train=      0.8520 [ALTO]  nPCE(sigma)=    0.297402 sigma_train=      0.6307 [ALTO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IA        PCE=    0.012168  nPCE(média)=    0.030818 média_train=      0.3948 [OK]  nPCE(sigma)=    0.047525 sigma_train=      0.2560 [OK]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   IB        PCE=    0.311105  nPCE(média)=    0.412688 média_train=      0.7539 [ALTO]  nPCE(sigma)=    0.568151 sigma_train=      0.5476 [ALTO]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-6] GPCI=0.208951 | PCS=0.791049 (K=6 índices, normalização=média)
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [M-6][Apontamento 3] GPCIstd=0.280896 | PCSstd=0.719104 (K=6 índices, normalização=sigma)
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          |   Ra/Th | real=1.1567 | sint=0.9324 | Δ=19.4%
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Corr(I_G, Ra_eq) | real=0.9964 | sint=0.9751 | Δρ=0.0213 [OK]
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | Correlação por classe (referência real):
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | A                    rho_real=0.9978
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | AR                   rho_real=0.9993
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | CB                   n=2,  insuficiente para correlação.
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | HB                   rho_real=0.9997
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | PB                   rho_real=0.9995
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | PP                   rho_real=0.9987
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | SB                   rho_real=0.9991
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-25 19:19:47 | DEBUG    | grupo_A.run08          | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[ols    ] R2=0.8999 | RMSE=0.082681 | TRTS R2=0.9095 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[gbr    ] R2=0.6583 | RMSE=0.152731 | TRTS R2=0.8748 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:47 | INFO     | grupo_A.run08          | TSTR[xgboost] R2=0.7458 | RMSE=0.131728 | TRTS R2=-0.2078 | features=['226Ra', '232Th', '40K']
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | Discriminator AUC=0.7709 [separável]
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | CSV sintético: outputs_experimento2/main_30folds/run_08/sintetico_ctgan.csv
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | CSV sintético: outputs_experimento2/main_30folds/run_08/sintetico_tvae.csv
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | CSV sintético: outputs_experimento2/main_30folds/run_08/sintetico_wgan_gp.csv
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | CSV sintético: outputs_experimento2/main_30folds/run_08/sintetico_realnvp.csv
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | Métricas salvas: outputs_experimento2/main_30folds/run_08/metricas.csv
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | 
+====================================================================================================
+  RESUMO COMPLETO:GRUPO A
+====================================================================================================
+ Modelo  run_id  seed  KS_médio  KS_pass_%  W1_médio     MMD²  Frob(ΔCorr)  R2(Corr)  PCE_Raeq  nPCE_Raeq  PCE_Theq  nPCE_Theq    PCE_Keq  nPCE_Keq   PCE_IG  nPCE_IG   PCE_IA  nPCE_IA   PCE_IB  nPCE_IB     GPCI      PCS  Δ(Ra/Th)_%  ρ(IG,Raeq)_real  ρ(IG,Raeq)_sint  Δρ(IG,Raeq)  TSTR_R2(IG)  TSTR_RMSE(IG)  TRTS_R2(IG)       TSTR_features  Disc_AUC  Disc_AUC_raw
+  CTGAN       8    49    0.2685       88.9   75.1503 0.027153       0.4741    0.9822 29.872933   0.126759 19.616833   0.118464 366.655911  0.119346 0.096354 0.113095 0.006154 0.015586 0.088621 0.117558 0.101801 0.898199       26.34           0.9964           0.9940       0.0024       0.7181       0.138737       0.7073 [226Ra, 232Th, 40K]    0.6707        0.6707
+   TVAE       8    49    0.2593      100.0   67.9648 0.042629       1.7258    0.9922 33.351968   0.141522 23.217892   0.140211 434.482444  0.141424 0.116698 0.136973 0.005901 0.014944 0.108715 0.144213 0.119881 0.880119        5.38           0.9964           0.9987       0.0023       0.8595       0.097921       0.8871 [226Ra, 232Th, 40K]    0.6033        0.6033
+WGAN-GP       8    49    0.1944      100.0   46.6783 0.011590       1.5881    0.7065 29.603732   0.125617 20.761359   0.125376 380.033704  0.123701 0.096996 0.113848 0.022499 0.056981 0.093759 0.124373 0.111649 0.888351        8.25           0.9964           0.9924       0.0040       0.7609       0.127774       0.8253 [226Ra, 232Th, 40K]    0.6048        0.6048
+RealNVP       8    49    0.3272       33.3  154.3731 0.135628       1.3401    0.7918 49.725829   0.211000 30.303050   0.182998 602.239146  0.196028 0.187582 0.220173 0.012168 0.030818 0.311105 0.412688 0.208951 0.791049       19.39           0.9964           0.9751       0.0213       0.6583       0.152731       0.8748 [226Ra, 232Th, 40K]    0.7709        0.7709
+====================================================================================================
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | Gerando visualizações: outputs_experimento2/main_30folds/run_08
+2026-08-25 19:19:48 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/violins.png
+2026-08-25 19:19:50 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/corr_heatmaps.png
+2026-08-25 19:19:51 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/pca.png
+2026-08-25 19:19:51 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/scatter_RaRa_232Th.png
+2026-08-25 19:19:51 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/scatter_IG_Raeq.png
+2026-08-25 19:19:52 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/indices_regulatorios.png
+2026-08-25 19:19:52 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/physical_fidelity_nPCE.png
+2026-08-25 19:19:52 | INFO     | grupo_A.run08          | Plot: outputs_experimento2/main_30folds/run_08/physical_fidelity_GPCI_PCS.png
+2026-08-25 19:19:52 | INFO     | grupo_A.run08          | Visualizações concluídas.
+2026-08-25 19:19:52 | INFO     | grupo_A.run08          | Run 8/30 concluída.

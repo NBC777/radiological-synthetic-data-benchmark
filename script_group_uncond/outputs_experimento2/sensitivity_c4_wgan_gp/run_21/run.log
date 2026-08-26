@@ -1,0 +1,186 @@
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | [C4-WGAN-GP] RUN 21/30 | seed=62
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-26 01:50:29 | DEBUG    | c4_sensibilidade.run21 | Seed fixada: 62
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | Split interno: treino_eff=58 | val=15 (20%)
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | Partições | eff=58 | val=15 | test=36
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | [C4-sensibilidade] C4Preprocessor fitado: n_quantiles=58 (cap=100, n_amostras=58) | SEM log1p | MinMax range=(-1.0, 1.0)
+2026-08-26 01:50:29 | DEBUG    | c4_sensibilidade.run21 | Seed fixada: 62
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | WGAN-GP[C4] hyperparameters={'latent_dim': 32, 'hidden': 128, 'lambda_gp': 20.0, 'n_critic': 5, 'lr': 0.0002, 'batch_size': 16} | ES={'patience': 15, 'min_delta': 0.0001, 'epochs': 3000, 'check_interval': 100}
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | ==============================================================
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | WGAN-GP | épocas=3000 | latent=32 hidden=128 | SNI φ=80% σ=0.0500 | ES check=100 patience=15
+2026-08-26 01:50:29 | INFO     | c4_sensibilidade.run21 | Dispositivo: cuda
+2026-08-26 01:50:29 | DEBUG    | c4_sensibilidade.run21 | X_norm | min=-1.000 max=1.000 mean=0.000 std=0.257
+2026-08-26 01:50:37 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=729.4819 | raw=0.201209 | clipped=0.201209
+2026-08-26 01:50:37 | INFO     | c4_sensibilidade.run21 | Epoch  100 | MMD2_val=0.201209 (suavizado=0.201209, janela=3) | best=inf(ck0) no_improve=0/15
+2026-08-26 01:50:47 | INFO     | c4_sensibilidade.run21 | Epoch  200/3000 | W=+0.6085 | GP=0.0700Warning | lG=+1.2974 | SNI=off | lr=2.0e-04
+2026-08-26 01:50:47 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=796.4948 | raw=0.070083 | clipped=0.070083
+2026-08-26 01:50:47 | INFO     | c4_sensibilidade.run21 | Epoch  200 | MMD2_val=0.070083 (suavizado=0.135646, janela=3) | best=0.201209(ck1) no_improve=0/15
+2026-08-26 01:50:54 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=1080.3987 | raw=0.161787 | clipped=0.161787
+2026-08-26 01:50:54 | INFO     | c4_sensibilidade.run21 | Epoch  300 | MMD2_val=0.161787 (suavizado=0.144360, janela=3) | best=0.135646(ck2) no_improve=0/15
+2026-08-26 01:51:01 | INFO     | c4_sensibilidade.run21 | Epoch  400/3000 | W=+0.6978 | GP=0.1180Warning | lG=+1.3777 | SNI=off | lr=2.0e-04
+2026-08-26 01:51:01 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=789.9024 | raw=0.213999 | clipped=0.213999
+2026-08-26 01:51:01 | INFO     | c4_sensibilidade.run21 | Epoch  400 | MMD2_val=0.213999 (suavizado=0.148623, janela=3) | best=0.135646(ck2) no_improve=1/15
+2026-08-26 01:51:08 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=681.3787 | raw=0.060293 | clipped=0.060293
+2026-08-26 01:51:08 | INFO     | c4_sensibilidade.run21 | Epoch  500 | MMD2_val=0.060293 (suavizado=0.145360, janela=3) | best=0.135646(ck2) no_improve=2/15
+2026-08-26 01:51:15 | INFO     | c4_sensibilidade.run21 | Epoch  600/3000 | W=+0.0984 | GP=0.0790Warning | lG=-0.0081 | SNI=off | lr=1.6e-04
+2026-08-26 01:51:15 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=680.8414 | raw=-0.038551 | clipped=0.000000
+2026-08-26 01:51:15 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.038551) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:51:15 | INFO     | c4_sensibilidade.run21 | Epoch  600 | MMD2_val=-0.038551 (suavizado=0.078580, janela=3) | best=0.135646(ck2) no_improve=3/15
+2026-08-26 01:51:25 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=639.7263 | raw=-0.023201 | clipped=0.000000
+2026-08-26 01:51:25 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.023201) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:51:25 | INFO     | c4_sensibilidade.run21 | Epoch  700 | MMD2_val=-0.023201 (suavizado=-0.000486, janela=3) | best=0.078580(ck6) no_improve=0/15
+2026-08-26 01:51:35 | INFO     | c4_sensibilidade.run21 | Epoch  800/3000 | W=+0.1027 | GP=0.0535Warning | lG=-0.0537 | SNI=off | lr=1.6e-04
+2026-08-26 01:51:35 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=889.1471 | raw=0.035805 | clipped=0.035805
+2026-08-26 01:51:35 | INFO     | c4_sensibilidade.run21 | Epoch  800 | MMD2_val=0.035805 (suavizado=-0.008649, janela=3) | best=-0.000486(ck7) no_improve=0/15
+2026-08-26 01:51:46 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=597.2500 | raw=0.172694 | clipped=0.172694
+2026-08-26 01:51:46 | INFO     | c4_sensibilidade.run21 | Epoch  900 | MMD2_val=0.172694 (suavizado=0.061766, janela=3) | best=-0.008649(ck8) no_improve=0/15
+2026-08-26 01:51:59 | INFO     | c4_sensibilidade.run21 | Epoch 1000/3000 | W=+0.0949 | GP=0.0304Warning | lG=+0.0307 | SNI=off | lr=1.3e-04
+2026-08-26 01:51:59 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=757.2474 | raw=-0.030253 | clipped=0.000000
+2026-08-26 01:51:59 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.030253) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:51:59 | INFO     | c4_sensibilidade.run21 | Epoch 1000 | MMD2_val=-0.030253 (suavizado=0.059416, janela=3) | best=-0.008649(ck8) no_improve=1/15
+2026-08-26 01:52:06 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=673.0131 | raw=0.001809 | clipped=0.001809
+2026-08-26 01:52:06 | INFO     | c4_sensibilidade.run21 | Epoch 1100 | MMD2_val=0.001809 (suavizado=0.048084, janela=3) | best=-0.008649(ck8) no_improve=2/15
+2026-08-26 01:52:14 | INFO     | c4_sensibilidade.run21 | Epoch 1200/3000 | W=+0.0880 | GP=0.0289Warning | lG=+0.0518 | SNI=off | lr=1.3e-04
+2026-08-26 01:52:14 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=702.8452 | raw=-0.025481 | clipped=0.000000
+2026-08-26 01:52:14 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.025481) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:52:14 | INFO     | c4_sensibilidade.run21 | Epoch 1200 | MMD2_val=-0.025481 (suavizado=-0.017975, janela=3) | best=-0.008649(ck8) no_improve=3/15
+2026-08-26 01:52:21 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=869.3266 | raw=0.049500 | clipped=0.049500
+2026-08-26 01:52:21 | INFO     | c4_sensibilidade.run21 | Epoch 1300 | MMD2_val=0.049500 (suavizado=0.008609, janela=3) | best=-0.017975(ck12) no_improve=0/15
+2026-08-26 01:52:28 | INFO     | c4_sensibilidade.run21 | Epoch 1400/3000 | W=+0.0851 | GP=0.0266Warning | lG=+0.0583 | SNI=off | lr=1.0e-04
+2026-08-26 01:52:28 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=749.2738 | raw=-0.022149 | clipped=0.000000
+2026-08-26 01:52:28 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.022149) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:52:28 | INFO     | c4_sensibilidade.run21 | Epoch 1400 | MMD2_val=-0.022149 (suavizado=0.000623, janela=3) | best=-0.017975(ck12) no_improve=1/15
+2026-08-26 01:52:38 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=704.4031 | raw=0.130018 | clipped=0.130018
+2026-08-26 01:52:38 | INFO     | c4_sensibilidade.run21 | Epoch 1500 | MMD2_val=0.130018 (suavizado=0.052456, janela=3) | best=-0.017975(ck12) no_improve=2/15
+2026-08-26 01:52:45 | INFO     | c4_sensibilidade.run21 | Epoch 1600/3000 | W=+0.1025 | GP=0.0199Warning | lG=+0.0406 | SNI=off | lr=1.0e-04
+2026-08-26 01:52:45 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=614.4218 | raw=0.008878 | clipped=0.008878
+2026-08-26 01:52:45 | INFO     | c4_sensibilidade.run21 | Epoch 1600 | MMD2_val=0.008878 (suavizado=0.038915, janela=3) | best=-0.017975(ck12) no_improve=3/15
+2026-08-26 01:52:51 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=711.8337 | raw=-0.048085 | clipped=0.000000
+2026-08-26 01:52:51 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.048085) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:52:51 | INFO     | c4_sensibilidade.run21 | Epoch 1700 | MMD2_val=-0.048085 (suavizado=0.030270, janela=3) | best=-0.017975(ck12) no_improve=4/15
+2026-08-26 01:52:59 | INFO     | c4_sensibilidade.run21 | Epoch 1800/3000 | W=+0.0809 | GP=0.0276Warning | lG=+0.0031 | SNI=off | lr=8.2e-05
+2026-08-26 01:52:59 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=738.2909 | raw=-0.037847 | clipped=0.000000
+2026-08-26 01:52:59 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.037847) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:52:59 | INFO     | c4_sensibilidade.run21 | Epoch 1800 | MMD2_val=-0.037847 (suavizado=-0.025685, janela=3) | best=-0.017975(ck12) no_improve=5/15
+2026-08-26 01:53:08 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=784.0651 | raw=0.024494 | clipped=0.024494
+2026-08-26 01:53:08 | INFO     | c4_sensibilidade.run21 | Epoch 1900 | MMD2_val=0.024494 (suavizado=-0.020479, janela=3) | best=-0.025685(ck18) no_improve=0/15
+2026-08-26 01:53:15 | INFO     | c4_sensibilidade.run21 | Epoch 2000/3000 | W=+0.1013 | GP=0.0217Warning | lG=-0.0367 | SNI=off | lr=8.2e-05
+2026-08-26 01:53:15 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=745.6008 | raw=0.011498 | clipped=0.011498
+2026-08-26 01:53:15 | INFO     | c4_sensibilidade.run21 | Epoch 2000 | MMD2_val=0.011498 (suavizado=-0.000618, janela=3) | best=-0.025685(ck18) no_improve=1/15
+2026-08-26 01:53:22 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=715.3580 | raw=0.012418 | clipped=0.012418
+2026-08-26 01:53:22 | INFO     | c4_sensibilidade.run21 | Epoch 2100 | MMD2_val=0.012418 (suavizado=0.016137, janela=3) | best=-0.025685(ck18) no_improve=2/15
+2026-08-26 01:53:31 | INFO     | c4_sensibilidade.run21 | Epoch 2200/3000 | W=+0.0911 | GP=0.0225Warning | lG=-0.0457 | SNI=off | lr=6.6e-05
+2026-08-26 01:53:31 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=653.9381 | raw=-0.030460 | clipped=0.000000
+2026-08-26 01:53:31 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.030460) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:53:31 | INFO     | c4_sensibilidade.run21 | Epoch 2200 | MMD2_val=-0.030460 (suavizado=-0.002181, janela=3) | best=-0.025685(ck18) no_improve=3/15
+2026-08-26 01:53:43 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=621.7241 | raw=0.098819 | clipped=0.098819
+2026-08-26 01:53:43 | INFO     | c4_sensibilidade.run21 | Epoch 2300 | MMD2_val=0.098819 (suavizado=0.026926, janela=3) | best=-0.025685(ck18) no_improve=4/15
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | Epoch 2400/3000 | W=+0.0973 | GP=0.0179Warning | lG=-0.0397 | SNI=ON | lr=6.6e-05
+2026-08-26 01:53:54 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=717.7276 | raw=-0.045721 | clipped=0.000000
+2026-08-26 01:53:54 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.045721) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | Epoch 2400 | MMD2_val=-0.045721 (suavizado=0.007546, janela=3) | best=-0.025685(ck18) no_improve=5/15
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-26 01:53:54 | INFO     | c4_sensibilidade.run21 | SNI ativado na época 2401 (φ=80%, σ_η=0.0500)
+2026-08-26 01:54:02 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=737.3376 | raw=-0.028129 | clipped=0.000000
+2026-08-26 01:54:02 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.028129) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:54:02 | INFO     | c4_sensibilidade.run21 | Epoch 2500 | MMD2_val=-0.028129 (suavizado=0.008323, janela=3) | best=-0.025685(ck18) no_improve=6/15
+2026-08-26 01:54:08 | INFO     | c4_sensibilidade.run21 | Epoch 2600/3000 | W=+0.0088 | GP=0.0360Warning | lG=-0.0550 | SNI=ON | lr=5.2e-05
+2026-08-26 01:54:08 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=710.1899 | raw=-0.063139 | clipped=0.000000
+2026-08-26 01:54:08 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.063139) | n=15 m=15 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:54:08 | INFO     | c4_sensibilidade.run21 | Epoch 2600 | MMD2_val=-0.063139 (suavizado=-0.045663, janela=3) | best=-0.025685(ck18) no_improve=7/15
+2026-08-26 01:54:18 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=881.7127 | raw=0.018499 | clipped=0.018499
+2026-08-26 01:54:18 | INFO     | c4_sensibilidade.run21 | Epoch 2700 | MMD2_val=0.018499 (suavizado=-0.024256, janela=3) | best=-0.045663(ck26) no_improve=0/15
+2026-08-26 01:54:25 | INFO     | c4_sensibilidade.run21 | Epoch 2800/3000 | W=+0.0320 | GP=0.0366Warning | lG=+0.0466 | SNI=ON | lr=5.2e-05
+2026-08-26 01:54:25 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=715.3580 | raw=0.034822 | clipped=0.034822
+2026-08-26 01:54:25 | INFO     | c4_sensibilidade.run21 | Epoch 2800 | MMD2_val=0.034822 (suavizado=-0.003272, janela=3) | best=-0.045663(ck26) no_improve=1/15
+2026-08-26 01:54:33 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=626.3926 | raw=0.151980 | clipped=0.151980
+2026-08-26 01:54:33 | INFO     | c4_sensibilidade.run21 | Epoch 2900 | MMD2_val=0.151980 (suavizado=0.068434, janela=3) | best=-0.045663(ck26) no_improve=2/15
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Epoch 3000/3000 | W=+0.0163 | GP=0.0308Warning | lG=+0.1028 | SNI=ON | lr=4.2e-05
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=833.7408 | raw=0.016129 | clipped=0.016129
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Epoch 3000 | MMD2_val=0.016129 (suavizado=0.067644, janela=3) | best=-0.045663(ck26) no_improve=3/15
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | WGAN-GP | 253.3 s | épocas=3000 | melhor MMD²_val=-0.045663 (ck 26)
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Melhor Generator restaurado (check 26).
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | WGAN-GP salvo: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/modelos | transform_info={'log_transform_ra': False, 'log_transform_th': False, 'n_quantiles_effective': 58, 'preprocessor_class': 'C4Preprocessor'}
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/wgan_gp_loss.png
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR 226Ra    = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR 232Th    = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR 40K      = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR Raeq     = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR Theq     = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR Keq      = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR IG       = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR IA       = 0.0000% [OK]
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 |   BVR IB       = 0.0000% [OK]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-3] BVR salvo: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/bvr_results_wgan_gp.json
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | WGAN-GP gerou 36 amostras sintéticas.
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | ────────────────────────────────────────────────────────────────
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | AVALIAÇÃO:  WGAN-GP    | test=36 | syn=36
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [A] Marginal fidelity:
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   226Ra    KS=0.1389(p=0.885)[PASS] W1=  10.214 Δμ=  3.6% Δσ=  0.6%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   232Th    KS=0.3889(p=0.008)[FAIL] W1=  41.251 Δμ=  4.0% Δσ=136.6%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   40K      KS=0.4167(p=0.003)[FAIL] W1= 173.880 Δμ= 26.3% Δσ=  4.7%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Raeq     KS=0.3333(p=0.036)[FAIL] W1=  80.365 Δμ=  0.8% Δσ=121.5%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Theq     KS=0.2778(p=0.125)[PASS] W1=  51.847 Δμ=  6.1% Δσ=126.6%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Keq      KS=0.3889(p=0.008)[FAIL] W1=1211.490 Δμ= 10.6% Δσ=107.7%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IG       KS=0.3611(p=0.018)[FAIL] W1=   0.279 Δμ=  2.6% Δσ=111.3%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IA       KS=0.1944(p=0.510)[PASS] W1=   0.065 Δμ= 11.8% Δσ=  0.9%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IB       KS=0.3889(p=0.008)[FAIL] W1=   0.268 Δμ=  8.1% Δσ=103.5%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [B] Multivariate structure:
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=933.6663 | raw=-0.032720 | clipped=0.000000
+2026-08-26 01:54:43 | WARNING  | c4_sensibilidade.run21 | MMD2 muito negativo (-0.032720) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=1326.1469 | raw=1.252950 | clipped=1.252950
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.252950 (>>0)
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | [M-10] MMD2 | σ=825.3130 | raw=0.143616 | clipped=0.143616
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   MMD2=0.143616 | Frob=0.7584 | R2(Corr)=0.9423
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [C] Physical fidelity:
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-3] BVR pré-clipping carregado de: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/bvr_results_wgan_gp.json
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Raeq      PCE=   51.681881  nPCE(média)=    0.242727 média_train=    212.9221 [ALTO]  nPCE(sigma)=    0.308854 sigma_train=    167.3342 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Theq      PCE=   44.302709  nPCE(média)=    0.296035 média_train=    149.6536 [ALTO]  nPCE(sigma)=    0.378216 sigma_train=    117.1361 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Keq       PCE=  534.034383  nPCE(média)=    0.192435 média_train=   2775.1375 [AVISO]  nPCE(sigma)=    0.245951 sigma_train=   2171.3013 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IG        PCE=    0.168528  nPCE(média)=    0.218128 média_train=      0.7726 [ALTO]  nPCE(sigma)=    0.287792 sigma_train=      0.5856 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IA        PCE=    0.075166  nPCE(média)=    0.217986 média_train=      0.3448 [ALTO]  nPCE(sigma)=    0.347200 sigma_train=      0.2165 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   IB        PCE=    0.145670  nPCE(média)=    0.213543 média_train=      0.6822 [ALTO]  nPCE(sigma)=    0.287983 sigma_train=      0.5058 [ALTO]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-6] GPCI=0.230142 | PCS=0.769858 (K=6 índices, normalização=média)
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [M-6][Apontamento 3] GPCIstd=0.309333 | PCSstd=0.690667 (K=6 índices, normalização=sigma)
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 |   Ra/Th | real=1.1122 | sint=1.2004 | Δ=7.9%
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Corr(I_G, Ra_eq) | real=0.9984 | sint=0.9978 | Δρ=0.0006 [OK]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Correlação por classe (referência real):
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | A                    rho_real=0.9988
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | AR                   rho_real=0.9999
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | CB                   n=2,  insuficiente para correlação.
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | HB                   rho_real=0.9877
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | PB                   rho_real=0.9994
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | PP                   rho_real=0.9993
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | SB                   rho_real=0.9989
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-26 01:54:43 | DEBUG    | c4_sensibilidade.run21 | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | TSTR[ols    ] R2=0.9786 | RMSE=0.058852 | TRTS R2=0.9607 | features=['226Ra', '232Th', '40K']
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | TSTR[gbr    ] R2=0.5806 | RMSE=0.260614 | TRTS R2=0.9284 | features=['226Ra', '232Th', '40K']
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | TSTR[xgboost] R2=0.7627 | RMSE=0.196048 | TRTS R2=0.4963 | features=['226Ra', '232Th', '40K']
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Discriminator AUC=0.7704 [separável]
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | CSV sintético (C4): outputs_experimento2/sensitivity_c4_wgan_gp/run_21/sintetico_wgan_gp_c4.csv
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Métricas salvas: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/metricas.csv
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | 
+====================================================================================================
+  RESUMO COMPLETO:GRUPO A
+====================================================================================================
+ Modelo  run_id  seed  KS_médio  KS_pass_%  W1_médio     MMD²  Frob(ΔCorr)  R2(Corr)  PCE_Raeq  nPCE_Raeq  PCE_Theq  nPCE_Theq    PCE_Keq  nPCE_Keq   PCE_IG  nPCE_IG   PCE_IA  nPCE_IA  PCE_IB  nPCE_IB     GPCI      PCS  Δ(Ra/Th)_%  ρ(IG,Raeq)_real  ρ(IG,Raeq)_sint  Δρ(IG,Raeq)  TSTR_R2(IG)  TSTR_RMSE(IG)  TRTS_R2(IG)       TSTR_features  Disc_AUC  Disc_AUC_raw
+WGAN-GP      21    62     0.321       33.3  174.4065 0.143616       0.7584    0.9423 51.681881   0.242727 44.302709   0.296035 534.034383  0.192435 0.168528 0.218128 0.075166 0.217986 0.14567 0.213543 0.230142 0.769858        7.94           0.9984           0.9978       0.0006       0.5806       0.260614       0.9284 [226Ra, 232Th, 40K]    0.7704        0.7704
+====================================================================================================
+2026-08-26 01:54:43 | INFO     | c4_sensibilidade.run21 | Gerando visualizações: outputs_experimento2/sensitivity_c4_wgan_gp/run_21
+2026-08-26 01:54:44 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/violins.png
+2026-08-26 01:54:44 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/corr_heatmaps.png
+2026-08-26 01:54:44 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/pca.png
+2026-08-26 01:54:44 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/scatter_RaRa_232Th.png
+2026-08-26 01:54:44 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/scatter_IG_Raeq.png
+2026-08-26 01:54:45 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/indices_regulatorios.png
+2026-08-26 01:54:45 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/physical_fidelity_nPCE.png
+2026-08-26 01:54:45 | INFO     | c4_sensibilidade.run21 | Plot: outputs_experimento2/sensitivity_c4_wgan_gp/run_21/physical_fidelity_GPCI_PCS.png
+2026-08-26 01:54:45 | INFO     | c4_sensibilidade.run21 | Visualizações concluídas.
+2026-08-26 01:54:45 | INFO     | c4_sensibilidade.run21 | [C4-WGAN-GP] Run 21/30 concluída.

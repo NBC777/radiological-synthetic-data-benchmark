@@ -1,0 +1,111 @@
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | RUN 3/30 | seed=44
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-08-26 02:44:29 | DEBUG    | grupo_A.run03          | Seed fixada: 44
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | Split interno: treino_eff=58 | val=15 (20%)
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | Partições | eff=58 | val=15 | test=36
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | QuantileTransformer fitado: n_quantiles=58 (Grupo A: min(500, N_eff)) | n_amostras=58 | log1p aplicado em: ['226Ra', '232Th']
+2026-08-26 02:44:29 | DEBUG    | grupo_A.run03          | Seed fixada: 44
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | RealNVP hyperparameters={'n_layers': 6, 'hidden': 64, 'lr': 0.001, 'batch_size': 16, 'l2scale': 0.0} | ES={'patience': 5, 'min_delta': 0.001, 'epochs': 4500, 'check_interval': 300, 'criterion': 'nll'}
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | ==============================================================
+2026-08-26 02:44:29 | INFO     | grupo_A.run03          | RealNVP [PyTorch] | épocas_máx=4500 | check=300 | patience=5 | min_delta=1.0e-03 | critério=nll | SNI=True
+2026-08-26 02:44:35 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  200/4500 | NLL=-7.0843 | lr=1.0e-03
+2026-08-26 02:44:39 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  300 | val_NLL=642.4133 | nll(suavizado)=642.413330 | best=inf(ck0) no_improve=0/5
+2026-08-26 02:44:42 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  400/4500 | NLL=-8.0591 | lr=1.0e-03
+2026-08-26 02:44:48 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  600/4500 | NLL=-10.6014 | lr=1.0e-03
+2026-08-26 02:44:48 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  600 | val_NLL=268.4444 | nll(suavizado)=455.428864 | best=642.413330(ck1) no_improve=0/5
+2026-08-26 02:44:54 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  800/4500 | NLL=-10.6520 | lr=1.0e-03
+2026-08-26 02:44:57 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch  900 | val_NLL=538.5426 | nll(suavizado)=483.133443 | best=455.428864(ck2) no_improve=0/5
+2026-08-26 02:45:00 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1000/4500 | NLL=-10.1656 | lr=1.0e-03
+2026-08-26 02:45:05 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1200/4500 | NLL=-13.2385 | lr=1.0e-03
+2026-08-26 02:45:05 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1200 | val_NLL=834.3756 | nll(suavizado)=547.120870 | best=455.428864(ck2) no_improve=1/5
+2026-08-26 02:45:10 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1400/4500 | NLL=-14.0295 | lr=1.0e-03
+2026-08-26 02:45:13 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1500 | val_NLL=910.7272 | nll(suavizado)=761.215149 | best=455.428864(ck2) no_improve=2/5
+2026-08-26 02:45:16 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1600/4500 | NLL=-14.4022 | lr=1.0e-03
+2026-08-26 02:45:21 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1800/4500 | NLL=-14.1501 | lr=1.0e-03
+2026-08-26 02:45:21 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 1800 | val_NLL=1101.9553 | nll(suavizado)=949.019389 | best=455.428864(ck2) no_improve=3/5
+2026-08-26 02:45:26 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 2000/4500 | NLL=-14.4305 | lr=1.0e-03
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] Epoch 2100 | val_NLL=1119.6775 | nll(suavizado)=1044.120015 | best=455.428864(ck2) no_improve=4/5
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] early stopping na época 2100
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] | 61.5 s | épocas_treinadas=2100 | melhor nll=455.428864 (ck 2)
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] melhor flow restaurado (check 2).
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] salvo: outputs_experimento2/realnvp_nll_check/run_03/modelos/realnvp_best.pt
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR 226Ra    = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR 232Th    = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR 40K      = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR Raeq     = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR Theq     = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR Keq      = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR IG       = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR IA       = 0.0000% [OK]
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          |   BVR IB       = 0.0000% [OK]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-3]BVR: todas as variáveis abaixo de 5%,  OK
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-3]BVR salvo: outputs_experimento2/realnvp_nll_check/run_03/bvr_results_realnvp.json
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | RealNVP[PT] gerou 36 amostras sintéticas.
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | ────────────────────────────────────────────────────────────────
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | AVALIAÇÃO:  RealNVP    | test=36 | syn=36
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [A] Marginal fidelity:
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   226Ra    KS=0.1944(p=0.510)[PASS] W1=  16.586 Δμ= 25.6% Δσ= 49.9%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   232Th    KS=0.2500(p=0.212)[PASS] W1=  11.329 Δμ= 15.6% Δσ=  6.0%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   40K      KS=0.2222(p=0.340)[PASS] W1=  97.239 Δμ= 12.5% Δσ=  6.1%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Raeq     KS=0.1667(p=0.707)[PASS] W1=  17.567 Δμ=  6.5% Δσ=  2.1%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Theq     KS=0.1667(p=0.707)[PASS] W1=  13.654 Δμ=  5.7% Δσ=  3.2%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Keq      KS=0.1667(p=0.707)[PASS] W1= 246.485 Δμ=  7.0% Δσ=  3.1%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IG       KS=0.1944(p=0.510)[PASS] W1=   0.062 Δμ=  5.3% Δσ=  5.1%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IA       KS=0.1944(p=0.510)[PASS] W1=   0.084 Δμ= 26.1% Δσ= 49.2%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IB       KS=0.1944(p=0.510)[PASS] W1=   0.056 Δμ=  6.8% Δσ=  8.7%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [B] Multivariate structure:
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          | [M-10] MMD2 | σ=794.6730 | raw=-0.033096 | clipped=0.000000
+2026-08-26 02:45:30 | WARNING  | grupo_A.run03          | MMD2 muito negativo (-0.033096) | n=36 m=36 d=9provável ruído do estimador em amostra pequena, não necessariamente um bug.
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          | [M-10] MMD2 | σ=1256.0063 | raw=1.167289 | clipped=1.167289
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | Sanidade MMD2 | (real,real)=0.000000 (≈0) | (real,ruído x 10)=1.167289 (>>0)
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          | [M-10] MMD2 | σ=824.9153 | raw=-0.000296 | clipped=0.000000
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   MMD2=0.000000 | Frob=1.1255 | R2(Corr)=0.9830
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [C] Physical fidelity:
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-3] BVR pré-clipping carregado de: outputs_experimento2/realnvp_nll_check/run_03/bvr_results_realnvp.json
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-3] BVR pré-clipping OK: todas abaixo de 5%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-4] PCE e nPCE por índice físico (K=6) | normalização=both:
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Raeq      PCE=   35.666686  nPCE(média)=    0.151506 média_train=    235.4140 [AVISO]  nPCE(sigma)=    0.202489 sigma_train=    176.1417 [ALTO]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Theq      PCE=   26.183564  nPCE(média)=    0.158298 média_train=    165.4066 [AVISO]  nPCE(sigma)=    0.212387 sigma_train=    123.2825 [ALTO]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Keq       PCE=  463.550282  nPCE(média)=    0.151050 média_train=   3068.8518 [AVISO]  nPCE(sigma)=    0.202706 sigma_train=   2286.8069 [ALTO]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IG        PCE=    0.119861  nPCE(média)=    0.140912 média_train=      0.8506 [AVISO]  nPCE(sigma)=    0.195062 sigma_train=      0.6145 [AVISO]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IA        PCE=    0.019923  nPCE(média)=    0.050529 média_train=      0.3943 [OK]  nPCE(sigma)=    0.081401 sigma_train=      0.2448 [OK]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   IB        PCE=    0.108781  nPCE(média)=    0.144531 média_train=      0.7526 [AVISO]  nPCE(sigma)=    0.204041 sigma_train=      0.5331 [ALTO]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-6] GPCI=0.132805 | PCS=0.867195 (K=6 índices, normalização=média)
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [M-6][Apontamento 3] GPCIstd=0.183014 | PCSstd=0.816986 (K=6 índices, normalização=sigma)
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          |   Ra/Th | real=1.1471 | sint=1.2457 | Δ=8.6%
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | Corr(I_G, Ra_eq) | real=0.9976 | sint=0.9876 | Δρ=0.0099 [OK]
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | Correlação por classe (referência real):
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | A                    rho_real=0.9992
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | AR                   rho_real=0.9989
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          | CB                   n=2,  insuficiente para correlação.
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | HB                   rho_real=0.9999
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | PB                   rho_real=0.9991
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | PP                   rho_real=1.0000
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | SB                   rho_real=0.9988
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | [D] ML-Efficacy (TSTR, target=I_γ):
+2026-08-26 02:45:30 | DEBUG    | grupo_A.run03          | TSTR restrito a features não-circulares: ['226Ra', '232Th', '40K'] (excluídas: ['Raeq', 'Theq', 'Keq', 'IA', 'IB'])
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | TSTR[ols    ] R2=0.9592 | RMSE=0.058984 | TRTS R2=0.8475 | features=['226Ra', '232Th', '40K']
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | TSTR[gbr    ] R2=0.9128 | RMSE=0.086250 | TRTS R2=0.8351 | features=['226Ra', '232Th', '40K']
+2026-08-26 02:45:30 | INFO     | grupo_A.run03          | TSTR[xgboost] R2=0.8762 | RMSE=0.102779 | TRTS R2=0.1351 | features=['226Ra', '232Th', '40K']
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | Discriminator AUC=0.6776 [separável]
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | CSV sintético: outputs_experimento2/realnvp_nll_check/run_03/sintetico_realnvp.csv
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | Métricas salvas: outputs_experimento2/realnvp_nll_check/run_03/metricas.csv
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | 
+====================================================================================================
+  RESUMO COMPLETO:GRUPO A
+====================================================================================================
+ Modelo  run_id  seed  KS_médio  KS_pass_%  W1_médio  MMD²  Frob(ΔCorr)  R2(Corr)  PCE_Raeq  nPCE_Raeq  PCE_Theq  nPCE_Theq    PCE_Keq  nPCE_Keq   PCE_IG  nPCE_IG   PCE_IA  nPCE_IA   PCE_IB  nPCE_IB     GPCI      PCS  Δ(Ra/Th)_%  ρ(IG,Raeq)_real  ρ(IG,Raeq)_sint  Δρ(IG,Raeq)  TSTR_R2(IG)  TSTR_RMSE(IG)  TRTS_R2(IG)       TSTR_features  Disc_AUC  Disc_AUC_raw
+RealNVP       3    44    0.1944      100.0   44.7848   0.0       1.1255     0.983 35.666686   0.151506 26.183564   0.158298 463.550282   0.15105 0.119861 0.140912 0.019923 0.050529 0.108781 0.144531 0.132805 0.867195         8.6           0.9976           0.9876       0.0099       0.9128        0.08625       0.8351 [226Ra, 232Th, 40K]    0.6776        0.6776
+====================================================================================================
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | Gerando visualizações: outputs_experimento2/realnvp_nll_check/run_03
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/violins.png
+2026-08-26 02:45:31 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/corr_heatmaps.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/pca.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/scatter_RaRa_232Th.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/scatter_IG_Raeq.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/indices_regulatorios.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/physical_fidelity_nPCE.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Plot: outputs_experimento2/realnvp_nll_check/run_03/physical_fidelity_GPCI_PCS.png
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Visualizações concluídas.
+2026-08-26 02:45:32 | INFO     | grupo_A.run03          | Run 3/30 concluída.

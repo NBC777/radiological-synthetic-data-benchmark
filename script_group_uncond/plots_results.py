@@ -1,6 +1,6 @@
 """
 plots_results.py
-═══════════════════════════════════════════════════════════════════════════
+
 Gera todas as figuras e tabelas para a seção "Resultados Experimentais" do
 artigo, comparando CTGAN, TVAE, WGAN-GP e RealNVP no benchmark físico-
 con
@@ -8,15 +8,15 @@ con
 sistente de dados tabulares sintéticos radiológicos.
 
 Consome diretamente o `all_runs_summary.json` (ou `.pkl`) produzido pelo
-pipeline `train_group_A_corrected.py` — não precisa reprocessar nada, só
+pipeline `train_group_A_corrected.py`, não precisa reprocessar nada, só
 carrega os resultados já compilados.
 
 USO BÁSICO
-----------
+
     python plots_results.py --results_dir outputs_grupo_A_2
 
 USO COM COMPARAÇÃO DE CRITÉRIO DO REALNVP (nll vs mmd2)
---------------------------------------------------------
+
     python plots_results.py --results_dir outputs_grupo_A_2 \\
         --realnvp_alt_dir outputs_grupo_A_2_realnvp_mmd2 \\
         --realnvp_alt_label "RealNVP (mmd2)"
@@ -26,14 +26,14 @@ Isso troca o RealNVP do --results_dir principal pelos dados do
 --realnvp_alt_label), E gera uma figura extra comparando as duas versões
 do RealNVP lado a lado (critério nll vs mmd2).
 
-SAÍDAS
-------
+SAÍDAS:
+
 Todas as figuras (.png, 300 dpi) e tabelas (.csv + .tex) vão para
 --out_dir (default: figuras_resultados/), com um figures_manifest.txt
 listando tudo que foi gerado.
 
-DEPENDÊNCIAS
-------------
+DEPENDÊNCIAS:
+
 pandas, numpy, matplotlib, scipy. seaborn é opcional (fallback automático
 para matplotlib puro se não estiver instalado).
 """
@@ -51,6 +51,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+import stats_utils as sutil
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -62,9 +64,9 @@ try:
 except ImportError:
     SEABORN_OK = False
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
 # CONSTANTES
-# ════════════════════════════════════════════════════════════════════════════
+#==
 
 MODEL_ORDER = ["CTGAN", "TVAE", "WGAN-GP", "RealNVP"]
 MODEL_COLORS = {
@@ -85,9 +87,9 @@ NEMENYI_Q005 = {
 
 DPI = 300
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
 # CARREGAMENTO DE DADOS
-# ════════════════════════════════════════════════════════════════════════════
+#===
 
 def load_all_runs(results_dir: Path) -> Dict[str, List[dict]]:
     """
@@ -125,6 +127,11 @@ def build_dataframe(all_runs: Dict[str, List[dict]],
         "model", "run_id", "seed", "ks_mean", "ks_pass_pct", "w1_mean",
         "mmd", "frob_corr", "r2_corr", "GPCI", "PCS",
         "nPCE_Raeq", "nPCE_Theq", "nPCE_Keq", "nPCE_IG", "nPCE_IA", "nPCE_IB",
+        # [Apontamento 3] Versão sigma-normalizada, calculada lado a lado
+        # com a original em compute_pce(). Ver train_group_A.py.
+        "GPCIstd", "PCSstd",
+        "nPCEstd_Raeq", "nPCEstd_Theq", "nPCEstd_Keq",
+        "nPCEstd_IG", "nPCEstd_IA", "nPCEstd_IB",
         "ratio_RaTh_delta_pct", "delta_rho_IG_Raeq",
         "tstr_r2", "tstr_rmse", "trts_r2", "discriminator_auc",
     ]
@@ -138,7 +145,7 @@ def build_dataframe(all_runs: Dict[str, List[dict]],
             rows.append(row)
 
     if not rows:
-        raise ValueError("Nenhuma run encontrada em all_runs — todos os modelos vazios?")
+        raise ValueError("Nenhuma run encontrada em all_runs, todos os modelos vazios?")
 
     df = pd.DataFrame(rows)
     for c in df.columns:
@@ -160,7 +167,7 @@ def merge_realnvp_alt(df_main: pd.DataFrame, alt_dir: Optional[Path],
     df_alt = build_dataframe(all_runs_alt, model_relabel={"RealNVP": alt_label})
     df_alt = df_alt[df_alt["model"] == alt_label]
     if df_alt.empty:
-        print(f"[AVISO] Nenhuma run de RealNVP encontrada em {alt_dir} — ignorando.",
+        print(f"[AVISO] Nenhuma run de RealNVP encontrada em {alt_dir}, ignorando.",
               file=sys.stderr)
         return df_main
     df_main = df_main[df_main["model"] != "RealNVP"]
@@ -183,9 +190,9 @@ def color_for(model: str) -> str:
     base = model.split(" (")[0]
     return MODEL_COLORS.get(base, "#8b5cf6")
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
 # ESTATÍSTICA: FRIEDMAN + NEMENYI
-# ════════════════════════════════════════════════════════════════════════════
+#===
 
 def friedman_nemenyi(df: pd.DataFrame, metric: str = "PCS"
                      ) -> Optional[dict]:
@@ -197,7 +204,7 @@ def friedman_nemenyi(df: pd.DataFrame, metric: str = "PCS"
     """
     models = ordered_models(df)
     if len(models) < 3:
-        print(f"[Friedman] Menos de 3 modelos com dados — pulando teste "
+        print(f"[Friedman] Menos de 3 modelos com dados,pulando teste "
               f"formal para '{metric}'.", file=sys.stderr)
         return None
 
@@ -205,7 +212,7 @@ def friedman_nemenyi(df: pd.DataFrame, metric: str = "PCS"
     pivot = pivot.dropna(axis=0, how="any")  # mantém só run_ids completos em todos os modelos
     if len(pivot) < 3:
         print(f"[Friedman] Menos de 3 run_ids pareados em comum para "
-              f"'{metric}' — pulando teste.", file=sys.stderr)
+              f"'{metric}', pulando teste.", file=sys.stderr)
         return None
 
     pivot = pivot[models]
@@ -241,19 +248,231 @@ def friedman_nemenyi(df: pd.DataFrame, metric: str = "PCS"
         "CD": float(cd), "pairwise": pairwise,
     }
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
+# ESTATÍSTICA: NADEAU-BENGIO CORRIGIDO + HOLM-BONFERRONI
+#
+#===
+
+def nadeau_bengio_holm_analysis(df: pd.DataFrame, metric: str = "PCS",
+                                n_splits: int = 3, n_repeats: int = 10,
+                                n_total: int = 109,
+                                alpha: float = 0.05) -> Optional[List[dict]]:
+    """
+    Complementa friedman_nemenyi(): roda os 6 testes t pareados
+    corrigidos de Nadeau-Bengio (2003) entre TODOS os pares de modelos,
+    com correção de Holm-Bonferroni para as múltiplas comparações.
+
+    Por quê isso é necessário além do Friedman-Nemenyi: os folds de uma
+    CV repetida NÃO são independentes (o mesmo dado de treino se repete
+    em múltiplos folds), o que subestima a variância nos testes padrão e
+    infla artificialmente a significância. O Friedman-Nemenyi continua
+    sendo a análise principal (visão global + CD diagram); o
+    Nadeau-Bengio+Holm aqui serve como VALIDAÇÃO de que os pares
+    apontados como significativamente diferentes pelo Nemenyi realmente
+    diferem mesmo sob a correção de variância apropriada para CV repetida.
+
+    n_train/n_test são derivados de n_total e n_splits (n_test ≈
+    n_total/n_splits, n_train ≈ n_total - n_test), assumindo k-fold
+    estratificado padrã.  NÃO precisam ser reescritos manualmente a
+    cada mudança de protocolo de CV (ver descricao_C4.txt, que continha
+    um erro numérico exatamente nesse cálculo).
+    """
+    models = ordered_models(df)
+    if len(models) < 2:
+        print(f"[Nadeau-Bengio] Menos de 2 modelos com dados,pulando "
+              f"para '{metric}'.", file=sys.stderr)
+        return None
+
+    pivot = df.pivot_table(index="run_id", columns="model", values=metric)
+    pivot = pivot.dropna(axis=0, how="any")
+    n_folds = len(pivot)
+    expected_folds = n_splits * n_repeats
+    if n_folds != expected_folds:
+        print(f"[Nadeau-Bengio] AVISO: {n_folds} folds pareados disponíveis "
+              f"para '{metric}', mas n_splits*n_repeats={n_splits}*{n_repeats}="
+              f"{expected_folds}. Usando n_splits/n_repeats efetivos "
+              f"consistentes com os dados (n_folds={n_folds}, r=1) para não "
+              f"quebrar o teste. V verifique se algum run_id foi descartado "
+              f"por dados faltantes em algum modelo.", file=sys.stderr)
+        n_splits_eff, n_repeats_eff = n_folds, 1
+    else:
+        n_splits_eff, n_repeats_eff = n_splits, n_repeats
+
+    if n_folds < 3:
+        print(f"[Nadeau-Bengio] Menos de 3 folds pareados para '{metric}' "
+              f". Pulando teste.", file=sys.stderr)
+        return None
+
+    n_test = max(1, round(n_total / n_splits))
+    n_train = n_total - n_test
+
+    scores_by_model = {m: pivot[m].values for m in models}
+    try:
+        results = sutil.pairwise_nadeau_bengio_holm(
+            scores_by_model, n_splits=n_splits_eff, n_repeats=n_repeats_eff,
+            n_train=n_train, n_test=n_test, alpha=alpha,
+        )
+    except ValueError as exc:
+        print(f"[Nadeau-Bengio] Falhou: {exc}", file=sys.stderr)
+        return None
+
+    for r in results:
+        r["metric"] = metric
+    return results
+
+
+def table_nadeau_bengio_holm(results: Optional[List[dict]], out_dir: Path) -> Optional[pd.DataFrame]:
+    """Tabela dos testes t pareados corrigidos de Nadeau-Bengio + Holm-Bonferroni."""
+    if not results:
+        return None
+    metric = results[0]["metric"]
+    rows = []
+    for r in results:
+        rows.append({
+            "Modelo A": r["model_a"], "Modelo B": r["model_b"],
+            "$\\Delta$ média": round(r["mean_diff"], 4),
+            "$t$": round(r["t_stat"], 3),
+            "$p$ (bruto)": round(r["p_raw"], 4),
+            "$p$ (Holm)": round(r["p_holm"], 4),
+            "Significativo? ($\\alpha$=0.05)": "Sim" if r["reject_holm"] else "N\\~ao",
+        })
+    table = pd.DataFrame(rows)
+
+    csv_path = out_dir / f"tabela4_nadeau_bengio_holm_{metric}.csv"
+    table.to_csv(csv_path, index=False)
+    print(f"  Tabela salva: {csv_path}")
+
+    tex_path = out_dir / f"tabela4_nadeau_bengio_holm_{metric}.tex"
+    with open(tex_path, "w", encoding="utf-8") as f:
+        f.write(
+            f"% Nadeau-Bengio corrigido (2003) + Holm-Bonferroni, {len(results)} "
+            f"comparações pareadas, metric={metric}\n"
+        )
+        f.write(table.to_latex(
+            index=False, escape=False,
+            caption=(
+                f"Testes t pareados corrigidos de Nadeau-Bengio (2003) para "
+                f"{metric}, com correção de Holm-Bonferroni para "
+                f"m\\'ultiplas compara\\c{{c}}\\~oes ($\\alpha=0.05$). "
+                f"Complementa o teste de Friedman-Nemenyi (Tabela "
+                f"anterior), corrigindo a subestima\\c{{c}}\\~ao de "
+                f"vari\\^ancia induzida pela sobreposi\\c{{c}}\\~ao dos "
+                f"conjuntos de treino entre folds de uma valida\\c{{c}}\\~ao "
+                f"cruzada repetida."
+            ),
+            label=f"tab:nadeau_bengio_holm_{metric}",
+        ))
+    print(f"  Tabela LaTeX salva: {tex_path}")
+    return table
+
+
+#===
+# ESTATÍSTICA: TOST (EQUIVALÊNCIA) + BOOTSTRAP
+#
+#===
+
+def checkpoint_equivalence_analysis(df_nll: pd.DataFrame, df_alt: pd.DataFrame,
+                                    metric: str = "PCS",
+                                    low_bound: float = -0.02,
+                                    high_bound: float = 0.02,
+                                    alpha: float = 0.05,
+                                    n_boot: int = 10_000,
+                                    ci: float = 0.95) -> Optional[dict]:
+    """
+    TOST + IC bootstrap para a comparação de checkpoints do RealNVP
+    (critério de early-stopping nll vs. mmd2, Seção 5.3).
+
+    Substitui a alegação de "estatisticamente indistinguíveis" (baseada
+    apenas na ausência de significância no teste de Wilcoxon) por um
+    teste de equivalência PRÓPRIO: TOST testa diretamente se a diferença
+    média está dentro de uma margem de equivalência pré-especificada
+    [low_bound, high_bound] (definida a priori em config.yaml
+    stats.tost_checkpoint_equivalence. NÃO ajustar após ver o
+    resultado). O IC bootstrap acompanha, para reportar a incerteza da
+    diferença de forma não-paramétrica (apropriado dado N_val pequeno,
+    Seção 5.4).
+
+    Requer folds pareados por run_id entre df_nll e df_alt (mesmos
+    folds/seeds, apenas o critério de early-stopping muda).
+    """
+    if df_nll.empty or df_alt.empty:
+        print("[TOST] df_nll ou df_alt vazio.Pulando.", file=sys.stderr)
+        return None
+
+    m_nll = df_nll[["run_id", metric]].dropna().set_index("run_id")[metric]
+    m_alt = df_alt[["run_id", metric]].dropna().set_index("run_id")[metric]
+    common = m_nll.index.intersection(m_alt.index)
+    if len(common) < 3:
+        print(f"[TOST] Apenas {len(common)} folds pareados em comum "
+              f"(run_id) entre nll e alt. Pulando (mínimo 3).", file=sys.stderr)
+        return None
+
+    diffs = (m_nll.loc[common] - m_alt.loc[common]).values
+
+    tost = sutil.tost_paired_equivalence(diffs, low_bound=low_bound,
+                                         high_bound=high_bound, alpha=alpha)
+    boot = sutil.bootstrap_ci(diffs, n_boot=n_boot, ci=ci)
+
+    result = {
+        "metric": metric, "n_folds_paired": len(common),
+        "low_bound": low_bound, "high_bound": high_bound, "alpha": alpha,
+        "mean_diff": tost.mean_diff,
+        "p_lower": tost.p_lower, "p_upper": tost.p_upper, "p_tost": tost.p_tost,
+        "equivalent": tost.equivalent,
+        "bootstrap_ci_low": boot.ci_low, "bootstrap_ci_high": boot.ci_high,
+        "bootstrap_ci_level": boot.ci_level,
+    }
+    print(f"[TOST] {metric}: Δmédia={tost.mean_diff:+.4f} | "
+         f"margem=[{low_bound:+.3f},{high_bound:+.3f}] | "
+         f"p_TOST={tost.p_tost:.4f} | equivalente={tost.equivalent} | "
+         f"IC-bootstrap {ci*100:.0f}%=[{boot.ci_low:+.4f},{boot.ci_high:+.4f}]")
+    return result
+
+
+def table_checkpoint_equivalence(result: Optional[dict], out_dir: Path) -> None:
+    """Tabela/nota TOST + bootstrap para a comparação de checkpoints RealNVP."""
+    if result is None:
+        return
+    metric = result["metric"]
+    csv_path = out_dir / f"tabela5_tost_checkpoint_equivalence_{metric}.csv"
+    pd.DataFrame([result]).to_csv(csv_path, index=False)
+    print(f"  Tabela salva: {csv_path}")
+
+    tex_path = out_dir / f"tabela5_tost_checkpoint_equivalence_{metric}.tex"
+    verdict = ("equivalentes dentro da margem pr\\'e-especificada"
+              if result["equivalent"] else
+              "NÃO estabelecida como equivalentes dentro da margem "
+              "pr\\'e-especificada (o TOST falhou; isso não implica que "
+              "sejam diferentes, apenas que a equivalência não foi "
+              "demonstrada com a potência/margem usadas)")
+    with open(tex_path, "w", encoding="utf-8") as f:
+        f.write(
+            f"% TOST (Two One-Sided Tests) para equivalência de checkpoints "
+            f"RealNVP (nll vs. mmd2), metric={metric}, "
+            f"n_folds_paired={result['n_folds_paired']}\n"
+            f"% Margem de equivalência pré-especificada: "
+            f"[{result['low_bound']}, {result['high_bound']}] "
+            f"(NÃO ajustada após ver o resultado)\n"
+            f"% Δmédia={result['mean_diff']:.6f} | p_TOST={result['p_tost']:.6f} "
+            f"| IC-bootstrap {result['bootstrap_ci_level']*100:.0f}%="
+            f"[{result['bootstrap_ci_low']:.6f}, {result['bootstrap_ci_high']:.6f}]\n"
+            f"% Veredito: checkpoints {verdict}.\n"
+        )
+    print(f"  Nota TOST salva: {tex_path}")
+
+#==
 # FIGURAS
-# ════════════════════════════════════════════════════════════════════════════
+#==
 
 def _savefig(fig, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
-    print(f"  Figura salva: {path}")
+    print(f"Figura salva: {path}")
 
 # fig1_pcs_boxplot:
 def fig_pcs_boxplot(df: pd.DataFrame, out_dir: Path) -> None:
-    """Boxplot + pontos individuais de PCS por modelo — figura principal."""
+    """Boxplot + pontos individuais de PCS por modelo: figura principal."""
     models = ordered_models(df)
     fig, ax = plt.subplots(figsize=(1.8 * len(models) + 2, 5))
 
@@ -285,10 +504,10 @@ def fig_pcs_boxplot(df: pd.DataFrame, out_dir: Path) -> None:
     fig.tight_layout()
     _savefig(fig, out_dir / "fig1_pcs_boxplot.png")
 
-#=== fig2:
+#fig2:
 def fig_metric_bars_ci(df: pd.DataFrame, out_dir: Path) -> None:
     """
-    Barras com IC 95% (t de Student) para as métricas-chave: PCS, TSTR R²,
+    Barras com IC 95% (t de Student) para as métricas-chave: PCS, TSTR R2,
     Discriminator AUC, KS médio, MMD².
     """
     metrics = [
@@ -326,7 +545,7 @@ def fig_metric_bars_ci(df: pd.DataFrame, out_dir: Path) -> None:
     fig.tight_layout()
     _savefig(fig, out_dir / "fig2_metricas_barras_ci.png")
 
-# fig3:
+#fig3:
 def fig_npce_grouped_bar(df: pd.DataFrame, out_dir: Path) -> None:
     """Barras agrupadas de nPCE médio por índice físico e por modelo."""
     models = ordered_models(df)
@@ -409,7 +628,7 @@ def fig_cd_diagram_0(result: dict, out_dir: Path, metric_label: str) -> None:
     ax.set_xlim(lo - 0.5, hi + 0.5)
     ax.set_ylim(-0.1, 1.7)
     ax.axis("off")
-    ax.set_title(f"Diagrama de Diferença Crítica — {metric_label}\n"
+    ax.set_title(f"Diagrama de Diferença Crítica: {metric_label}\n"
                 f"(Friedman $\\chi^2$={result['chi2']:.2f}, p={result['p_value']:.4f}, "
                 f"n={result['n_runs_paired']} folds pareados)", fontsize=10)
     fig.tight_layout()
@@ -431,7 +650,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
     order = sorted(models, key=lambda m: ranks[m])
     rank_vals = [ranks[m] for m in order]
 
-    # CORREÇÃO 1: Ajusta o tamanho da figura baseado no número de modelos
+    # Ajusta o tamanho da figura baseado no número de modelos
     # e no comprimento dos nomes
     max_name_len = max(len(m) for m in order)
     fig_width = max(8, 5 + 0.5 * max_name_len)  # Aumenta largura para nomes longos
@@ -448,7 +667,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
         ax.plot([r, r], [0.95, 1.05], color="black", lw=1)
         ax.text(r, 1.12, f"{r}", ha="center", va="bottom", fontsize=10, fontweight="bold")
 
-    # CORREÇÃO 2: Posicionamento vertical dos modelos com espaçamento adequado
+    #Posicionamento vertical dos modelos com espaçamento adequado
     # e alternância para evitar sobreposição
     vertical_positions = []
     for i in range(k):
@@ -459,7 +678,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
             y_pos = 0.85 - 0.15 * (i // 2)
         vertical_positions.append(y_pos)
 
-    # CORREÇÃO 3: Ajusta as posições para evitar sobreposição extrema
+    #Ajusta as posições para evitar sobreposição extrema
     # Se houver muitas sobreposições, redistribui uniformemente
     if k > 4:
         # Distribuição uniforme no espaço disponível
@@ -473,7 +692,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
         ax.plot([rank_vals[i], rank_vals[i]], [1, y_line],
                 color=color_for(m), lw=1.5, alpha=0.7)
 
-        # CORREÇÃO 4: Texto do modelo com posicionamento horizontal ajustado
+        #Texto do modelo com posicionamento horizontal ajustado
         # Adiciona um pequeno offset horizontal para evitar sobreposição
         x_offset = 0.0
         # Verifica se há modelos com ranks muito próximos
@@ -499,7 +718,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
     ax.text(lo + cd / 2, cd_y + 0.08, f"CD = {cd:.3f}",
             ha="center", va="bottom", fontsize=10, fontweight="bold")
 
-    # CORREÇÃO 5: Conecta grupos não significativamente diferentes
+    #Conecta grupos não significativamente diferentes
     groups = []
     sorted_pairs = sorted([(m, ranks[m]) for m in order], key=lambda t: t[1])
     i = 0
@@ -512,7 +731,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
             groups.append((sorted_pairs[i][1], sorted_pairs[j][1]))
         i = j + 1
 
-    # CORREÇÃO 6: Desenha grupos com espaçamento adequado
+    #Desenha grupos com espaçamento adequado
     for gi, (r0, r1) in enumerate(groups):
         y = 1.20 - 0.06 * gi  # Inverte direção para não sobrepor com textos
         ax.plot([r0, r1], [y, y], color="gray", lw=3, alpha=0.6, solid_capstyle="round")
@@ -520,7 +739,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
         ax.plot([r0, r0], [y - 0.03, y + 0.03], color="gray", lw=2, alpha=0.6)
         ax.plot([r1, r1], [y - 0.03, y + 0.03], color="gray", lw=2, alpha=0.6)
 
-    # CORREÇÃO 7: Ajusta limites para acomodar textos longos
+    # Ajusta limites para acomodar textos longos
     x_margin = max(0.5, 0.3 * max([len(m) for m in order]) / 10)
     ax.set_xlim(lo - x_margin, hi + x_margin)
     ax.set_ylim(-0.3, 1.8)
@@ -531,7 +750,7 @@ def fig_cd_diagram(result: dict, out_dir: Path, metric_label: str) -> None:
 
 #fig5:
 def fig_pcs_vs_tstr(df: pd.DataFrame, out_dir: Path) -> None:
-    """Dispersão PCS x TSTR R^2, colorido por modelo — mostra se os dois
+    """Dispersão PCS x TSTR R^2, colorido por modelo, mostra se os dois
     eixos (consistência física vs utilidade preditiva) divergem."""
     models = ordered_models(df)
     fig, ax = plt.subplots(figsize=(6.5, 5.5))
@@ -552,7 +771,7 @@ def fig_pcs_vs_tstr(df: pd.DataFrame, out_dir: Path) -> None:
 #fig6:
 def fig_fold_difficulty(df: pd.DataFrame, out_dir: Path) -> None:
     """
-    PCS por run_id (fold) e por modelo — diagnóstico de "folds difíceis"
+    PCS por run_id (fold) e por modelo, diagnóstico de "folds difíceis"
     (partições de teste sistematicamente mais duras para todas as
     arquiteturas, independente de instabilidade de treino).
     """
@@ -569,7 +788,7 @@ def fig_fold_difficulty(df: pd.DataFrame, out_dir: Path) -> None:
                label=f"Hardest fold (average across models): run {int(hardest)}")
     ax.set_xlabel("run_id (fold)")
     ax.set_ylabel("PCS")
-    #ax.set_title("PCS por fold/execução — diagnóstico de dificuldade sistemática do fold")
+    #ax.set_title("PCS por fold/execução: diagnóstico de dificuldade sistemática do fold")
     ax.legend(fontsize=8, ncol=2)
     ax.grid(lw=0.3, alpha=0.4)
     ax.spines[["top", "right"]].set_visible(False)
@@ -579,16 +798,33 @@ def fig_fold_difficulty(df: pd.DataFrame, out_dir: Path) -> None:
 #Fig7:
 def fig_realnvp_criterion_compare(df_main_only_nll: pd.DataFrame,
                                   df_alt: pd.DataFrame,
-                                  alt_label: str, out_dir: Path) -> None:
+                                  alt_label: str, out_dir: Path,
+                                  main_label: str = "RealNVP (nll)") -> None:
     """Compara RealNVP sob dois critérios de early stopping lado a lado
-    (violin/box), só gerada se --realnvp_alt_dir foi fornecido."""
+    (violin/box), só gerada se --realnvp_alt_dir foi fornecido.
+
+    `main_label` era hardcoded como "RealNVP (nll)" independente
+    do que de fato estivesse em `df_main_only_nll`. Se o chamador
+    passasse `alt_label` igual a esse valor hardcoded (ex.: quando o
+    pipeline principal na verdade usa criterion=mmd2, não nll), as duas
+    séries colidiam sob a mesma chave `_grupo` e o gráfico misturava os
+    dois grupos, produzindo Δmean=0 espúrio. Agora `main_label` é
+    parâmetro explícito (default mantido por compatibilidade), e ambas
+    as strings devem ser fornecidas pelo chamador, garantidamente
+    distintas."""
+    if main_label == alt_label:
+        raise ValueError(
+            f"main_label e alt_label não podem ser iguais ({main_label!r}) "
+            f"-- isso mistura os dois grupos sob a mesma chave e corrompe "
+            f"o gráfico silenciosamente (bug já visto em produção)."
+        )
     combined = pd.concat([
-        df_main_only_nll.assign(_grupo="RealNVP (nll)"),
+        df_main_only_nll.assign(_grupo=main_label),
         df_alt.assign(_grupo=alt_label),
     ], ignore_index=True)
 
     fig, ax = plt.subplots(figsize=(6, 5))
-    groups = ["RealNVP (nll)", alt_label]
+    groups = [main_label, alt_label]
     data = [combined.loc[combined["_grupo"] == g, "PCS"].dropna().values for g in groups]
     bp = ax.boxplot(data, positions=[0, 1], widths=0.5, patch_artist=True,
                     showmeans=True, medianprops={"color": "black"})
@@ -613,9 +849,9 @@ def fig_realnvp_criterion_compare(df_main_only_nll: pd.DataFrame,
     fig.tight_layout()
     _savefig(fig, out_dir / "fig7_realnvp_criterio_nll_vs_mmd2.png")
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
 # TABELAS
-# ════════════════════════════════════════════════════════════════════════════
+#===
 
 def table_summary(df: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
     """Tabela-resumo (média ± DP) de todas as métricas-chave por modelo."""
@@ -712,9 +948,9 @@ def table_significance(result: Optional[dict], out_dir: Path) -> Optional[pd.Dat
     print(f"  Tabela LaTeX salva: {tex_path}")
     return table
 
-# ════════════════════════════════════════════════════════════════════════════
+#==
 # MAIN function
-# ════════════════════════════════════════════════════════════════════════════
+#==
 
 def main() -> None:
     p = argparse.ArgumentParser(
@@ -744,52 +980,111 @@ Exemplos:
     p.add_argument("--metric_stat_test", type=str, default="PCS",
                    help="Métrica usada no teste de Friedman/Nemenyi e no "
                         "diagrama de diferença crítica (default: PCS)")
+
+    # [Apontamento 1] Nadeau-Bengio + Holm-Bonferroni.
+    p.add_argument("--n_total", type=int, default=109,
+                   help="Tamanho total do dataset (N), usado para derivar "
+                        "n_train/n_test do teste de Nadeau-Bengio a partir "
+                        "de --cv_n_splits (default: 109).")
+    p.add_argument("--cv_n_splits", type=int, default=3,
+                   help="experiment.cv.n_splits usado na run (default: 3, "
+                        "protocolo de 30 folds k=3 x r=10).")
+    p.add_argument("--cv_n_repeats", type=int, default=10,
+                   help="experiment.cv.n_repeats usado na run (default: 10).")
+    p.add_argument("--skip_nadeau_bengio", action="store_true", default=False,
+                   help="Pula o teste de Nadeau-Bengio + Holm-Bonferroni "
+                        "(Apontamento 1).")
+
+    # [Apontamento 5] TOST + bootstrap para equivalência de checkpoints.
+    p.add_argument("--tost_low_bound", type=float, default=-0.02,
+                   help="Margem de equivalência inferior para o TOST "
+                        "(Apontamento 5), pré-especificada a priori.")
+    p.add_argument("--tost_high_bound", type=float, default=0.02,
+                   help="Margem de equivalência superior para o TOST.")
+    p.add_argument("--tost_alpha", type=float, default=0.05)
+    p.add_argument("--bootstrap_n", type=int, default=10_000)
+    p.add_argument("--bootstrap_ci", type=float, default=0.95)
+
     args = p.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     manifest: List[str] = []
 
-    print(f"[1/6] Carregando resultados de: {args.results_dir}")
+    print(f"[1/6]Carregando resultados de: {args.results_dir}")
     all_runs_main = load_all_runs(args.results_dir)
     df_main = build_dataframe(all_runs_main)
     df = merge_realnvp_alt(df_main.copy(), args.realnvp_alt_dir, args.realnvp_alt_label)
-    print(f"      Modelos encontrados: {ordered_models(df)} "
+    print(f"Modelos encontrados: {ordered_models(df)} "
          f"(n de runs: {df.groupby('model').size().to_dict()})")
 
-    print("[2/6] Gerando figuras comparativas principais...")
+    print("[2/6]Gerando figuras comparativas principais...")
     fig_pcs_boxplot(df, args.out_dir)
     fig_metric_bars_ci(df, args.out_dir)
     fig_npce_grouped_bar(df, args.out_dir)
     fig_pcs_vs_tstr(df, args.out_dir)
     fig_fold_difficulty(df, args.out_dir)
 
-    print(f"[3/6] Teste de Friedman + Nemenyi (métrica: {args.metric_stat_test})...")
+    print(f"[3/7]Teste de Friedman + Nemenyi (métrica: {args.metric_stat_test})...")
     result = friedman_nemenyi(df, metric=args.metric_stat_test)
     if result is not None:
-        print(f"      chi2={result['chi2']:.4f}  p={result['p_value']:.6f}  "
+        print(f"chi2={result['chi2']:.4f}  p={result['p_value']:.6f}  "
              f"CD={result['CD']:.4f}  n_folds_pareados={result['n_runs_paired']}")
         fig_cd_diagram(result, args.out_dir, args.metric_stat_test)
     else:
-        print("[pulado — ver aviso acima]")
+        print("[pulado, ver aviso acima]")
+
+    nb_result = None
+    if args.skip_nadeau_bengio:
+        print("[4/7]skip_nadeau_bengio: pulando Nadeau-Bengio + Holm-Bonferroni.")
+    else:
+        print(f"[4/7] Nadeau-Bengio corrigido + Holm-Bonferroni "
+             f"(métrica: {args.metric_stat_test}, validação do Friedman-Nemenyi "
+             f"acima, Apontamento 1)...")
+        nb_result = nadeau_bengio_holm_analysis(
+            df, metric=args.metric_stat_test,
+            n_splits=args.cv_n_splits, n_repeats=args.cv_n_repeats,
+            n_total=args.n_total,
+        )
+        if nb_result is not None:
+            for r in nb_result:
+                print(f"      {r['model_a']:10s} vs {r['model_b']:10s} | "
+                     f"Δ={r['mean_diff']:+.4f}  t={r['t_stat']:+.3f}  "
+                     f"p_raw={r['p_raw']:.4f}  p_holm={r['p_holm']:.4f}  "
+                     f"sig={r['reject_holm']}")
+        else:
+            print("[pulado. Ver aviso acima]")
 
     if args.realnvp_alt_dir is not None:
-        print(f"[4/6] Comparação dedicada RealNVP (critério original vs {args.realnvp_alt_label})...")
+        print(f"[5/7] Comparação dedicada RealNVP (critério original vs {args.realnvp_alt_label})...")
         df_nll_only = df_main[df_main["model"] == "RealNVP"]
         df_alt_only = df[df["model"] == args.realnvp_alt_label]
+        tost_result = None
         if not df_nll_only.empty and not df_alt_only.empty:
             fig_realnvp_criterion_compare(df_nll_only, df_alt_only,
                                           args.realnvp_alt_label, args.out_dir)
+            print(f"TOST + bootstrap (equivalência de checkpoints, "
+                 f"Apontamento 5, margem=[{args.tost_low_bound:+.3f},"
+                 f"{args.tost_high_bound:+.3f}]).......")
+            tost_result = checkpoint_equivalence_analysis(
+                df_nll_only, df_alt_only, metric=args.metric_stat_test,
+                low_bound=args.tost_low_bound, high_bound=args.tost_high_bound,
+                alpha=args.tost_alpha, n_boot=args.bootstrap_n, ci=args.bootstrap_ci,
+            )
         else:
-            print("  [pulado — RealNVP ausente em uma das duas pastas]")
+            print("[pulado. RealNVP ausente em uma das duas pastas]")
     else:
-        print("[4/6] --realnvp_alt_dir não fornecido — pulando comparação de critério.")
+        tost_result = None
+        print("[5/7] --realnvp_alt_dir não fornecido, pulando comparação de critério "
+             "(e o TOST de equivalência associado).")
 
-    print("[5/6] Gerando tabelas...")
+    print("[6/7] Gerando tabelas.......")
     table_summary(df, args.out_dir)
     table_npce_by_index(df, args.out_dir)
     table_significance(result, args.out_dir)
+    table_nadeau_bengio_holm(nb_result, args.out_dir)
+    table_checkpoint_equivalence(tost_result, args.out_dir)
 
-    print("[6/6] Escrevendo manifest...")
+    print("[7/7] Escrevendo manifest........")
     manifest = sorted(str(p_.name) for p_ in args.out_dir.glob("*") if p_.is_file())
     with open(args.out_dir / "figures_manifest.txt", "w", encoding="utf-8") as f:
         f.write("Arquivos gerados por plots_results.py:\n\n")
@@ -800,3 +1095,9 @@ Exemplos:
 
 if __name__ == "__main__":
     main()
+
+
+
+
+# Finished.
+

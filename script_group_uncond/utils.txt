@@ -1,0 +1,24 @@
+1: Protocolo principal (obrigatório rodar primeiro)
+python train_group_A.py --config config_main.yaml
+
+
+2: Sensibilidade C4: (só depois de Protocolo principal)
+python train_group_A.py --config config_c4sens.yaml --run_c4_sensitivity
+
+3:  Ablation RealNVP (só depois que o 1ro terminar)
+
+python train_group_A.py --config config_realnvp_nll.yaml
+
+-->   gera outputs_experimento2/realnvp_nll_check/
+
+3; Memorização:
+
+python evaluate_memorization.py --results_dir outputs_experimento2/main_30folds --config config_main.yaml --data <caminho_dataset>
+
+4:
+python generate_results.py \
+    --main_dir outputs_experimento2/main_30folds \
+    --c4_dir outputs_experimento2/sensitivity_c4_wgan_gp \
+    --realnvp_nll_dir outputs_experimento2/realnvp_nll_check \
+    --memorization_dir outputs_experimento2/main_30folds/memorization \
+    --out_dir outputs_experimento2/relatorio

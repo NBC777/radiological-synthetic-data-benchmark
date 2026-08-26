@@ -1,16 +1,16 @@
 """
 compute_dependence_diagnostics.py
-═══════════════════════════════════════════════════════════════════════════
+
 Computa Distance Correlation (Székely et al., 2007) e HSIC (Gretton et al.,
-2005) — os diagnósticos de dependência não-linear formalizados na Seção
-"Extended Multivariate Dependence Diagnostics" do artigo — comparando pares
+2005) e os diagnósticos de dependência não-linear formalizados na Seção
+"Extended Multivariate Dependence Diagnostics" do artigo, comparando pares
 de variáveis reais vs. sintéticas, por fold e por modelo.
 
 POR QUE ESTE SCRIPT É NECESSÁRIO (e não só um passo do plots_results.py):
 O pipeline principal (train_group_A_corrected.py) salva o CSV sintético de
 cada fold (`sintetico_<modelo>.csv`), mas NÃO salva o conjunto de teste real
 daquele fold como arquivo separado. Este script regenera os folds de forma
-determinística (mesmo config.yaml -> mesmo RepeatedStratifiedKFold ->
+determinística (mesmo config.yaml ----> mesmo RepeatedStratifiedKFold ->
 mesmos folds) para recuperar o real de cada fold e comparar contra os
 sintéticos já salvos.
 
@@ -52,7 +52,7 @@ for _modname in ("train_group_A_corrected", "train_group_A"):
 
 if _pipeline_module is None:
     print(
-        "[ERRO] Não foi possível importar o script do pipeline (tentei "
+        "Não foi possível importar o script do pipeline (tentei "
         "'train_group_A_corrected.py' e 'train_group_A.py'):\n"
         + "\n".join(_IMPORT_ERRORS) +
         "\nEste script precisa estar na MESMA PASTA que o pipeline principal. "
@@ -70,7 +70,7 @@ load_data = _pipeline_module.load_data
 resolve_data_path = _pipeline_module.resolve_data_path
 print(f"[Import OK] Pipeline carregado de: {_pipeline_module.__name__}.py")
 
-# Pares de variáveis examinados — mesmos usados nos diagnósticos de
+# Pares de variáveis examinados mesmos usados nos diagnósticos de
 # correlação do artigo (Fig. corr_diff / Seção "Extended Multivariate
 # Dependence Diagnostics").
 VARIABLE_PAIRS: List[Tuple[str, str]] = [
@@ -83,13 +83,13 @@ MODEL_FILE_MAP = {
 }
 
 
-# ════════════════════════════════════════════════════════════════════════════
+#===
 # DISTANCE CORRELATION E HSIC
-# ════════════════════════════════════════════════════════════════════════════
+#==
 
 def distance_correlation(x: np.ndarray, y: np.ndarray) -> float:
     """
-    dCor(X,Y) — Székely, Rizzo & Bakirov (2007). Retorna 0 se a variância
+    dCor(X,Y): Székely, Rizzo & Bakirov (2007). Retorna 0 se a variância
     de distância de X ou Y for numericamente nula (evita divisão por zero
     em amostras degeneradas).
     """
@@ -110,7 +110,7 @@ def distance_correlation(x: np.ndarray, y: np.ndarray) -> float:
 
 def hsic(x: np.ndarray, y: np.ndarray) -> float:
     """
-    HSIC(X,Y) — Gretton et al. (2005), kernel RBF com heurística da
+    HSIC(X,Y): Gretton et al. (2005), kernel RBF com heurística da
     mediana (mesma convenção usada em mmd_rbf() do pipeline principal,
     para consistência metodológica).
     """
@@ -130,9 +130,9 @@ def hsic(x: np.ndarray, y: np.ndarray) -> float:
     return float(np.trace(K @ H @ L @ H) / ((n - 1) ** 2))
 
 
-# ════════════════════════════════════════════════════════════════════════════
-# ORQUESTRAÇÃO
-# ════════════════════════════════════════════════════════════════════════════
+#===
+# main
+#==
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
@@ -151,7 +151,7 @@ def main() -> None:
     data_path = resolve_data_path(cfg)
     df_full = load_data(data_path)
     splits = generate_data_splits(df_full, cfg)
-    print(f"[1/3] {len(splits)} folds regenerados deterministicamente a partir de {args.config}")
+    print(f"[1/3]{len(splits)} folds regenerados deterministicamente a partir de {args.config}")
 
     model_sources = {
         "CTGAN": args.results_dir, "TVAE": args.results_dir, "WGAN-GP": args.results_dir,
@@ -159,7 +159,7 @@ def main() -> None:
     }
 
     rows = []
-    print("[2/3] Calculando dCor/HSIC por fold, modelo e par de variáveis...")
+    print("[2/3]Calculando dCor/HSIC por fold, modelo e par de variáveis...")
     for run_id, run_seed, df_train, df_test in splits:
         df_test_num = drop_material(df_test)
         for model, source_dir in model_sources.items():
@@ -189,9 +189,9 @@ def main() -> None:
     df_results = pd.DataFrame(rows)
     raw_path = args.out_dir / "dependence_diagnostics_raw.csv"
     df_results.to_csv(raw_path, index=False)
-    print(f"      Resultados brutos salvos: {raw_path}")
+    print(f"Resultados brutos salvos: {raw_path}")
 
-    print("[3/3] Agregando por modelo e par...")
+    print("[3/3]Agregando por modelo e par...")
     summary = (df_results.groupby(["model", "pair"])
                .agg(delta_dCor_mean=("delta_dCor", "mean"), delta_dCor_std=("delta_dCor", "std"),
                     delta_HSIC_mean=("delta_HSIC", "mean"), delta_HSIC_std=("delta_HSIC", "std"),
@@ -199,7 +199,7 @@ def main() -> None:
                .reset_index())
     summary_path = args.out_dir / "tabela4_dependencia_nao_linear.csv"
     summary.to_csv(summary_path, index=False)
-    print(f"      Tabela-resumo salva: {summary_path}")
+    print(f"Tabela-resumo salva: {summary_path}")
 
     tex_path = args.out_dir / "tabela4_dependencia_nao_linear.tex"
     with open(tex_path, "w", encoding="utf-8") as f:
@@ -209,10 +209,10 @@ def main() -> None:
                     "(real vs.\\ sint\\'etico) por par de vari\\'aveis e modelo, "
                     "agregada sobre os folds dispon\\'iveis.",
             label="tab:dependencia_nao_linear"))
-    print(f"      Tabela LaTeX salva: {tex_path}")
+    print(f"Tabela LaTeX salva: {tex_path}")
 
     fig_path = plot_dependence_bars(summary, args.out_dir)
-    print(f"      Figura salva: {fig_path}")
+    print(f"Figura salva: {fig_path}")
 
     print(f"\nConcluído. {len(df_results)} linhas brutas, "
           f"{len(summary)} combinações modelo×par agregadas.")
@@ -221,7 +221,7 @@ def main() -> None:
 def plot_dependence_bars(summary: pd.DataFrame, out_dir: Path) -> Path:
     """
     Barras agrupadas de Delta-dCor e Delta-HSIC médios por par de
-    variáveis e modelo — mesmo estilo visual de fig3_nPCE_por_indice.png
+    variáveis e modelo, mesmo estilo visual de fig3_nPCE_por_indice.png
     (plots_results.py), para leitura rápida de qual modelo preserva
     melhor a dependência não-linear em cada par.
     """
@@ -272,6 +272,6 @@ def plot_dependence_bars(summary: pd.DataFrame, out_dir: Path) -> Path:
 if __name__ == "__main__":
     main()
 
-
+#Finished.
 
 

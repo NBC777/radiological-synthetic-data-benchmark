@@ -25,18 +25,18 @@ import torch.nn as nn
 import joblib
 from datetime import datetime
 from typing import Dict, Optional, Tuple
-# ============================================================
+#===
 from sklearn.preprocessing import QuantileTransformer
 
-# ============================================================
+#==
 # CONFIGURAÇÕES
-# ============================================================
+#===
 
 CONTINUOUS_COLS = ["226Ra", "232Th", "40K", "Raeq", "Theq", "Keq", "IG", "IA", "IB"]
 
-# ============================================================
-# IMPORTS OPCIONAIS (SDV)
-# ============================================================
+#==
+# IMPORTS OPCIONAIS(SDV)
+#=
 
 try:
     from sdv.single_table import CTGANSynthesizer, TVAESynthesizer
@@ -47,9 +47,9 @@ except ImportError:
     print("[AVISO] SDV não instalado. CTGAN e TVAE não estarão disponíveis.")
 
 
-# ============================================================
+#==
 # DEFINIÇÃO DAS REDES DO WGAN-GP
-# ============================================================
+#++
 
 class WGenerator(nn.Module):
     """Generator do WGAN-GP - mesma arquitetura do treinamento"""
@@ -67,16 +67,30 @@ class WGenerator(nn.Module):
         return self.net(z)
 
 
-# ============================================================
+#===
 # FUNÇÕES DE CARREGAMENTO
-# ============================================================
+#==
 
 def load_transform_info(model_dir: str) -> dict:
-    """Carrega informações de transformação (log1p, etc.) do diretório da run."""
+    """
+    Carrega informações de transformação (log1p, etc.) do diretório da run.
+
+ default hardcoded usado quando transform_info.pkl não é
+    encontrado era log_transform_ra=log_transform_th=False, o que estava
+    ERRADO para o pipeline principal de train_group_A.py (que aplica
+    log1p em 226Ra/232Th por padrão), NÃO têm transform_info.pkl e cairiam nesse default
+    errado, produzindo valores físicos incorretos silenciosamente (sem
+    o expm1 inverso). O default agora é True/True (o comportamento real
+    do pipeline principal), e um AVISO é emitido quando o fallback é
+    usado, para que o usuário perceba e regenere/verifique a run.
+    Runs geradas após esta correção SEMPRE têm transform_info.pkl
+    escrito por run_wgan_gp(), então este fallback não deveria mais ser
+    necessário na prática.
+    """
     transform_info = {
-        "log_transform_ra": False,
-        "log_transform_th": False,
-        "n_quantiles_effective": 61,
+        "log_transform_ra": True,
+        "log_transform_th": True,
+        "n_quantiles_effective": None,
     }
 
     # Procura transform_info.pkl no diretório da run (pai do modelos)
@@ -88,7 +102,7 @@ def load_transform_info(model_dir: str) -> dict:
 
     for path in transform_info_paths:
         if os.path.exists(path):
-            print(f"  Carregando transform_info de: {path}")
+            print(f"Carregando transform_info de:{path}")
             saved_info = joblib.load(path)
             transform_info.update(saved_info)
             return transform_info
@@ -105,6 +119,13 @@ def load_transform_info(model_dir: str) -> dict:
                     transform_info["log_transform_th"] = True
         except Exception:
             pass
+    else:
+        print(f"[AVISO] transform_info.pkl não encontrado em {run_dir} "
+             f"(run antiga, anterior à correção). Assumindo o default do "
+             f"pipeline principal: log1p(226Ra)=log1p(232Th)=True. Se esta "
+             f"run veio da análise de sensibilidade C4 (sem log1p), "
+             f"os valores gerados aqui estarão ERRADOS, confirme "
+             f"manualmente ou regenere a run com o código atualizado.")
 
     return transform_info
 
@@ -118,7 +139,7 @@ def load_ctgan_model(model_dir: str):
     if not os.path.exists(model_path):
         raise FileNotFoundError(f"CTGAN não encontrado: {model_path}")
 
-    print(f"  Carregando CTGAN: {model_path}")
+    print(f"Carregando CTGAN: {model_path}")
     return CTGANSynthesizer.load(model_path)
 
 
@@ -152,12 +173,28 @@ def load_wgan_model(model_dir: str, use_best: bool = True):
     print(f"  Carregando WGAN-GP: {model_path}")
     ckpt = torch.load(model_path, map_location="cpu")
 
-    # Carrega QuantileTransformer
+    # Carrega QuantileTransformer (ou C4Preprocessor, no caso de
+    # checkpoints da análise de sensibilidade C4, ver config.yaml
+    # sensitivity.c4_wgan_gp). Ambos expõem .inverse_transform(arr) com a
+    # mesma assinatura, então o restante do script funciona sem alteração
+    # mas o unpickling do C4Preprocessor exige que a CLASSE esteja
+    # importável (definida em train_group_A.py), não apenas o objeto.
     qt_path = os.path.join(model_dir, "wgan_gp_qt.pkl")
     if not os.path.exists(qt_path):
         raise FileNotFoundError(f"QuantileTransformer não encontrado: {qt_path}")
 
-    qt = joblib.load(qt_path)
+    try:
+        qt = joblib.load(qt_path)
+    except (AttributeError, ModuleNotFoundError) as exc:
+        raise RuntimeError(
+            f"Falha ao carregar '{qt_path}': {exc}\n"
+            f"Se este checkpoint veio da análise de sensibilidade C4 "
+            f"(sensitivity.c4_wgan_gp no config.yaml), o pré-processador "
+            f"salvo é um C4Preprocessor, cuja classe está definida em "
+            f"train_group_A.py, rode inference_model_A.py a partir do "
+            f"MESMO diretório de train_group_A.py (ou garanta que ele "
+            f"esteja no PYTHONPATH) para que o unpickling funcione."
+        ) from exc
 
     # Cria e carrega o Generator
     G = WGenerator(ckpt["latent_dim"], ckpt["data_dim"], ckpt["hidden"])
@@ -175,9 +212,9 @@ def load_wgan_model(model_dir: str, use_best: bool = True):
     return G, qt, metadata
 
 
-# ============================================================
+#==
 # FUNÇÕES DE GERAÇÃO
-# ============================================================
+#==
 
 def inverse_transform_wgan(X_norm: np.ndarray, qt: QuantileTransformer,
                            transform_info: dict) -> pd.DataFrame:
@@ -204,7 +241,7 @@ def inverse_transform_wgan(X_norm: np.ndarray, qt: QuantileTransformer,
 
 def generate_ctgan(synth, n_samples: int) -> pd.DataFrame:
     """Gera amostras sintéticas usando CTGAN."""
-    print(f"  Gerando {n_samples} amostras com CTGAN...")
+    print(f"Gerando {n_samples} amostras com CTGAN...")
     df_syn = synth.sample(num_rows=n_samples)
 
     for col in CONTINUOUS_COLS:
@@ -221,7 +258,7 @@ def generate_ctgan(synth, n_samples: int) -> pd.DataFrame:
 
 def generate_tvae(synth, n_samples: int) -> pd.DataFrame:
     """Gera amostras sintéticas usando TVAE."""
-    print(f"  Gerando {n_samples} amostras com TVAE...")
+    print(f"Gerando {n_samples} amostras com TVAE.....")
     df_syn = synth.sample(num_rows=n_samples)
 
     for col in CONTINUOUS_COLS:
@@ -241,7 +278,7 @@ def generate_wgan(G, qt, transform_info, metadata, n_samples: int) -> pd.DataFra
     device = metadata["device"]
     latent_dim = metadata["latent_dim"]
 
-    print(f"  Gerando {n_samples} amostras com WGAN-GP...")
+    print(f"Gerando {n_samples} amostras com WGAN-GP...")
 
     with torch.no_grad():
         z = torch.randn(n_samples, latent_dim, device=device)
@@ -250,9 +287,9 @@ def generate_wgan(G, qt, transform_info, metadata, n_samples: int) -> pd.DataFra
     return inverse_transform_wgan(fake, qt, transform_info)
 
 
-# ============================================================
+#===
 # FUNÇÃO PRINCIPAL
-# ============================================================
+#==
 
 def inference_from_path(
         model_dir: str,
@@ -300,15 +337,15 @@ def inference_from_path(
     transform_info = load_transform_info(model_dir)
 
     print("\n" + "=" * 70)
-    print("  INFERÊNCIA - MODELOS NÃO CONDICIONAIS (GRUPO A)")
+    print("INFERÊNCIA: MODELOS NÃO CONDICIONAIS(GRUPO A)")
     print("=" * 70)
-    print(f"  Diretório dos modelos: {model_dir}")
-    print(f"  Modelo: {model_name}")
-    print(f"  Amostras: {n_samples}")
-    print(f"  WGAN usar best: {use_best}")
-    print(f"  log1p(Ra): {transform_info.get('log_transform_ra', False)}")
-    print(f"  log1p(Th): {transform_info.get('log_transform_th', False)}")
-    print(f"  Saída: {output_dir}")
+    print(f"Diretório dos modelos: {model_dir}")
+    print(f"Modelo:{model_name}")
+    print(f"Amostras:{n_samples}")
+    print(f"WGAN usar best: {use_best}")
+    print(f"log1p(Ra):{transform_info.get('log_transform_ra', False)}")
+    print(f"log1p(Th):{transform_info.get('log_transform_th', False)}")
+    print(f"Saída: {output_dir}")
     print("=" * 70 + "\n")
 
     results = {}
@@ -327,7 +364,7 @@ def inference_from_path(
                 print(f"   Salvo: {output_file}\n")
                 results["CTGAN"] = df
             except Exception as e:
-                print(f"   Erro: {e}\n")
+                print(f"Erro: {e}\n")
                 results["CTGAN"] = None
 
     # TVAE
@@ -335,49 +372,49 @@ def inference_from_path(
         if not SDV_OK:
             print("[ERRO] SDV não instalado. TVAE não disponível.")
         else:
-            print(" TVAE")
+            print("TVAE")
             try:
                 synth = load_tvae_model(model_dir)
                 df = generate_tvae(synth, n_samples)
                 output_file = os.path.join(output_dir, f"sintetico_tvae_{n_samples}amostras.csv")
                 df.to_csv(output_file, index=False)
-                print(f" Salvo: {output_file}\n")
+                print(f"Salvo: {output_file}\n")
                 results["TVAE"] = df
             except Exception as e:
-                print(f"  Erro: {e}\n")
+                print(f"Erro: {e}\n")
                 results["TVAE"] = None
 
     # WGAN-GP
     if model_name.lower() in ["wgan", "wgan-gp", "all"]:
-        print(" WGAN-GP")
+        print("WGAN-GP")
         try:
             G, qt, metadata = load_wgan_model(model_dir, use_best=use_best)
             df = generate_wgan(G, qt, transform_info, metadata, n_samples)
             best_suffix = "_best" if use_best else "_final"
             output_file = os.path.join(output_dir, f"sintetico_wgan{best_suffix}_{n_samples}amostras.csv")
             df.to_csv(output_file, index=False)
-            print(f"  Salvo: {output_file}\n")
+            print(f"Salvo: {output_file}\n")
             results["WGAN-GP"] = df
         except Exception as e:
-            print(f"  Erro: {e}\n")
+            print(f"Erro: {e}\n")
             results["WGAN-GP"] = None
 
     # Resumo
     print("=" * 70)
-    print("  RESUMO")
+    print("RESUMO")
     print("=" * 70)
     for name, df in results.items():
-        status = "GERADO" if df is not None else "❌ FALHA"
-        print(f"  {name}: {status}")
+        status = "GERADO" if df is not None else "FALHA"
+        print(f"{name}: {status}")
     print(f"\n Arquivos salvos em: {output_dir}")
     print("=" * 70)
 
     return results
 
 
-# ============================================================
+#==
 # INTERFACE DE LINHA DE COMANDO
-# ============================================================
+#==
 
 def main():
     parser = argparse.ArgumentParser(
@@ -433,5 +470,6 @@ EXEMPLOS:
 if __name__ == "__main__":
     main()
 
+#Finished .
 
 
