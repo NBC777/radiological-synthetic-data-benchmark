@@ -59,14 +59,14 @@ The three configs **must** share the same `experiment.seed`, `experiment.cv` (n_
 
 ### Analysis scripts (run after training, never retrain anything)
 
-| Files | Function |
-|- - -|- - -|
-| `stats_utils.py` | Shared statistics module: Nadeau-Bengio (2003) corrected paired $t$-test + Holm-Bonferroni, bootstrap CI, TOST equivalence test. Imported by `plots_results.py`, `generate_results.py`, and `evaluate_memorization.py`. Run its self-tests with `python stats_utils.py`. |
-| `plots_results.py` | Library of loading functions, significance testing (Friedman-Nemenyi), and "classic" figures/tables. Reused (not duplicated) by `generate_results.py`. |
-| `generate_results.py` | **Main report-generation script.** Consumes output from up to 4 sources (main protocol, C4 sensitivity, RealNVP ablation, memorization diagnostic, the last three optional, skipped with a warning if absent) and produces all consolidated figures/tables. |
-| `evaluate_memorization.py` | Memorization diagnostic via Distance to Closest Record (DCR): compares the distance of synthetic samples to training points vs.\ to test points, per fold and per model. Reconstructs the train/test splits from the same config + dataset used in the original training run. No model checkpoint required. |
-| `compute_dependence_diagnostics.py` | Non-linear dependence diagnostics (distance correlation, HSIC) over physically relevant variable pairs. |
-| `inference_model_A.py` | Generates additional synthetic samples from an already-trained checkpoint (`WGAN-GP`), without retraining. |
+| Files | Function                                                                                                                                                                                                                                                                                                     |
+|---|---|
+| `stats_utils.py` | Shared statistics module: Nadeau-Bengio (2003) corrected paired $t$-test + Holm-Bonferroni, bootstrap CI, TOST equivalence test. Imported by `plots_results.py`, `generate_results.py`, and `evaluate_memorization.py`. Run its self-tests with `python stats_utils.py`.                                     |
+| `plots_results.py` | Library of loading functions, significance testing (Friedman-Nemenyi), and "classic" figures/tables. Reused (not duplicated) by `generate_results.py`.                                                                                                                                                       |
+| `generate_results.py` | **Main report-generation script.** Consumes output from up to 4 sources (main protocol, C4 sensitivity, RealNVP ablation, memorization diagnostic, the last three optional, skipped with a warning if absent) and produces all consolidated figures/tables.                                                  |
+| `evaluate_memorization.py` | Memorization diagnostic via Distance to Closest Record (DCR): compares the distance of synthetic samples to training points vs.\ to test points, per fold and per model. Reconstructs the train/test splits from the same config + dataset used in the original training run. No model checkpoint required.  |
+| `compute_dependence_diagnostics.py` | Non-linear dependence diagnostics (distance correlation, HSIC) over physically relevant variable pairs.                                                                                                                                                                                                      |
+| `inference_model_A.py` | Generates additional synthetic samples from an already-trained checkpoint (`WGAN-GP`), without retraining.                                                                                                                                                                                                   |
 
 ### Documentation
 
