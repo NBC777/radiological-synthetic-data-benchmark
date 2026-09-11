@@ -22,3 +22,17 @@ python generate_results.py \
     --realnvp_nll_dir outputs_experimento2/realnvp_nll_check \
     --memorization_dir outputs_experimento2/main_30folds/memorization \
     --out_dir outputs_experimento2/relatorio
+
+
+    5:  memorization:
+
+
+python evaluate_memorization_baseline.py \
+    --config config_main.yaml \
+    --data /home/laasc/NancyB_linux/testes_gan/Data/Tabela_clean_radionuclideus.csv \
+    --out_dir outputs_experimento2/main_30folds/memorization_baseline
+
+python evaluate_trtr_control.py \
+    --config config_main.yaml \
+    --data /home/laasc/NancyB_linux/testes_gan/Data/Tabela_clean_radionuclideus.csv \
+    --out_dir outputs_experimento2/main_30folds/trtr_control
