@@ -1,0 +1,142 @@
+data:
+  source: local
+  local:
+    path: ../data/Tabela_clean_radionuclideus.csv
+  zenodo:
+    record_id: null
+    filename: null
+    sha256: null
+  github:
+    repo: null
+    branch: main
+    file_path: null
+    sha256: null
+  cache_dir: "../data/.cache"
+output:
+  root_dir: ../results_uncond
+  subdirs:
+    main: main_3var_30folds
+experiment:
+  mode: train
+  cv_strategy: repeated_stratified_kfold
+  cv:
+    n_splits: 3
+    n_repeats: 10
+  n_repeats: 10
+  seed: 42
+  fr: 0.2
+  engine: pytorch
+  use_sni_ctgan_tvae: true
+  enable_ctgan: true
+  enable_tvae: true
+  enable_wgan_gp: true
+  enable_realnvp: true
+sni:
+  phi: 0.8
+  sigma: 0.05
+early_stopping:
+  val_size: 0.2
+  smoothing_window: 3
+  ctgan:
+    patience: 5
+    min_delta: 0.001
+    epochs: 4500
+    check_interval: 300
+  tvae:
+    patience: 5
+    min_delta: 0.001
+    epochs: 5500
+    check_interval: 300
+  wgan_gp:
+    patience: 15
+    min_delta: 0.0001
+    epochs: 3000
+    check_interval: 100
+  realnvp:
+    patience: 5
+    min_delta: 0.001
+    epochs: 4500
+    check_interval: 300
+    criterion: mmd2
+hyperparameters:
+  ctgan:
+    batch_size: 16
+    generator_dim:
+    - 128
+    - 128
+    discriminator_dim:
+    - 256
+    - 128
+    generator_lr: 0.0001
+    discriminator_lr: 0.0001
+    discriminator_steps: 3
+    pac: 1
+    latent_dim: 128
+  tvae:
+    compress_dims:
+    - 64
+    - 32
+    decompress_dims:
+    - 64
+    - 128
+    embedding_dim: 24
+    l2scale: 0.001
+    batch_size: 32
+    lr: 0.001
+  wgan_gp:
+    latent_dim: 32
+    hidden: 128
+    lambda_gp: 20.0
+    n_critic: 5
+    lr: 0.0002
+    batch_size: 16
+  realnvp:
+    n_layers: 6
+    hidden: 64
+    lr: 0.001
+    batch_size: 16
+    l2scale: 0.0
+grid_search:
+  dir: null
+  samples_gs: 150
+tstr:
+  use_all_features: false
+  regressors:
+  - ols
+  - gbr
+  - xgboost
+  gbr:
+    n_estimators: 50
+    max_depth: 3
+    learning_rate: 0.05
+  ols:
+    fit_intercept: true
+  xgboost:
+    n_estimators: 500
+    max_depth: 8
+    learning_rate: 0.05
+    early_stopping_rounds: 50
+    subsample: 0.8
+stats:
+  nadeau_bengio:
+    enabled: true
+    alpha: 0.05
+    metric: PCS
+  pce_normalization: both
+  tost_checkpoint_equivalence:
+    enabled: true
+    metric: PCS
+    low_bound: -0.02
+    high_bound: 0.02
+    alpha: 0.05
+  bootstrap:
+    n_boot: 10000
+    ci: 0.95
+sensitivity:
+  c4_wgan_gp:
+    enabled: false
+    output_subdir: sensitivity_c4_wgan_gp
+    n_quantiles_cap: 100
+    minmax_range:
+    - -1
+    - 1
